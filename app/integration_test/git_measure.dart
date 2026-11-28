@@ -590,16 +590,53 @@ final class GitDriver {
     return said.length > 40 ? said.sublist(0, 40) : said;
   }
 
+  /// The field [key] names: the key is usually on the TextField itself,
+  /// whose EditableText holds the text.
+  Finder _editable(String key) => find.descendant(
+    of: find.byKey(ValueKey(key)),
+    matching: find.byType(EditableText),
+    matchRoot: true,
+  );
+
   /// What the field [key] names holds, or null where it is no field.
   String? fieldText(String key) {
-    final editable = find.descendant(
-      of: find.byKey(ValueKey(key)),
-      matching: find.byType(EditableText),
-    );
+    final editable = _editable(key);
     if (editable.evaluate().isEmpty) {
       return null;
     }
     return tester.widget<EditableText>(editable.first).controller.text;
+  }
+
+  /// Puts [text] in the field [key] names without the keyboard: the
+  /// controller is set and the field is told, as typing tells it.
+  ///
+  /// A phone's own IME owns a field that has the focus, and the text an
+  /// integration test enters arrives as a client the engine never
+  /// attached: the keyboard can answer with its own idea of the field
+  /// and leave it empty (Test Lab 46172819562, where the clone dialog
+  /// refused what it had been given). Writing the controller is the one
+  /// way in that no keyboard can argue with.
+  Future<void> setFieldText(String key, String text) async {
+    final editable = _editable(key);
+    if (editable.evaluate().isEmpty) {
+      return;
+    }
+    tester.widget<EditableText>(editable.first).controller.value =
+        TextEditingValue(
+          text: text,
+          selection: TextSelection.collapsed(offset: text.length),
+        );
+    final field = find.descendant(
+      of: find.byKey(ValueKey(key)),
+      matching: find.byType(TextField),
+      matchRoot: true,
+    );
+    if (field.evaluate().isNotEmpty) {
+      // What the field does as it is typed into — a name that follows
+      // the URL, a button that stops being grey — happens in onChanged.
+      tester.widget<TextField>(field.first).onChanged?.call(text);
+    }
+    await tester.pump(const Duration(milliseconds: 150));
   }
 
   /// Everything a failure here wants said: the keys and the words.
@@ -736,7 +773,8 @@ final class GitDriver {
     }
     await tester.ensureVisible(finder);
     // A phone has a keyboard of its own, which an emulator in the gate
-    // does not: the text goes in until the field holds it.
+    // does not: the text goes in until the field holds it, and is
+    // written into the field itself if the keyboard will not have it.
     for (var tries = 0; tries < 3; tries++) {
       await tester.enterText(finder, text);
       await tester.pump(const Duration(milliseconds: 150));
@@ -744,11 +782,21 @@ final class GitDriver {
         break;
       }
     }
-    final took = fieldText(key);
-    if (took != null && took != text) {
-      debugPrint('GIT_GATE typing $key holds "$took", not "$text"');
+    if (fieldText(key) != text) {
+      debugPrint('GIT_GATE typing $key holds "${fieldText(key)}" after 3');
+      await setFieldText(key, text);
     }
     await letGoOfTheField();
+    // Letting go closes the keyboard, which can write once more on its
+    // way out; the field keeps what the test gave it.
+    if (fieldText(key) != text) {
+      debugPrint('GIT_GATE typing $key lost it when it was let go');
+      await setFieldText(key, text);
+    }
+    final held = fieldText(key);
+    if (held != null && held != text) {
+      debugPrint('GIT_GATE typing $key holds "$held", not "$text"');
+    }
   }
 
   /// Waits for what [key] names, looking down the panel's list for it
