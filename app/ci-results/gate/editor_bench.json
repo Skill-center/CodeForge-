@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "codeforge-editor-bench-gate",
-  "generatedAt": "2026-11-28T18:15:14.715Z",
+  "generatedAt": "2026-11-28T19:32:25.859Z",
   "environment": {
     "device": "CI emulator, API 36 google_apis x86_64, swiftshader_indirect GPU",
     "build": "debug APK (profile mode is refused on emulators)",
@@ -163,14 +163,14 @@
       "summary": {
         "runs": 3,
         "medians": {
-          "readyMs": 302.8,
-          "typingP50Ms": 72.8,
-          "typingP95Ms": 155.5,
-          "largeOpenMs": 140.4,
-          "largeTypingP95Ms": 163.2,
-          "scrollSlowFramePct": 100,
-          "plainOpenMs": 93.7,
-          "plainTypingP95Ms": 181.9,
+          "readyMs": 170.9,
+          "typingP50Ms": 80.4,
+          "typingP95Ms": 157.3,
+          "largeOpenMs": 222.5,
+          "largeTypingP95Ms": 155.1,
+          "scrollSlowFramePct": 95.5,
+          "plainOpenMs": 218.1,
+          "plainTypingP95Ms": 151.7,
           "plainScrollSlowFramePct": 100
         },
         "featuresOk": true,
@@ -181,22 +181,22 @@
       },
       "checks": {
         "readyMs": {
-          "value": 302.8,
+          "value": 170.9,
           "budget": 800,
           "within": true
         },
         "typingP95Ms": {
-          "value": 155.5,
+          "value": 157.3,
           "budget": 32,
           "within": false
         },
         "inputP95Ms": {
-          "value": 83.5,
+          "value": 96,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 100,
+          "value": 95.5,
           "budget": 5,
           "within": false
         },
@@ -206,7 +206,7 @@
           "within": true
         },
         "totalPssMB": {
-          "value": 546,
+          "value": 524.1,
           "budget": 250,
           "within": false
         },
@@ -218,17 +218,17 @@
       },
       "driver": {
         "engine": "codemirror",
-        "startedAt": "2026-11-28T18:12:11.520Z",
+        "startedAt": "2026-11-28T19:29:12.504Z",
         "inputMode": "editcontext",
         "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36",
         "inputLatency": {
           "keys": 60,
           "textMatches": true,
           "count": 60,
-          "p50Ms": 31.3,
-          "p95Ms": 83.5,
-          "maxMs": 137.3,
-          "meanMs": 39.2,
+          "p50Ms": 21.3,
+          "p95Ms": 96,
+          "maxMs": 138.9,
+          "meanMs": 29.2,
           "events": {
             "keydown": 60,
             "beforeinput": 60,
@@ -305,33 +305,33 @@
           ]
         },
         "memorySession": {
-          "openMs": 142.5,
+          "openMs": 112.4,
           "scroll": {
-            "frames": 16,
+            "frames": 15,
             "slowFrames": 14,
-            "slowFramePct": 87.5,
-            "p95FrameMs": 383.3,
-            "maxFrameMs": 383.3,
+            "slowFramePct": 93.3,
+            "p95FrameMs": 266.7,
+            "maxFrameMs": 266.7,
             "thresholdMs": 32,
-            "distancePx": 12000
+            "distancePx": 12300
           }
         },
         "jsHeap": {
-          "usedMB": 10.1,
+          "usedMB": 10.7,
           "totalMB": 13.6
         },
         "processMemory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 404.6,
+          "appPssMB": 404.4,
           "renderers": [
             {
-              "pid": 8166,
+              "pid": 8580,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 141.4
+              "pssMB": 119.7
             }
           ],
-          "rendererPssMB": 141.4,
-          "totalPssMB": 546
+          "rendererPssMB": 119.7,
+          "totalPssMB": 524.1
         },
         "pageErrors": [],
         "reconnects": []
@@ -341,7 +341,7 @@
           {
             "engine": "codemirror",
             "run": 1,
-            "hostReadyMs": 941,
+            "hostReadyMs": 1825,
             "result": {
               "schema": 1,
               "engine": "codemirror",
@@ -357,238 +357,10 @@
                 "scrollPxPerMs": 6
               },
               "load": {
-                "scriptStartMs": 566.3,
-                "modulesReadyMs": 660.2,
-                "mountedMs": 689.2,
-                "readyMs": 705.5,
-                "firstPaintMs": null,
-                "firstContentfulPaintMs": null
-              },
-              "highlight": {
-                "javascript": {
-                  "spans": 13,
-                  "ms": 0.6
-                },
-                "typescript": {
-                  "spans": 58,
-                  "ms": 0.3
-                },
-                "python": {
-                  "spans": 49,
-                  "ms": 0.2
-                },
-                "json": {
-                  "spans": 2,
-                  "ms": 0.2
-                },
-                "html": {
-                  "spans": 58,
-                  "ms": 0.1
-                },
-                "css": {
-                  "spans": 30,
-                  "ms": 0.1
-                }
-              },
-              "features": {
-                "replaceAll": true,
-                "completion": true
-              },
-              "typing": {
-                "count": 60,
-                "p50Ms": 64.8,
-                "p95Ms": 137.8,
-                "maxMs": 177.6,
-                "meanMs": 70.2
-              },
-              "largeFile": {
-                "bytes": 1048614,
-                "lines": 35107,
-                "openMs": 140.4,
-                "typing": {
-                  "count": 30,
-                  "p50Ms": 63.6,
-                  "p95Ms": 147.4,
-                  "maxMs": 170.3,
-                  "meanMs": 71.8
-                },
-                "scroll": {
-                  "frames": 20,
-                  "slowFrames": 20,
-                  "slowFramePct": 100,
-                  "p95FrameMs": 233.4,
-                  "maxFrameMs": 350,
-                  "thresholdMs": 32,
-                  "distancePx": 18700
-                }
-              },
-              "largePlain": {
-                "bytes": 1048614,
-                "openMs": 93.7,
-                "typing": {
-                  "count": 30,
-                  "p50Ms": 94.5,
-                  "p95Ms": 181.9,
-                  "maxMs": 185.9,
-                  "meanMs": 92.1
-                },
-                "scroll": {
-                  "frames": 24,
-                  "slowFrames": 24,
-                  "slowFramePct": 100,
-                  "p95FrameMs": 183.4,
-                  "maxFrameMs": 250,
-                  "thresholdMs": 32,
-                  "distancePx": 19000
-                }
-              },
-              "memory": {
-                "usedJSHeapMB": 10.1,
-                "totalJSHeapMB": 13.6
-              },
-              "domNodes": 190,
-              "throttledFrames": 0,
-              "errors": [],
-              "durationMs": 21863.6
-            }
-          },
-          {
-            "engine": "codemirror",
-            "run": 2,
-            "hostReadyMs": 496,
-            "result": {
-              "schema": 1,
-              "engine": "codemirror",
-              "engineVersion": "6.43.15",
-              "inputMode": "editcontext",
-              "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36",
-              "options": {
-                "keys": 60,
-                "keyGapMs": 30,
-                "largeBytes": 1048576,
-                "largeKeys": 30,
-                "scrollMs": 3000,
-                "scrollPxPerMs": 6
-              },
-              "load": {
-                "scriptStartMs": 228.2,
-                "modulesReadyMs": 257.9,
-                "mountedMs": 264.3,
-                "readyMs": 302.8,
-                "firstPaintMs": null,
-                "firstContentfulPaintMs": null
-              },
-              "highlight": {
-                "javascript": {
-                  "spans": 57,
-                  "ms": 1.3
-                },
-                "typescript": {
-                  "spans": 58,
-                  "ms": 0.1
-                },
-                "python": {
-                  "spans": 49,
-                  "ms": 4.6
-                },
-                "json": {
-                  "spans": 14,
-                  "ms": 0.1
-                },
-                "html": {
-                  "spans": 58,
-                  "ms": 1
-                },
-                "css": {
-                  "spans": 30,
-                  "ms": 0.9
-                }
-              },
-              "features": {
-                "replaceAll": true,
-                "completion": true
-              },
-              "typing": {
-                "count": 60,
-                "p50Ms": 72.8,
-                "p95Ms": 155.5,
-                "maxMs": 197.8,
-                "meanMs": 76.1
-              },
-              "largeFile": {
-                "bytes": 1048614,
-                "lines": 35107,
-                "openMs": 95.3,
-                "typing": {
-                  "count": 30,
-                  "p50Ms": 65.7,
-                  "p95Ms": 176.1,
-                  "maxMs": 252.1,
-                  "meanMs": 80.3
-                },
-                "scroll": {
-                  "frames": 22,
-                  "slowFrames": 22,
-                  "slowFramePct": 100,
-                  "p95FrameMs": 200.1,
-                  "maxFrameMs": 233.3,
-                  "thresholdMs": 32,
-                  "distancePx": 18500
-                }
-              },
-              "largePlain": {
-                "bytes": 1048614,
-                "openMs": 57.4,
-                "typing": {
-                  "count": 30,
-                  "p50Ms": 79.4,
-                  "p95Ms": 184.7,
-                  "maxMs": 201.8,
-                  "meanMs": 84.2
-                },
-                "scroll": {
-                  "frames": 21,
-                  "slowFrames": 21,
-                  "slowFramePct": 100,
-                  "p95FrameMs": 233.3,
-                  "maxFrameMs": 266.7,
-                  "thresholdMs": 32,
-                  "distancePx": 18000
-                }
-              },
-              "memory": {
-                "usedJSHeapMB": 10.1,
-                "totalJSHeapMB": 13.6
-              },
-              "domNodes": 191,
-              "throttledFrames": 0,
-              "errors": [],
-              "durationMs": 22115.7
-            }
-          },
-          {
-            "engine": "codemirror",
-            "run": 3,
-            "hostReadyMs": 393,
-            "result": {
-              "schema": 1,
-              "engine": "codemirror",
-              "engineVersion": "6.43.15",
-              "inputMode": "editcontext",
-              "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36",
-              "options": {
-                "keys": 60,
-                "keyGapMs": 30,
-                "largeBytes": 1048576,
-                "largeKeys": 30,
-                "scrollMs": 3000,
-                "scrollPxPerMs": 6
-              },
-              "load": {
-                "scriptStartMs": 171.7,
-                "modulesReadyMs": 236.5,
-                "mountedMs": 254.5,
-                "readyMs": 263.3,
+                "scriptStartMs": 669.6,
+                "modulesReadyMs": 805.2,
+                "mountedMs": 1003.1,
+                "readyMs": 1114.5,
                 "firstPaintMs": null,
                 "firstContentfulPaintMs": null
               },
@@ -599,15 +371,15 @@
                 },
                 "typescript": {
                   "spans": 58,
-                  "ms": 0.8
+                  "ms": 0.5
                 },
                 "python": {
                   "spans": 49,
-                  "ms": 0.1
+                  "ms": 0
                 },
                 "json": {
                   "spans": 14,
-                  "ms": 0.2
+                  "ms": 0.1
                 },
                 "html": {
                   "spans": 58,
@@ -615,7 +387,7 @@
                 },
                 "css": {
                   "spans": 30,
-                  "ms": 0
+                  "ms": 0.1
                 }
               },
               "features": {
@@ -624,60 +396,288 @@
               },
               "typing": {
                 "count": 60,
-                "p50Ms": 74.1,
-                "p95Ms": 183.1,
-                "maxMs": 254.8,
-                "meanMs": 85
+                "p50Ms": 78.6,
+                "p95Ms": 157.3,
+                "maxMs": 206.2,
+                "meanMs": 85.3
               },
               "largeFile": {
                 "bytes": 1048614,
                 "lines": 35107,
-                "openMs": 196.5,
+                "openMs": 273.1,
                 "typing": {
                   "count": 30,
-                  "p50Ms": 63.1,
-                  "p95Ms": 163.2,
-                  "maxMs": 222.7,
-                  "meanMs": 81.4
+                  "p50Ms": 52.3,
+                  "p95Ms": 155.1,
+                  "maxMs": 173.1,
+                  "meanMs": 70.1
                 },
                 "scroll": {
-                  "frames": 23,
+                  "frames": 22,
+                  "slowFrames": 21,
+                  "slowFramePct": 95.5,
+                  "p95FrameMs": 200,
+                  "maxFrameMs": 200,
+                  "thresholdMs": 32,
+                  "distancePx": 18500
+                }
+              },
+              "largePlain": {
+                "bytes": 1048614,
+                "openMs": 189.4,
+                "typing": {
+                  "count": 30,
+                  "p50Ms": 87,
+                  "p95Ms": 151.7,
+                  "maxMs": 205.5,
+                  "meanMs": 88.3
+                },
+                "scroll": {
+                  "frames": 22,
+                  "slowFrames": 22,
+                  "slowFramePct": 100,
+                  "p95FrameMs": 200,
+                  "maxFrameMs": 200,
+                  "thresholdMs": 32,
+                  "distancePx": 18800
+                }
+              },
+              "memory": {
+                "usedJSHeapMB": 10.7,
+                "totalJSHeapMB": 13.6
+              },
+              "domNodes": 190,
+              "throttledFrames": 0,
+              "errors": [],
+              "durationMs": 23335.3
+            }
+          },
+          {
+            "engine": "codemirror",
+            "run": 2,
+            "hostReadyMs": 248,
+            "result": {
+              "schema": 1,
+              "engine": "codemirror",
+              "engineVersion": "6.43.15",
+              "inputMode": "editcontext",
+              "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36",
+              "options": {
+                "keys": 60,
+                "keyGapMs": 30,
+                "largeBytes": 1048576,
+                "largeKeys": 30,
+                "scrollMs": 3000,
+                "scrollPxPerMs": 6
+              },
+              "load": {
+                "scriptStartMs": 123.4,
+                "modulesReadyMs": 144,
+                "mountedMs": 155.2,
+                "readyMs": 161.6,
+                "firstPaintMs": null,
+                "firstContentfulPaintMs": null
+              },
+              "highlight": {
+                "javascript": {
+                  "spans": 14,
+                  "ms": 0.3
+                },
+                "typescript": {
+                  "spans": 58,
+                  "ms": 23.9
+                },
+                "python": {
+                  "spans": 49,
+                  "ms": 0.2
+                },
+                "json": {
+                  "spans": 14,
+                  "ms": 0.2
+                },
+                "html": {
+                  "spans": 58,
+                  "ms": 0.5
+                },
+                "css": {
+                  "spans": 30,
+                  "ms": 0.2
+                }
+              },
+              "features": {
+                "replaceAll": true,
+                "completion": true
+              },
+              "typing": {
+                "count": 60,
+                "p50Ms": 81.1,
+                "p95Ms": 164.1,
+                "maxMs": 210.7,
+                "meanMs": 87.9
+              },
+              "largeFile": {
+                "bytes": 1048614,
+                "lines": 35107,
+                "openMs": 160.1,
+                "typing": {
+                  "count": 30,
+                  "p50Ms": 48.2,
+                  "p95Ms": 203.8,
+                  "maxMs": 214.1,
+                  "meanMs": 71.2
+                },
+                "scroll": {
+                  "frames": 22,
+                  "slowFrames": 21,
+                  "slowFramePct": 95.5,
+                  "p95FrameMs": 200.1,
+                  "maxFrameMs": 216.7,
+                  "thresholdMs": 32,
+                  "distancePx": 18900
+                }
+              },
+              "largePlain": {
+                "bytes": 1048614,
+                "openMs": 277.1,
+                "typing": {
+                  "count": 30,
+                  "p50Ms": 89.9,
+                  "p95Ms": 147,
+                  "maxMs": 148.2,
+                  "meanMs": 92.7
+                },
+                "scroll": {
+                  "frames": 22,
+                  "slowFrames": 22,
+                  "slowFramePct": 100,
+                  "p95FrameMs": 183.4,
+                  "maxFrameMs": 216.6,
+                  "thresholdMs": 32,
+                  "distancePx": 18000
+                }
+              },
+              "memory": {
+                "usedJSHeapMB": 10.7,
+                "totalJSHeapMB": 13.6
+              },
+              "domNodes": 191,
+              "throttledFrames": 0,
+              "errors": [],
+              "durationMs": 23686.2
+            }
+          },
+          {
+            "engine": "codemirror",
+            "run": 3,
+            "hostReadyMs": 267,
+            "result": {
+              "schema": 1,
+              "engine": "codemirror",
+              "engineVersion": "6.43.15",
+              "inputMode": "editcontext",
+              "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36",
+              "options": {
+                "keys": 60,
+                "keyGapMs": 30,
+                "largeBytes": 1048576,
+                "largeKeys": 30,
+                "scrollMs": 3000,
+                "scrollPxPerMs": 6
+              },
+              "load": {
+                "scriptStartMs": 115.6,
+                "modulesReadyMs": 147.7,
+                "mountedMs": 157.4,
+                "readyMs": 170.9,
+                "firstPaintMs": null,
+                "firstContentfulPaintMs": null
+              },
+              "highlight": {
+                "javascript": {
+                  "spans": 57,
+                  "ms": 6.2
+                },
+                "typescript": {
+                  "spans": 58,
+                  "ms": 0.4
+                },
+                "python": {
+                  "spans": 49,
+                  "ms": 4.5
+                },
+                "json": {
+                  "spans": 14,
+                  "ms": 0
+                },
+                "html": {
+                  "spans": 58,
+                  "ms": 0
+                },
+                "css": {
+                  "spans": 30,
+                  "ms": 0.1
+                }
+              },
+              "features": {
+                "replaceAll": true,
+                "completion": true
+              },
+              "typing": {
+                "count": 60,
+                "p50Ms": 80.4,
+                "p95Ms": 141.7,
+                "maxMs": 158.1,
+                "meanMs": 88.2
+              },
+              "largeFile": {
+                "bytes": 1048614,
+                "lines": 35107,
+                "openMs": 222.5,
+                "typing": {
+                  "count": 30,
+                  "p50Ms": 59.9,
+                  "p95Ms": 139.9,
+                  "maxMs": 153.1,
+                  "meanMs": 64.2
+                },
+                "scroll": {
+                  "frames": 20,
                   "slowFrames": 20,
-                  "slowFramePct": 87,
-                  "p95FrameMs": 216.6,
-                  "maxFrameMs": 233.2,
+                  "slowFramePct": 100,
+                  "p95FrameMs": 183.3,
+                  "maxFrameMs": 216.7,
                   "thresholdMs": 32,
                   "distancePx": 18100
                 }
               },
               "largePlain": {
                 "bytes": 1048614,
-                "openMs": 222.4,
+                "openMs": 218.1,
                 "typing": {
                   "count": 30,
-                  "p50Ms": 94.2,
-                  "p95Ms": 161.6,
-                  "maxMs": 184.6,
-                  "meanMs": 86.4
+                  "p50Ms": 89,
+                  "p95Ms": 182,
+                  "maxMs": 185.9,
+                  "meanMs": 85
                 },
                 "scroll": {
                   "frames": 23,
-                  "slowFrames": 22,
-                  "slowFramePct": 95.7,
-                  "p95FrameMs": 216.6,
+                  "slowFrames": 23,
+                  "slowFramePct": 100,
+                  "p95FrameMs": 183.2,
                   "maxFrameMs": 216.7,
                   "thresholdMs": 32,
-                  "distancePx": 18500
+                  "distancePx": 19000
                 }
               },
               "memory": {
-                "usedJSHeapMB": 10.1,
+                "usedJSHeapMB": 10.7,
                 "totalJSHeapMB": 13.6
               },
-              "domNodes": 191,
+              "domNodes": 190,
               "throttledFrames": 0,
               "errors": [],
-              "durationMs": 23306.3
+              "durationMs": 23107.2
             }
           }
         ],
@@ -715,14 +715,14 @@
       "summary": {
         "runs": 3,
         "medians": {
-          "readyMs": 588,
-          "typingP50Ms": 69.6,
-          "typingP95Ms": 159,
-          "largeOpenMs": 369.6,
-          "largeTypingP95Ms": 187.6,
-          "scrollSlowFramePct": 95.7,
-          "plainOpenMs": 316.3,
-          "plainTypingP95Ms": 163.7,
+          "readyMs": 570.2,
+          "typingP50Ms": 81.4,
+          "typingP95Ms": 149.6,
+          "largeOpenMs": 482.3,
+          "largeTypingP95Ms": 179.7,
+          "scrollSlowFramePct": 95.5,
+          "plainOpenMs": 375.2,
+          "plainTypingP95Ms": 207,
           "plainScrollSlowFramePct": 100
         },
         "featuresOk": true,
@@ -733,22 +733,22 @@
       },
       "checks": {
         "readyMs": {
-          "value": 588,
+          "value": 570.2,
           "budget": 800,
           "within": true
         },
         "typingP95Ms": {
-          "value": 159,
+          "value": 149.6,
           "budget": 32,
           "within": false
         },
         "inputP95Ms": {
-          "value": 82.2,
+          "value": 120.2,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 95.7,
+          "value": 95.5,
           "budget": 5,
           "within": false
         },
@@ -758,7 +758,7 @@
           "within": true
         },
         "totalPssMB": {
-          "value": 669.6,
+          "value": 620.2,
           "budget": 250,
           "within": false
         },
@@ -770,17 +770,17 @@
       },
       "driver": {
         "engine": "monaco",
-        "startedAt": "2026-11-28T18:14:48.448Z",
+        "startedAt": "2026-11-28T19:31:58.944Z",
         "inputMode": "editcontext",
         "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36",
         "inputLatency": {
           "keys": 60,
           "textMatches": true,
           "count": 60,
-          "p50Ms": 41.2,
-          "p95Ms": 82.2,
-          "maxMs": 133.9,
-          "meanMs": 44.6,
+          "p50Ms": 29.1,
+          "p95Ms": 120.2,
+          "maxMs": 186.7,
+          "meanMs": 43.4,
           "events": {
             "keydown": 60,
             "beforeinput": 60,
@@ -857,33 +857,33 @@
           ]
         },
         "memorySession": {
-          "openMs": 909.8,
+          "openMs": 356.4,
           "scroll": {
             "frames": 14,
             "slowFrames": 12,
             "slowFramePct": 85.7,
-            "p95FrameMs": 416.8,
-            "maxFrameMs": 416.8,
+            "p95FrameMs": 433.3,
+            "maxFrameMs": 433.3,
             "thresholdMs": 32,
-            "distancePx": 12100
+            "distancePx": 12500
           }
         },
         "jsHeap": {
-          "usedMB": 45.2,
+          "usedMB": 42.6,
           "totalMB": 57.5
         },
         "processMemory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 441.9,
+          "appPssMB": 445.7,
           "renderers": [
             {
-              "pid": 9066,
+              "pid": 9601,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 227.7
+              "pssMB": 174.5
             }
           ],
-          "rendererPssMB": 227.7,
-          "totalPssMB": 669.6
+          "rendererPssMB": 174.5,
+          "totalPssMB": 620.2
         },
         "pageErrors": [],
         "reconnects": []
@@ -893,7 +893,7 @@
           {
             "engine": "monaco",
             "run": 1,
-            "hostReadyMs": 1907,
+            "hostReadyMs": 2122,
             "result": {
               "schema": 1,
               "engine": "monaco",
@@ -909,37 +909,37 @@
                 "scrollPxPerMs": 6
               },
               "load": {
-                "scriptStartMs": 1014.8,
-                "modulesReadyMs": 1425.3,
-                "mountedMs": 1593.8,
-                "readyMs": 1614.6,
-                "firstPaintMs": 1448,
+                "scriptStartMs": 1134.6,
+                "modulesReadyMs": 1507.1,
+                "mountedMs": 1721.8,
+                "readyMs": 1784.4,
+                "firstPaintMs": 1520,
                 "firstContentfulPaintMs": null
               },
               "highlight": {
                 "javascript": {
-                  "spans": 6,
-                  "ms": 1111.7
+                  "spans": 79,
+                  "ms": 476.5
                 },
                 "typescript": {
-                  "spans": 18,
-                  "ms": 199.3
+                  "spans": 116,
+                  "ms": 598.4
                 },
                 "python": {
-                  "spans": 76,
-                  "ms": 413.9
+                  "spans": 29,
+                  "ms": 671.2
                 },
                 "json": {
                   "spans": 69,
-                  "ms": 672.4
+                  "ms": 118.7
                 },
                 "html": {
-                  "spans": 3,
-                  "ms": 978.6
+                  "spans": 54,
+                  "ms": 439.2
                 },
                 "css": {
-                  "spans": 61,
-                  "ms": 630.4
+                  "spans": 47,
+                  "ms": 527.2
                 }
               },
               "features": {
@@ -948,66 +948,66 @@
               },
               "typing": {
                 "count": 60,
-                "p50Ms": 69.6,
-                "p95Ms": 159,
-                "maxMs": 213.2,
-                "meanMs": 81.8
+                "p50Ms": 76.9,
+                "p95Ms": 149.6,
+                "maxMs": 219.4,
+                "meanMs": 87.4
               },
               "largeFile": {
                 "bytes": 1048614,
                 "lines": 35107,
-                "openMs": 593.1,
+                "openMs": 482.3,
                 "typing": {
                   "count": 30,
-                  "p50Ms": 86.5,
-                  "p95Ms": 217.2,
-                  "maxMs": 663.7,
-                  "meanMs": 118.7
+                  "p50Ms": 107,
+                  "p95Ms": 228.3,
+                  "maxMs": 849.1,
+                  "meanMs": 131.4
+                },
+                "scroll": {
+                  "frames": 22,
+                  "slowFrames": 22,
+                  "slowFramePct": 100,
+                  "p95FrameMs": 199.9,
+                  "maxFrameMs": 216.7,
+                  "thresholdMs": 32,
+                  "distancePx": 19201
+                }
+              },
+              "largePlain": {
+                "bytes": 1048614,
+                "openMs": 346.9,
+                "typing": {
+                  "count": 30,
+                  "p50Ms": 97.5,
+                  "p95Ms": 212,
+                  "maxMs": 243,
+                  "meanMs": 106.7
                 },
                 "scroll": {
                   "frames": 20,
                   "slowFrames": 20,
                   "slowFramePct": 100,
-                  "p95FrameMs": 200,
-                  "maxFrameMs": 200,
+                  "p95FrameMs": 183.4,
+                  "maxFrameMs": 216.7,
                   "thresholdMs": 32,
-                  "distancePx": 18299
-                }
-              },
-              "largePlain": {
-                "bytes": 1048614,
-                "openMs": 324.2,
-                "typing": {
-                  "count": 30,
-                  "p50Ms": 79.3,
-                  "p95Ms": 151.2,
-                  "maxMs": 151.3,
-                  "meanMs": 81.3
-                },
-                "scroll": {
-                  "frames": 22,
-                  "slowFrames": 22,
-                  "slowFramePct": 100,
-                  "p95FrameMs": 200,
-                  "maxFrameMs": 249.9,
-                  "thresholdMs": 32,
-                  "distancePx": 19001
+                  "distancePx": 18001
                 }
               },
               "memory": {
-                "usedJSHeapMB": 45.2,
+                "usedJSHeapMB": 42.6,
                 "totalJSHeapMB": 57.5
               },
-              "domNodes": 366,
+              "domNodes": 368,
               "throttledFrames": 0,
               "errors": [],
-              "durationMs": 27708
+              "durationMs": 28521.6
             }
           },
           {
             "engine": "monaco",
             "run": 2,
-            "hostReadyMs": 820,
+            "hostReadyMs": 764,
             "result": {
               "schema": 1,
               "engine": "monaco",
@@ -1023,37 +1023,37 @@
                 "scrollPxPerMs": 6
               },
               "load": {
-                "scriptStartMs": 498.5,
-                "modulesReadyMs": 530.1,
-                "mountedMs": 578.3,
-                "readyMs": 588,
+                "scriptStartMs": 426.6,
+                "modulesReadyMs": 494.2,
+                "mountedMs": 557,
+                "readyMs": 570.2,
                 "firstPaintMs": null,
                 "firstContentfulPaintMs": null
               },
               "highlight": {
                 "javascript": {
-                  "spans": 6,
-                  "ms": 984.1
+                  "spans": 95,
+                  "ms": 501.7
                 },
                 "typescript": {
-                  "spans": 19,
-                  "ms": 749.6
+                  "spans": 8,
+                  "ms": 696.1
                 },
                 "python": {
-                  "spans": 17,
-                  "ms": 271.9
+                  "spans": 76,
+                  "ms": 563.4
                 },
                 "json": {
                   "spans": 69,
-                  "ms": 449.7
+                  "ms": 834.2
                 },
                 "html": {
-                  "spans": 105,
-                  "ms": 643
+                  "spans": 103,
+                  "ms": 474.8
                 },
                 "css": {
-                  "spans": 61,
-                  "ms": 472.1
+                  "spans": 5,
+                  "ms": 642.2
                 }
               },
               "features": {
@@ -1062,66 +1062,66 @@
               },
               "typing": {
                 "count": 60,
-                "p50Ms": 69.4,
-                "p95Ms": 154,
-                "maxMs": 204.2,
-                "meanMs": 79.3
+                "p50Ms": 81.4,
+                "p95Ms": 165.4,
+                "maxMs": 234.6,
+                "meanMs": 90.3
               },
               "largeFile": {
                 "bytes": 1048614,
                 "lines": 35107,
-                "openMs": 369.6,
+                "openMs": 475.8,
                 "typing": {
                   "count": 30,
-                  "p50Ms": 78.2,
-                  "p95Ms": 187.6,
-                  "maxMs": 248.7,
-                  "meanMs": 83.7
+                  "p50Ms": 97.1,
+                  "p95Ms": 170.7,
+                  "maxMs": 187.4,
+                  "meanMs": 96.8
                 },
                 "scroll": {
-                  "frames": 23,
-                  "slowFrames": 22,
-                  "slowFramePct": 95.7,
-                  "p95FrameMs": 216.6,
-                  "maxFrameMs": 233.4,
+                  "frames": 22,
+                  "slowFrames": 21,
+                  "slowFramePct": 95.5,
+                  "p95FrameMs": 200,
+                  "maxFrameMs": 200,
                   "thresholdMs": 32,
-                  "distancePx": 18901
+                  "distancePx": 18700
                 }
               },
               "largePlain": {
                 "bytes": 1048614,
-                "openMs": 316.3,
+                "openMs": 375.2,
                 "typing": {
                   "count": 30,
-                  "p50Ms": 73.8,
-                  "p95Ms": 163.7,
-                  "maxMs": 167.8,
-                  "meanMs": 80.8
+                  "p50Ms": 88,
+                  "p95Ms": 207,
+                  "maxMs": 207.1,
+                  "meanMs": 96.4
                 },
                 "scroll": {
                   "frames": 22,
                   "slowFrames": 22,
                   "slowFramePct": 100,
-                  "p95FrameMs": 200,
+                  "p95FrameMs": 183.3,
                   "maxFrameMs": 216.7,
                   "thresholdMs": 32,
-                  "distancePx": 18500
+                  "distancePx": 18000
                 }
               },
               "memory": {
-                "usedJSHeapMB": 45.2,
+                "usedJSHeapMB": 42.6,
                 "totalJSHeapMB": 57.5
               },
               "domNodes": 364,
               "throttledFrames": 0,
               "errors": [],
-              "durationMs": 25957.1
+              "durationMs": 27837.5
             }
           },
           {
             "engine": "monaco",
             "run": 3,
-            "hostReadyMs": 685,
+            "hostReadyMs": 888,
             "result": {
               "schema": 1,
               "engine": "monaco",
@@ -1137,37 +1137,37 @@
                 "scrollPxPerMs": 6
               },
               "load": {
-                "scriptStartMs": 348,
-                "modulesReadyMs": 375.7,
-                "mountedMs": 411.9,
-                "readyMs": 448.6,
+                "scriptStartMs": 378.6,
+                "modulesReadyMs": 474.3,
+                "mountedMs": 516.4,
+                "readyMs": 527,
                 "firstPaintMs": null,
                 "firstContentfulPaintMs": null
               },
               "highlight": {
                 "javascript": {
-                  "spans": 6,
-                  "ms": 1575
+                  "spans": 70,
+                  "ms": 543.7
                 },
                 "typescript": {
                   "spans": 116,
-                  "ms": 457.7
+                  "ms": 570.8
                 },
                 "python": {
-                  "spans": 76,
-                  "ms": 585.1
+                  "spans": 29,
+                  "ms": 575
                 },
                 "json": {
                   "spans": 69,
-                  "ms": 534.4
+                  "ms": 758.1
                 },
                 "html": {
-                  "spans": 103,
-                  "ms": 261.8
+                  "spans": 12,
+                  "ms": 673.4
                 },
                 "css": {
-                  "spans": 61,
-                  "ms": 643
+                  "spans": 2,
+                  "ms": 786.9
                 }
               },
               "features": {
@@ -1176,60 +1176,60 @@
               },
               "typing": {
                 "count": 60,
-                "p50Ms": 73.2,
-                "p95Ms": 177,
-                "maxMs": 215.8,
-                "meanMs": 80.6
+                "p50Ms": 82.4,
+                "p95Ms": 140.7,
+                "maxMs": 183,
+                "meanMs": 85.2
               },
               "largeFile": {
                 "bytes": 1048614,
                 "lines": 35107,
-                "openMs": 198.2,
+                "openMs": 502.9,
                 "typing": {
                   "count": 30,
-                  "p50Ms": 68.5,
-                  "p95Ms": 154.2,
-                  "maxMs": 209.3,
-                  "meanMs": 76
+                  "p50Ms": 82.4,
+                  "p95Ms": 179.7,
+                  "maxMs": 185.9,
+                  "meanMs": 85.5
                 },
                 "scroll": {
-                  "frames": 25,
-                  "slowFrames": 23,
-                  "slowFramePct": 92,
-                  "p95FrameMs": 183.4,
-                  "maxFrameMs": 200,
+                  "frames": 20,
+                  "slowFrames": 19,
+                  "slowFramePct": 95,
+                  "p95FrameMs": 216.6,
+                  "maxFrameMs": 250,
                   "thresholdMs": 32,
-                  "distancePx": 18600
+                  "distancePx": 18300
                 }
               },
               "largePlain": {
                 "bytes": 1048614,
-                "openMs": 244.9,
+                "openMs": 422.8,
                 "typing": {
                   "count": 30,
-                  "p50Ms": 63.5,
-                  "p95Ms": 192.7,
-                  "maxMs": 240.3,
-                  "meanMs": 80.7
+                  "p50Ms": 81.7,
+                  "p95Ms": 152.6,
+                  "maxMs": 176,
+                  "meanMs": 84.2
                 },
                 "scroll": {
-                  "frames": 23,
-                  "slowFrames": 22,
-                  "slowFramePct": 95.7,
-                  "p95FrameMs": 199.9,
-                  "maxFrameMs": 200.1,
+                  "frames": 21,
+                  "slowFrames": 21,
+                  "slowFramePct": 100,
+                  "p95FrameMs": 183.4,
+                  "maxFrameMs": 183.4,
                   "thresholdMs": 32,
-                  "distancePx": 18500
+                  "distancePx": 18100
                 }
               },
               "memory": {
-                "usedJSHeapMB": 45.2,
+                "usedJSHeapMB": 42.6,
                 "totalJSHeapMB": 57.5
               },
-              "domNodes": 360,
+              "domNodes": 364,
               "throttledFrames": 0,
               "errors": [],
-              "durationMs": 26170.1
+              "durationMs": 27129.4
             }
           }
         ],

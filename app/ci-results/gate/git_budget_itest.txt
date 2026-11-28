@@ -1,0 +1,335 @@
+Resolving dependencies...
+Downloading packages...
+  built_collection 5.1.2 (6.0.0 available)
+  built_value 8.13.0 (8.13.1 available)
+  cli_util 0.6.0 (0.6.1 available)
+  code_assets 2.1.0 (2.2.0 available)
+  cupertino_ui 1.1.6 (1.1.7 available)
+  drift 2.35.3 (2.35.4 available)
+  drift_dev 2.35.2 (2.35.3 available)
+  flutter_riverpod 3.4.3 (3.5.0 available)
+  go_router 18.1.3 (18.1.4 available)
+  jni 1.1.2 (1.2.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.10.0 (1.11.1 available)
+  native_toolchain_c 0.19.5 (0.19.6 available)
+  objective_c 9.6.2 (9.6.4 available)
+  pigeon 29.2.0 (30.0.4 available)
+  riverpod 3.4.3 (3.5.0 available)
+  shared_preferences_android 2.5.4 (2.5.5 available)
+  shared_preferences_foundation 2.6.1 (2.6.2 available)
+  sqlite3 3.9.0 (3.9.2 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies!
+20 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/CodeForge-/CodeForge-/app/integration_test/phone_git_test.dart
+Running Gradle task 'assembleDebug'...                             17.5s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...        2,672ms
+00:00 +0: git: 10,000 files, their commit and a clone of them on a phone (G6)
+GIT_GATE phone status_untracked files=10000 n=5 p50_ms=203.0 p95_ms=243.2 max_ms=243.2 min_ms=176.9 under_budget=1
+FOLDERGATE 1795896747865.1 mem git-untracked
+folder gate: request 1795896747865.1 answered app:495017,renderer:90195,renderers:1,via:services,javaheap:15884,nativeheap:89660,code:43376,stack:2108,graphics:0,privateother:305068,system:38921,unknown:320568,rgraphics:0
+GIT_GATE phone frames_commit frames=86 slow=86 slow_pct=100.0 frozen=0 p95_ms=357.8 max_ms=468.5 longest_gap_ms=316.7 under_budget=0
+GIT_GATE phone status_clean files=10000 n=20 p50_ms=379.7 p95_ms=644.3 max_ms=705.6 min_ms=239.1 under_budget=0
+GIT_GATE phone frames_status frames=78 slow=78 slow_pct=100.0 frozen=0 p95_ms=313.4 max_ms=329.5 longest_gap_ms=233.3 under_budget=0
+GIT_GATE phone status_changed files=10000 n=10 p50_ms=145.7 p95_ms=277.8 max_ms=277.8 min_ms=113.9 under_budget=1
+GIT_GATE phone clone step=panel_closed
+GIT_GATE phone clone step=home
+GIT_GATE phone clone step=dialog
+GIT_GATE phone clone step=typed url_chars=31 url_held=31 name_held="git-phone-clone"
+GIT_GATE phone clone step=confirmed
+GIT_GATE phone clone step=asked
+GIT_GATE phone clone step=answered
+GIT_GATE phone clone step=landed
+══╡ EXCEPTION CAUGHT BY RIVERPOD ╞══════════════════════════════════════════════════════════════════
+The following assertion was thrown:
+Tried to modify a provider while the widget tree was building.
+If you are encountering this error, chances are you tried to modify a provider
+in a widget life-cycle, such as but not limited to:
+- build
+- initState
+- dispose
+- didUpdateWidget
+- didChangeDependencies
+
+Modifying a provider inside those life-cycles is not allowed, as it could
+lead to an inconsistent UI state. For example, two widgets could listen to the
+same provider, but incorrectly receive different states.
+
+
+To fix this problem, you have one of two solutions:
+- (preferred) Move the logic for modifying your provider outside of a widget
+  life-cycle. For example, maybe you could update your provider inside a button's
+  onPressed instead.
+
+- Delay your modification, such as by encapsulating the modification
+  in a `Future(() {...})`.
+  This will perform your update after the widget tree is done building.
+
+When the exception was thrown, this was the stack:
+#0      _UncontrolledProviderScopeState._debugCanModifyProviders (package:flutter_riverpod/src/core/provider_scope.dart:374:7)
+#1      ProviderElement._debugAssertNotificationAllowed (package:riverpod/src/core/element.dart:813:30)
+#2      ProviderElement._notifyListeners (package:riverpod/src/core/element.dart:871:38)
+#3      ProviderElement.setValue (package:riverpod/src/core/element.dart:478:7)
+#4      ElementWithFuture.asyncTransition (package:riverpod/src/core/element.dart:66:18)
+#5      ElementWithFuture.onData (package:riverpod/src/core/element.dart:145:22)
+#6      AsyncValueExtensions.map (package:riverpod/src/core/async_value.dart:158:20)
+#7      ElementWithFuture.setValue (package:riverpod/src/core/element.dart:74:18)
+#8      SyncProviderElement.setValueFromState (package:riverpod/src/core/element.dart:1449:43)
+#9      AnyNotifier.state= (package:riverpod/src/core/provider/notifier_provider.dart:94:18)
+#10     GitPanelController.reload (package:codeforge/application/git/git_panel_controller.dart:197:5)
+#11     GitPanelController.build.<anonymous closure> (package:codeforge/application/git/git_panel_controller.dart:171:27)
+#12     InternalProviderContainer.runBinaryGuarded (package:riverpod/src/core/provider_container.dart:812:9)
+#13     ProviderSubscriptionImpl._notifyData (package:riverpod/src/core/provider_subscription.dart:203:32)
+#14     _ProviderSelector._selectOnChange (package:riverpod/src/core/modifiers/select.dart:120:19)
+#15     _ProviderSelector._addListener.<anonymous closure> (package:riverpod/src/core/modifiers/select.dart:140:9)
+#16     InternalProviderContainer.runBinaryGuarded (package:riverpod/src/core/provider_container.dart:812:9)
+#17     ProviderSubscriptionImpl._notifyData (package:riverpod/src/core/provider_subscription.dart:203:32)
+#18     InternalProviderContainer.runBinaryGuarded (package:riverpod/src/core/provider_container.dart:812:9)
+#19     ProviderElement._notifyListeners (package:riverpod/src/core/element.dart:910:21)
+#20     ProviderElement._performRebuild (package:riverpod/src/core/element.dart:653:9)
+#21     ProviderElement.flush (package:riverpod/src/core/element.dart:710:9)
+#22     $ProviderBaseImpl._addListener (package:riverpod/src/core/provider/provider.dart:119:24)
+#23     ProviderContainer.listen (package:riverpod/src/core/provider_container.dart:1141:26)
+#24     ConsumerStatefulElement.watch.<anonymous closure> (package:flutter_riverpod/src/core/consumer.dart:490:37)
+#25     _LinkedHashMapMixin.putIfAbsent (dart:_compact_hash:631:23)
+#26     ConsumerStatefulElement.watch (package:flutter_riverpod/src/core/consumer.dart:483:14)
+#27     _BranchChip.build (package:codeforge/features/workbench/workbench_screen.dart:815:21)
+#28     _ConsumerState.build (package:flutter_riverpod/src/core/consumer.dart:283:48)
+#29     StatefulElement.build (package:flutter/src/widgets/framework.dart:5949:27)
+#30     ConsumerStatefulElement.build (package:flutter_riverpod/src/core/consumer.dart:460:20)
+#31     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+#32     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#33     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#34     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5817:5)
+#35     StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5991:11)
+#36     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5811:5)
+#37     ConsumerStatefulElement.mount (package:flutter_riverpod/src/core/consumer.dart:389:11)
+#38     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#39     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7288:36)
+#40     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7303:32)
+...     Normal element mounting (30 frames)
+#70     ConsumerStatefulElement.mount (package:flutter_riverpod/src/core/consumer.dart:389:11)
+#71     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#72     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7288:36)
+#73     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7303:32)
+#74     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#75     Element.updateChild (package:flutter/src/widgets/framework.dart:4077:18)
+#76     _LayoutBuilderElement._rebuildWithConstraints.updateChildCallback (package:flutter/src/widgets/layout_builder.dart:247:18)
+#77     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3119:19)
+#78     _LayoutBuilderElement._rebuildWithConstraints (package:flutter/src/widgets/layout_builder.dart:270:12)
+#79     RenderAbstractLayoutBuilderMixin.layoutCallback (package:flutter/src/widgets/layout_builder.dart:333:38)
+#80     RenderObjectWithLayoutCallbackMixin.runLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:4319:33)
+#81     RenderObject.invokeLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:3048:17)
+#82     PipelineOwner._enableMutationsToDirtySubtrees (package:flutter/src/rendering/object.dart:1224:15)
+#83     RenderObject.invokeLayoutCallback (package:flutter/src/rendering/object.dart:3047:14)
+#84     RenderObjectWithLayoutCallbackMixin.runLayoutCallback (package:flutter/src/rendering/object.dart:4319:5)
+#85     _RenderLayoutBuilder.performLayout (package:flutter/src/widgets/layout_builder.dart:447:5)
+#86     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#87     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:258:12)
+#88     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#89     MultiChildLayoutDelegate.layoutChild (package:flutter/src/rendering/custom_layout.dart:180:12)
+#90     _ScaffoldLayout.performLayout (package:material_ui/src/scaffold.dart:1158:7)
+#91     MultiChildLayoutDelegate._callPerformLayout (package:flutter/src/rendering/custom_layout.dart:246:7)
+#92     RenderCustomMultiChildLayoutBox.performLayout (package:flutter/src/rendering/custom_layout.dart:414:14)
+#93     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#94     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#95     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#96     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#97     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1554:11)
+#98     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#99     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#100    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#101    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#102    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#103    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#104    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#105    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#106    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#107    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#108    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#109    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#110    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#111    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#112    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#113    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#114    RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3860:13)
+#115    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#116    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#117    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#118    _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1125:13)
+#119    _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1490:9)
+#120    RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2777:7)
+#121    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1175:18)
+#122    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1188:15)
+#123    RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:692:23)
+#124    WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1587:13)
+#125    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#126    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+#127    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+#128    LiveTestWidgetsFlutterBinding._handleDrawFrame (package:flutter_test/src/binding.dart:2941:13)
+#130    LiveTestWidgetsFlutterBinding.handleDrawFrame (package:flutter_test/src/binding.dart:2930:18)
+#131    SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+#133    _invoke (dart:ui/hooks.dart:443:10)
+#134    PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+#135    _drawFrame (dart:ui/hooks.dart:413:31)
+(elided 2 frames from dart:async)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY RIVERPOD ╞══════════════════════════════════════════════════════════════════
+The following assertion was thrown:
+Tried to modify a provider while the widget tree was building.
+If you are encountering this error, chances are you tried to modify a provider
+in a widget life-cycle, such as but not limited to:
+- build
+- initState
+- dispose
+- didUpdateWidget
+- didChangeDependencies
+
+Modifying a provider inside those life-cycles is not allowed, as it could
+lead to an inconsistent UI state. For example, two widgets could listen to the
+same provider, but incorrectly receive different states.
+
+
+To fix this problem, you have one of two solutions:
+- (preferred) Move the logic for modifying your provider outside of a widget
+  life-cycle. For example, maybe you could update your provider inside a button's
+  onPressed instead.
+
+- Delay your modification, such as by encapsulating the modification
+  in a `Future(() {...})`.
+  This will perform your update after the widget tree is done building.
+
+When the exception was thrown, this was the stack:
+#0      _UncontrolledProviderScopeState._debugCanModifyProviders (package:flutter_riverpod/src/core/provider_scope.dart:374:7)
+#1      ProviderElement._debugAssertNotificationAllowed (package:riverpod/src/core/element.dart:813:30)
+#2      ProviderElement._notifyListeners (package:riverpod/src/core/element.dart:871:38)
+#3      ProviderElement.setValue (package:riverpod/src/core/element.dart:478:7)
+#4      ElementWithFuture.asyncTransition (package:riverpod/src/core/element.dart:66:18)
+#5      ElementWithFuture.onData (package:riverpod/src/core/element.dart:145:22)
+#6      AsyncValueExtensions.map (package:riverpod/src/core/async_value.dart:158:20)
+#7      ElementWithFuture.setValue (package:riverpod/src/core/element.dart:74:18)
+#8      SyncProviderElement.setValueFromState (package:riverpod/src/core/element.dart:1449:43)
+#9      AnyNotifier.state= (package:riverpod/src/core/provider/notifier_provider.dart:94:18)
+#10     GitPanelController.reload (package:codeforge/application/git/git_panel_controller.dart:197:5)
+#11     GitPanelController.build.<anonymous closure> (package:codeforge/application/git/git_panel_controller.dart:175:27)
+#12     InternalProviderContainer.runBinaryGuarded (package:riverpod/src/core/provider_container.dart:812:9)
+#13     ProviderSubscriptionImpl._notifyData (package:riverpod/src/core/provider_subscription.dart:203:32)
+#14     _ProviderSelector._selectOnChange (package:riverpod/src/core/modifiers/select.dart:120:19)
+#15     _ProviderSelector._addListener.<anonymous closure> (package:riverpod/src/core/modifiers/select.dart:140:9)
+#16     InternalProviderContainer.runBinaryGuarded (package:riverpod/src/core/provider_container.dart:812:9)
+#17     ProviderSubscriptionImpl._notifyData (package:riverpod/src/core/provider_subscription.dart:203:32)
+#18     InternalProviderContainer.runBinaryGuarded (package:riverpod/src/core/provider_container.dart:812:9)
+#19     ProviderElement._notifyListeners (package:riverpod/src/core/element.dart:910:21)
+#20     ProviderElement._performRebuild (package:riverpod/src/core/element.dart:653:9)
+#21     ProviderElement.flush (package:riverpod/src/core/element.dart:710:9)
+#22     $ProviderBaseImpl._addListener (package:riverpod/src/core/provider/provider.dart:119:24)
+#23     ProviderContainer.listen (package:riverpod/src/core/provider_container.dart:1141:26)
+#24     ConsumerStatefulElement.watch.<anonymous closure> (package:flutter_riverpod/src/core/consumer.dart:490:37)
+#25     _LinkedHashMapMixin.putIfAbsent (dart:_compact_hash:631:23)
+#26     ConsumerStatefulElement.watch (package:flutter_riverpod/src/core/consumer.dart:483:14)
+#27     _BranchChip.build (package:codeforge/features/workbench/workbench_screen.dart:815:21)
+#28     _ConsumerState.build (package:flutter_riverpod/src/core/consumer.dart:283:48)
+#29     StatefulElement.build (package:flutter/src/widgets/framework.dart:5949:27)
+#30     ConsumerStatefulElement.build (package:flutter_riverpod/src/core/consumer.dart:460:20)
+#31     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+#32     StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#33     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#34     ComponentElement._firstBuild (package:flutter/src/widgets/framework.dart:5817:5)
+#35     StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5991:11)
+#36     ComponentElement.mount (package:flutter/src/widgets/framework.dart:5811:5)
+#37     ConsumerStatefulElement.mount (package:flutter_riverpod/src/core/consumer.dart:389:11)
+#38     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#39     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7288:36)
+#40     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7303:32)
+...     Normal element mounting (30 frames)
+#70     ConsumerStatefulElement.mount (package:flutter_riverpod/src/core/consumer.dart:389:11)
+#71     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#72     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7288:36)
+#73     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7303:32)
+#74     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#75     Element.updateChild (package:flutter/src/widgets/framework.dart:4077:18)
+#76     _LayoutBuilderElement._rebuildWithConstraints.updateChildCallback (package:flutter/src/widgets/layout_builder.dart:247:18)
+#77     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3119:19)
+#78     _LayoutBuilderElement._rebuildWithConstraints (package:flutter/src/widgets/layout_builder.dart:270:12)
+#79     RenderAbstractLayoutBuilderMixin.layoutCallback (package:flutter/src/widgets/layout_builder.dart:333:38)
+#80     RenderObjectWithLayoutCallbackMixin.runLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:4319:33)
+#81     RenderObject.invokeLayoutCallback.<anonymous closure> (package:flutter/src/rendering/object.dart:3048:17)
+#82     PipelineOwner._enableMutationsToDirtySubtrees (package:flutter/src/rendering/object.dart:1224:15)
+#83     RenderObject.invokeLayoutCallback (package:flutter/src/rendering/object.dart:3047:14)
+#84     RenderObjectWithLayoutCallbackMixin.runLayoutCallback (package:flutter/src/rendering/object.dart:4319:5)
+#85     _RenderLayoutBuilder.performLayout (package:flutter/src/widgets/layout_builder.dart:447:5)
+#86     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#87     RenderPadding.performLayout (package:flutter/src/rendering/shifted_box.dart:258:12)
+#88     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#89     MultiChildLayoutDelegate.layoutChild (package:flutter/src/rendering/custom_layout.dart:180:12)
+#90     _ScaffoldLayout.performLayout (package:material_ui/src/scaffold.dart:1158:7)
+#91     MultiChildLayoutDelegate._callPerformLayout (package:flutter/src/rendering/custom_layout.dart:246:7)
+#92     RenderCustomMultiChildLayoutBox.performLayout (package:flutter/src/rendering/custom_layout.dart:414:14)
+#93     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#94     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#95     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#96     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#97     _RenderCustomClip.performLayout (package:flutter/src/rendering/proxy_box.dart:1554:11)
+#98     RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#99     RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#100    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#101    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#102    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#103    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#104    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#105    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#106    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#107    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#108    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#109    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#110    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#111    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#112    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#113    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#114    RenderOffstage.performLayout (package:flutter/src/rendering/proxy_box.dart:3860:13)
+#115    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#116    RenderProxyBoxMixin.performLayout (package:flutter/src/rendering/proxy_box.dart:116:18)
+#117    RenderObject.layout (package:flutter/src/rendering/object.dart:2929:7)
+#118    _RenderTheaterMixin.layoutChild (package:flutter/src/widgets/overlay.dart:1125:13)
+#119    _RenderTheater.performLayout (package:flutter/src/widgets/overlay.dart:1490:9)
+#120    RenderObject._layoutWithoutResize (package:flutter/src/rendering/object.dart:2777:7)
+#121    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1175:18)
+#122    PipelineOwner.flushLayout (package:flutter/src/rendering/object.dart:1188:15)
+#123    RendererBinding.drawFrame (package:flutter/src/rendering/binding.dart:692:23)
+#124    WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1587:13)
+#125    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#126    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+#127    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+#128    LiveTestWidgetsFlutterBinding._handleDrawFrame (package:flutter_test/src/binding.dart:2941:13)
+#130    LiveTestWidgetsFlutterBinding.handleDrawFrame (package:flutter_test/src/binding.dart:2930:18)
+#131    SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+#133    _invoke (dart:ui/hooks.dart:443:10)
+#134    PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+#135    _drawFrame (dart:ui/hooks.dart:413:31)
+(elided 2 frames from dart:async)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+GIT_GATE phone frames_clone frames=89 slow=89 slow_pct=100.0 frozen=0 p95_ms=398.7 max_ms=644.2 longest_gap_ms=366.7 under_budget=0
+FOLDERGATE 1795896747865.2 mem git-clone
+folder gate: request 1795896747865.2 answered app:495247,renderer:89306,renderers:1,via:services,javaheap:12892,nativeheap:69524,code:44232,stack:2224,graphics:0,privateother:319728,system:46647,unknown:336268,rgraphics:0
+git gate server: ended ended null 
+GIT_GATE phone memory before_mb=571.5 after_mb=570.9 renderers=1 build=debug
+CODEFORGE_GIT_JSON 1/3 {"test":"phone_git","build":"debug","files":10000,"writtenMs":658,"budgets":{"statusP95Ms":500.0,"slowFrameMs":32.0,"slowFramePct":5.0,"frozenFrameMs":700.0},"status":{"untracked":{"label":"untracked","files":10000,"samples":5,"p50Ms":203.0,"p95Ms":243.2,"maxMs":243.2,"minMs":176.9,"budgetMs":500.0,"underBudget":true},"clean":{"label":"clean","files":10000,"samples":20,"p50Ms":379.7,"p95Ms":644.3,"maxMs":705.6,"minMs":239.1,"budgetMs":500.0,"underBudget":false},"changed":{"label":"changed","files":10000,"samples":10,"p50Ms":145.7,"p95Ms":277.8,"maxMs":277.8,"minMs":113.9,"budgetMs":500.0,"underBudget":true}},"commit":{"ms":11409,"frames":{"frames":86,"slowFrames":86,"slowFramePct":100.0,"frozenFrames":0,"p95TotalMs":357.8,"maxTotalMs":468.5,"p95BuildMs":125.1,"p95RasterMs":150.4,"longestGa
+CODEFORGE_GIT_JSON 2/3 pMs":316.7,"windowed":true}},"statusFrames":{"frames":78,"slowFrames":78,"slowFramePct":100.0,"frozenFrames":0,"p95TotalMs":313.4,"maxTotalMs":329.5,"p95BuildMs":95.9,"p95RasterMs":155.6,"longestGapMs":233.3,"windowed":true},"clone":{"ms":9905,"serverStartMs":592,"credentialAsks":1,"frames":{"frames":89,"slowFrames":89,"slowFramePct":100.0,"frozenFrames":0,"p95TotalMs":398.7,"maxTotalMs":644.2,"p95BuildMs":140.3,"p95RasterMs":159.6,"longestGapMs":366.7,"windowed":true}},"memory":{"before":{"appMb":483.4,"rendererMb":88.1,"renderers":1,"totalMb":571.5,"appRowsMb":{"javaheap":15.5,"nativeheap":87.6,"code":42.4,"stack":2.1,"graphics":0.0,"privateother":297.9,"system":38.0,"unknown":313.1},"rendererGraphicsMb":0.0},"after":{"appMb":483.6,"rendererMb":87.2,"renderers":1,"totalMb":570.9,"appRows
+CODEFORGE_GIT_JSON 3/3 Mb":{"javaheap":12.6,"nativeheap":67.9,"code":43.2,"stack":2.2,"graphics":0.0,"privateother":312.2,"system":45.6,"unknown":328.4},"rendererGraphicsMb":0.0},"deltaMb":-0.6}}
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:08 +0 -1: git: 10,000 files, their commit and a clone of them on a phone (G6) [E]
+  Test failed. See exception logs above.
+  The test description was: git: 10,000 files, their commit and a clone of them on a phone (G6)
+  
+01:08 +0 -1: (tearDownAll)
+01:10 +0 -1: Some tests failed.
+
+Failing tests:
+  /home/runner/work/CodeForge-/CodeForge-/app/integration_test/phone_git_test.dart: git: 10,000 files, their commit and a clone of them on a phone (G6)
