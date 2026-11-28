@@ -7,26 +7,26 @@ Large-file policy: plain text above 524288 characters; files over 10485760 bytes
 open: documents.open until the page shows the document (app side, read+decode / bridge+page);
 page: its own work on the doc.open message / until the next frame was painted;
 typing: input to frame, median / p95 (the budget is on p95).
-file            language    MiB  lines   open ms  app/bridge  page ms      long tasks  scroll slow  typing p50/p95  memory MB  save ms
-large_512kb.js  javascript  0.5  17621   152      81/71       56/72.2      5, 427 ms   89.3 % ✗     44/110.1 ms ✗   542.2 ✗    90
-large_1mb.js    plaintext*  1    35107   135      68/67       13.8/20.1    1, 55 ms    90.6 % ✗     22.1/94.9 ms ✗  569.1 ✗    73
-large_1mb.txt   plaintext   1    35107   154      81/73       33.3/39.7    1, 63 ms    92.9 % ✗     22.1/87.5 ms ✗  563.9 ✗    164
-large_5mb.js    plaintext*  5    174624  614      272/342     118.7/147.5  1, 259 ms   93.5 % ✗     25.2/70.7 ms ✗  614.2 ✗    305
-large_5mb.txt   plaintext   5    174624  523      253/270     126.6/131.9  1, 225 ms   93.5 % ✗     26.1/75.7 ms ✗  657.3 ✗    346
-large_10mb.js   plaintext*  10   347776  1111     543/568     82.8/115.4   1, 442 ms   89.7 % ✗     17.2/59 ms ✗    708.3 ✗    597
-large_10mb.txt  plaintext   10   347776  959      506/453     123.4/139.7  1, 362 ms   90 % ✗       19.9/98.9 ms ✗  820.8 ✗    547
+file            language    MiB  lines   open ms  app/bridge  page ms      long tasks  scroll slow  typing p50/p95   memory MB  save ms
+large_512kb.js  javascript  0.5  17621   182      87/95       86.7/106.3   4, 399 ms   88 % ✗       81.7/220.5 ms ✗  530.9 ✗    130
+large_1mb.js    plaintext*  1    35107   170      101/69      25/40.8      2, 103 ms   85.7 % ✗     47.1/144.6 ms ✗  579.7 ✗    108
+large_1mb.txt   plaintext   1    35107   202      126/76      17.9/37      1, 66 ms    88.5 % ✗     44.9/113.6 ms ✗  572.6 ✗    263
+large_5mb.js    plaintext*  5    174624  707      307/400     120.6/136.5  2, 396 ms   88.9 % ✗     47.6/100.5 ms ✗  618.7 ✗    465
+large_5mb.txt   plaintext   5    174624  613      285/328     142.8/150.8  2, 323 ms   92.3 % ✗     44.2/114.2 ms ✗  672.6 ✗    501
+large_10mb.js   plaintext*  10   347776  1392     604/788     164.3/201.1  1, 647 ms   88.5 % ✗     42.7/123.8 ms ✗  725.1 ✗    803
+large_10mb.txt  plaintext   10   347776  1270     665/605     130.6/143.1  1, 471 ms   87.5 % ✗     38.5/113.5 ms ✗  833.4 ✗    923
 * plain text by the large-file policy: highlighting, folding and syntax indentation are off
 
-Before the first open: app 421.9 MB + renderers 95.7 MB = 517.6 MB
+Before the first open: app 428.5 MB + renderers 84.8 MB = 513.3 MB
 
 Session store (ADR-0008), median ms per write, synchronous NORMAL (the app) against FULL:
 size            snapshot NORMAL  snapshot FULL  digest (UI isolate)
-1 MiB           28               15             24
-5 MiB           100              86             52
-10 MiB          173              168            103
-1 change (x20)  0.4              0.7
+1 MiB           26               27             10
+5 MiB           151              130            74
+10 MiB          197              154            114
+1 change (x20)  0.7              0.8
 
-Release build, session restored with large_1mb.js open: app 133.6 MB + renderers 102.3 MB = 235.9 MB ✓
+Release build, session restored with large_1mb.js open: app 146.6 MB + renderers 91.3 MB = 237.9 MB ✓
 
 Notes: the emulator renders in software, which bounds every frame-timed number (ADR-0004);
 compare sizes and languages with each other, not with the budgets. App-side times come from a
