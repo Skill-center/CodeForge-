@@ -1,14 +1,23 @@
 ok   exactly one inline script (1)
-ok   CSP pins the inline script hash (sha256-6xVMsEBVvUYFrbbqUw8GpnLZUPX9qbudeHkvqKQKzKc=)
+ok   CSP pins the inline script hash (sha256-S2pJdEYMPs31VIyzUfyPfa6XrY/XMsp4pvEcklfU7TU=)
 ok   manifest records the same CSP hash
 ok   no external references in the markup
 ok   CSP denies everything by default
 ok   manifest sha256 matches the file
-ok   gzipped size within budget (316992 B of 1572864 B)
+ok   gzipped size within budget (327388 B of 1572864 B)
 ok   page announces editor.ready (codemirror 6.43.15)
 ok   doc.open answered ok
 ok   cmd.insert answered ok
 ok   edit arrives as one batched doc.changed ([[0,"()"],12])
 ok   snapshot returns the edited text
+ok   diff.open answered with its mode and changes
+ok   each change offers Revert this change (Revert this change)
+ok   reverting a change puts the older text back
+ok   the host hears the revert as an edit
+ok   a second diff answered with its one change
+ok   cmd.exec revertChunk ran
+ok   the command put the older text back
+ok   diff.close answered ok
+ok   the revert controls go with the diff
 ok   invalid request answered with bad_payload
 ok   no page errors logged
