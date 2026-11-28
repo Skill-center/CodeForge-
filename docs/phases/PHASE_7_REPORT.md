@@ -67,7 +67,12 @@ Every ✗ is explained in §9.3. A `[phase-gate]` push gives one run whose verdi
 | **G6 Git budgets** | **Met on the phone, as the owner decided.** On the Pixel 8a, in the app on the 10,000-file repository: status p95 **136.5 ms** clean, **157.2 ms** untracked, **131.4 ms** changed, within 500 ms; frames over 32 ms **1.7 %** while cloning, **3.6 %** while committing, **0.0 %** while a status ran, within 5 %; **no frozen frame**. Recorded: the clone 4,775 ms with all 10,000 files and one credential ask, the commit 3,496 ms, the server started in 628 ms, PSS 507.6 → 583.8 MB in one renderer. On the emulator the same figures were recorded and never judged (§7.3) | Test Lab 46179408476 (`ci-results/testlab/runtime.txt`, `verdict=pass`, 60 of 60); phase gate 46179408476 (`git.txt`) |
 | **G7 Docs** | **Met.** GIT_ARCHITECTURE as built, ADR-0016 with its consequences, SECURITY §2.4 and §4, and PHASE_7_PLAN §7's list synced: ARCHITECTURE §2.13, EDITOR_ARCHITECTURE, RUNTIME_INTEGRATION, PERFORMANCE, TESTING, BUILD_AND_RELEASE, REPOSITORY_STRUCTURE, TECH_STACK, `docs/store`, ROADMAP, README, the CHANGELOG. This report and [PHASE_7_PHONE_CHECKLIST.md](PHASE_7_PHONE_CHECKLIST.md) are written | the documents; PHASE_7_PLAN *As built (W7)* |
 
-**The exit gate** is §4's last line, and its result is written here when it lands.
+**The exit gate, 46191829702, passed** (`gate_result=pass`), on this report's own commit `d4cd384a`: every emulator group, all five runtime legs on API 26, 27, 28, 34 and 36 (`verdict=pass` each, 54 instrumented tests apiece — `GitTest` 7, `GitHostTest` 6 and `GitRemoteTest` 4 among them), the runtime build, the supply chain, the quality gates and the editor job. Evidence `8e4acab9` and `bdaae32b`. Test Lab was not asked: four of the day's five physical-device tests had been spent proving W6's budgets, and 46179408476 judged them on the same code (§2). What the exit gate showed again:
+- **Git in the real app, whole:** a repository made in 593 ms and its first commit written in 3,058 ms; the diff with its two changes, one reverted and committed; a clone of 5,603 ms with the credential dialog asked once; a push of 1,185 ms; a pull that conflicted, was resolved file by file and committed as a merge with two parents, in 1,219 ms.
+- **The token nowhere:** 0 of 191 files and 0 of 213 processes read, over 25 sweeps, with git seen running in every one.
+- **The 10,000-file repository:** a status at 122.5 ms at p95 untracked, 378.5 ms clean and 139.5 ms with a hundred changed, and no frozen frame in any window. The phone's budget file then ran on the same emulator through to the end (`git_budget_exit=0`), recorded and never judged.
+- **The cold start, 1,016 ms** (Skia 898; the shipped build again 976), against the 1,500 ms budget.
+- **One flake, in the gate and not in the app** (§9.3): the `git` group's first attempt stopped at its 30-minute limit just after the branch step, and the group ran again from a clean device and passed in 5 min 22 s. The figures above are the second attempt's.
 
 ## 5. Tests
 
@@ -86,7 +91,7 @@ Every ✗ is explained in §9.3. A `[phase-gate]` push gives one run whose verdi
 ## 6. Build artifacts
 
 - **Every CI run:** `codeforge-debug-apk` (every ABI, no runtime; 85,403,480 B), kept 90 days. The release x86_64 APK with its runtime is built and checked, not uploaded: 161,863,860 B.
-- **Every phase gate:** `codeforge-phone-profile-arm64`, the phone build — profile mode, arm64, with the runtime. The one Test Lab ran Phase 7's budgets on is run 46179408476's (176,501,587 B, commit `e44609cb`). **For the owner's phone checks,** use the exit gate's artifact, named here when it lands; it carries the same code with the W7 documents.
+- **Every phase gate:** `codeforge-phone-profile-arm64`, the phone build — profile mode, arm64, with the runtime. The one Test Lab ran Phase 7's budgets on is run 46179408476's (176,501,587 B, commit `e44609cb`). **For the owner's phone checks:** the exit gate's artifact — run **46191829702**, commit `d4cd384a`, **Actions →** that run **→ Artifacts → `codeforge-phone-profile-arm64`**, kept 90 days. It is the code Test Lab judged, with the W7 documents.
 - **Per device on Play (arm64):** a 158.7 MB base module, 79.3 % of Play's 200 MB — 0.2 MB more than at Phase 6's exit. Phase 7 added no runtime package and no asset but the merge view's 10,315 B gzipped.
 - **No release:** nothing is published before the owner's keys exist and the licence review is done (ADR-0010; §10).
 
@@ -156,7 +161,7 @@ The sweep is the credential proof in the real app: while a fetch runs and after 
 
 ### 7.5 Cold start (release build, emulator, median of 10; budget 1,500 ms)
 
-Phase 6's exit gate: 1,185 ms. Phase 7: W1 1,365 ms; W2 1,300 ms; W6 **1,247 ms** (Skia 1,034; the shipped build again 1,200). Git starts with nothing: no Git process runs until a project with a repository is opened.
+Phase 6's exit gate: 1,185 ms. Phase 7: W1 1,365 ms; W2 1,300 ms; W6 1,247 ms (Skia 1,034); **the exit gate 1,016 ms** (Skia 898, the shipped build again 976). Git starts with nothing: no Git process runs until a project with a repository is opened.
 
 ## 8. The phone checks
 
@@ -201,6 +206,7 @@ Phase 6's exit gate: 1,185 ms. Phase 7: W1 1,365 ms; W2 1,300 ms; W6 **1,247 ms*
 
 ### 9.2 Known limitations, carried forward
 
+- **One unexplained hang, once.** The exit gate's `git` group stopped at its 30-minute limit on its first attempt and passed on its second (§9.3). The same group passed first time in the three other runs that have had it. Until it happens again with a log to read, what hung is not known; the gate now keeps a failed attempt's logcat.
 - **The commit box under ten thousand changes.** The changes section is a lazy sliver list and the box is its last child, so scrolling to it builds every row. On the gate's emulator that was 147.8 s in one frame. Nothing else in Git is slow, and a repository of that size is rare; a fix (the box pinned outside the list, or the list virtualised in groups) belongs to a later phase.
 - **No authenticated SSH clone against a real host in CI** (§1). The phone checklist covers it.
 - **What the panel does in Phase 7:** init, status, stage, unstage, discard, commit and amend, branches, the last 100 commits, fetch, pull, push, clone, and a merge resolved or aborted. **Not:** staging a hunk or a line, interactive rebase, stash, tags, submodules, blame, a history graph, cherry-pick or revert of a commit. The terminal's git does all of them.
@@ -221,6 +227,7 @@ Phase 6's exit gate: 1,185 ms. Phase 7: W1 1,365 ms; W2 1,300 ms; W6 **1,247 ms*
 - **W4:** CI 45751281740 (a parse error that stopped the quality job before any gate ran), 45753083788 (`GitEntryKind.added`, which git's kinds do not have), 45810921329 (the G7 sweep catching the branch chip at 110.6×15.0 once it could be tapped). Gate 45817035219 failed in Phase 6's `lsp` group again — the test read the page's underline in the same frame as the app's own count — and the step now waits for the underline as the one above it did.
 - **W5:** CI 46044053602, 46047852537 and 46051096461 — among them the discovery that **a red run can show green steps**, because the gates are `continue-on-error`; the two *Enforce* steps now name the gates that failed in an annotation, the test digest carries each failure's exception, and the format gate carries the patch `dart format` would write.
 - **W6, the gate's five red runs,** each a real fault in the gate's own code and none in the app: `ensureVisible` cannot scroll to a sliver row that was never built (46112593790, 46118682499); a modal sheet's barrier takes the tap meant for the activity bar behind it (46124081995); a route already closing must not be popped again (46130187316); a command of the gate's own cannot run inside a project, so the merge's parents are read through `GitService` (46136322814); and the commit box under ten thousand changes (46142496153) — fixed in 46149418481, which passed every group.
+- **W7, the exit gate's one flake:** the `git` group's first attempt stopped at its 30-minute limit (`app/ci-results/gate/git_itest.attempt1.txt`) immediately after the branch step and before the diff. No wait of the test's own gave up, so it was an `await` that never returned — most likely the status the step after the branch asks for. The group clears logcat at the start of each attempt, so none of the app's own words survived it; the gate now keeps them (`git_logcat.attempt<N>.txt`) so a repeat can be read. The second attempt passed in 5 min 22 s, and the same group had passed first time in the two gates before this one.
 - **W6, the two red phone runs,** both in the test and neither in the app: Test Lab builds **profile**, and `enterText` is dropped behind an assert there, so the clone dialog was handed an empty URL (46157328074); and the binding reconnects the keyboard only when the field changes, so a field typed into, let go of and typed into again never got its second text (46172819562). The driver now writes the controller and checks what the field holds, and the binding is told to forget the field with the focus (`e44609cb`). CI 46177779118 failed on a `dart format` diff alone. 46179408476 passed both device jobs.
 
 ## 10. Next-phase readiness (Phase 8 — Extensions), and the owner's decisions

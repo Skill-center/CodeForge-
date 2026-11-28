@@ -2168,6 +2168,11 @@ for attempt in 1 2; do
     break
   fi
   [ "$INFRA_SEEN" = "1" ] || break
+  # Keep what the app said in the attempt that failed: the group clears
+  # logcat at the start of each one, and the exit gate (46191829702) had
+  # an attempt stop at its 30-minute limit with no record of why.
+  "$ADB" logcat -d -s CodeForgeGit:I CodeForgeRuntime:I < /dev/null \
+    > "$RESULTS/git_logcat.attempt$attempt.txt" 2>&1 || true
   echo "git attempt $attempt hit infrastructure failures — running it again" \
     | tee -a "$RESULTS/attempts.txt"
 done
