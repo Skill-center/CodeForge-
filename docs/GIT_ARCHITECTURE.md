@@ -223,7 +223,21 @@ The measures above are git's and the host's. W6 measures what the user waits for
 
 `tool/ci/gate_results.py` holds the phone's run to those budgets (`git_phone_*_under_budget=1`, `git_phone_frozen_frames=0`); on the emulator the same file runs again and its figures are recorded, never judged, since an emulator's frames are not a phone's. What the emulator does judge is that the app never stopped drawing while git worked: no gap over 5 s between two frames.
 
-**Measured on the gate's emulator** (phase gate 46149418481, a debug build on `pixel_6`; the Pixel 8a's own run is named when it lands):
+**Measured on the Pixel 8a** (Test Lab 46179408476, the profile build on `akita`, API 34 — this is the run that judges):
+
+| In the real app, 10,000 files | p95 | Budget |
+|---|---|---|
+| A status, untracked | 157.2 ms | 500 ms |
+| A status, clean | 136.5 ms | 500 ms |
+| A status, with a hundred changed | 131.4 ms | 500 ms |
+| Frames over 32 ms, cloning | 1.7 % | 5 % |
+| Frames over 32 ms, committing | 3.6 % | 5 % |
+| Frames over 32 ms, a status | 0.0 % | 5 % |
+| Frozen frames, all three windows | 0 | 0 |
+
+The whole repository cloned from the device's own server in **4.8 s** with all 10,000 files and the token asked once; the ten thousand committed in 3.5 s; the app's PSS **507.6 MB** before the clone and **583.8 MB** after, in one renderer.
+
+**Measured on the gate's emulator** (phase gate 46149418481, a debug build on `pixel_6`, recorded and never judged):
 
 | In the real app, 10,000 files | p95 |
 |---|---|
