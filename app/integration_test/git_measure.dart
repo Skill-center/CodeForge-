@@ -573,6 +573,41 @@ final class GitDriver {
     return keys.length > 80 ? keys.sublist(0, 80) : keys;
   }
 
+  /// The words on screen, for a failure to say what it saw: a dialog
+  /// that stays up is usually saying why.
+  List<String> textsShown() {
+    final texts = <String>{};
+    for (final widget in tester.allWidgets) {
+      if (widget is Text) {
+        final text = widget.data?.trim().replaceAll('\n', ' ') ?? '';
+        if (text.isNotEmpty) {
+          texts.add(text.length > 70 ? '${text.substring(0, 70)}…' : text);
+        }
+      }
+    }
+    final said = texts.toList();
+    said.sort();
+    return said.length > 40 ? said.sublist(0, 40) : said;
+  }
+
+  /// What the field [key] names holds, or null where it is no field.
+  String? fieldText(String key) {
+    final editable = find.descendant(
+      of: find.byKey(ValueKey(key)),
+      matching: find.byType(EditableText),
+    );
+    if (editable.evaluate().isEmpty) {
+      return null;
+    }
+    return tester.widget<EditableText>(editable.first).controller.text;
+  }
+
+  /// Everything a failure here wants said: the keys and the words.
+  void sayWhatIsOnScreen(String about) {
+    debugPrint('GIT_GATE $about; on screen: ${keysShown().join(' ')}');
+    debugPrint('GIT_GATE words: ${textsShown().join(' | ')}');
+  }
+
   /// Lets go of whatever field has the focus.
   ///
   /// Typing focuses a field, and on a real phone the soft keyboard
@@ -656,7 +691,7 @@ final class GitDriver {
       await reveal(key);
     }
     if (finder.evaluate().isEmpty) {
-      debugPrint('GIT_GATE missing $key; on screen: ${keysShown().join(' ')}');
+      sayWhatIsOnScreen('missing $key');
     }
     await tester.ensureVisible(finder);
     await tester.pump();
@@ -697,11 +732,22 @@ final class GitDriver {
     await reveal(key);
     final finder = find.byKey(ValueKey(key));
     if (finder.evaluate().isEmpty) {
-      debugPrint('GIT_GATE missing $key; on screen: ${keysShown().join(' ')}');
+      sayWhatIsOnScreen('missing $key');
     }
     await tester.ensureVisible(finder);
-    await tester.enterText(finder, text);
-    await tester.pump(const Duration(milliseconds: 150));
+    // A phone has a keyboard of its own, which an emulator in the gate
+    // does not: the text goes in until the field holds it.
+    for (var tries = 0; tries < 3; tries++) {
+      await tester.enterText(finder, text);
+      await tester.pump(const Duration(milliseconds: 150));
+      if (fieldText(key) == text) {
+        break;
+      }
+    }
+    final took = fieldText(key);
+    if (took != null && took != text) {
+      debugPrint('GIT_GATE typing $key holds "$took", not "$text"');
+    }
     await letGoOfTheField();
   }
 
@@ -723,7 +769,7 @@ final class GitDriver {
         timeout: timeout,
       );
     } on TestFailure {
-      debugPrint('GIT_GATE missing $key; on screen: ${keysShown().join(' ')}');
+      sayWhatIsOnScreen('missing $key');
       rethrow;
     }
   }
@@ -731,12 +777,19 @@ final class GitDriver {
   Future<void> waitGone(
     String key, {
     Duration timeout = const Duration(minutes: 5),
-  }) => pumpUntil(
-    tester,
-    () => !shown(key),
-    what: 'the $key to go',
-    timeout: timeout,
-  );
+  }) async {
+    try {
+      await pumpUntil(
+        tester,
+        () => !shown(key),
+        what: 'the $key to go',
+        timeout: timeout,
+      );
+    } on TestFailure {
+      sayWhatIsOnScreen('$key stayed');
+      rethrow;
+    }
+  }
 
   /// Opens the Git panel: a sheet on a phone, the sidebar on a tablet.
   Future<void> openPanel() async {

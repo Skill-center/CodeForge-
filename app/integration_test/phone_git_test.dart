@@ -267,9 +267,20 @@ void phoneGitTests() {
         _line('clone step=dialog');
         await app.type('clone_url', server.url);
         await app.type('clone_name', _clone);
-        _line('clone step=typed url_chars=${server.url.length}');
+        _line(
+          'clone step=typed url_chars=${server.url.length} '
+          'url_held=${app.fieldText('clone_url')?.length ?? -1} '
+          'name_held="${app.fieldText('clone_name')}"',
+        );
         final cloneWatch = Stopwatch()..start();
         await app.tap('clone_confirm');
+        // The dialog keeps itself up to say why it refused a URL or a
+        // name, and a refusal would otherwise look exactly like a clone
+        // that never asked for the token (Test Lab 46157328074).
+        await app.waitGone(
+          'clone_dialog',
+          timeout: const Duration(seconds: 30),
+        );
         _line('clone step=confirmed');
         final (_, frames) = await measureFrames(tester, binding, () async {
           // The credential dialog, answered with the run's token and

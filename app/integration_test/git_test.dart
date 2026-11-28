@@ -311,6 +311,13 @@ void main() {
 
         final cloneWatch = Stopwatch()..start();
         await app.tap('clone_confirm');
+        // A dialog that stays up has refused the URL or the name, and
+        // says so: without this the test would wait for the credential
+        // prompt instead, and say only that it never came.
+        await app.waitGone(
+          'clone_dialog',
+          timeout: const Duration(seconds: 30),
+        );
         final (_, cloneFrames) = await measureFrames(tester, binding, () async {
           await signIn();
           await pumpUntil(
