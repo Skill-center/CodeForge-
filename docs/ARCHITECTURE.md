@@ -1,6 +1,6 @@
 # CodeForge Architecture
 
-**Status:** Accepted for Phase 1 · as built through Phase 2 in §2.4–§2.7, Phase 3 in §2.8, Phase 4 in §2.9–§2.10 and §3, and Phase 5 in §2.11 and §3 · Decisions recorded in [adr/](adr/) · Audit basis: [EXISTING_RUNTIME_AUDIT.md](EXISTING_RUNTIME_AUDIT.md)
+**Status:** Accepted for Phase 1 · as built through Phase 2 in §2.4–§2.7, Phase 3 in §2.8, Phase 4 in §2.9–§2.10 and §3, Phase 5 in §2.11 and §3, Phase 6 in §2.12 and Phase 7 in §2.13 · Decisions recorded in [adr/](adr/) · Audit basis: [EXISTING_RUNTIME_AUDIT.md](EXISTING_RUNTIME_AUDIT.md)
 
 ---
 
@@ -196,6 +196,14 @@ app/lib/
 - **The screens:** the status strip's server and problems chips, the Problems sheet (`features/workbench/problems_sheet.dart`), the rename dialog (`rename_dialog.dart`), the read-only sheet for a server's own files (`library_file_sheet.dart`), Settings → Editor's servers, and the servers in Settings → Linux runtime (`features/settings/language_servers_section.dart`).
 - **The edge holds:** Dart names a workspace and a server, never a path or a program; the host installs, verifies, bounds and ends the servers (SECURITY.md §2.3).
 
+### 2.13 As built in Phase 7 (Git and source control)
+
+- **The service** (`GitService` in `services/contracts.dart`, implemented by `services/git/host_git_service.dart` over the Pigeon `GitHost`, API `pigeons/git_api.dart`): status, stage, unstage, discard, commit, log, a commit's files, a file at a revision, branches, switch, merge and its abort, init, and the remotes — clone, fetch, pull, push — each a fixed operation the Kotlin host allows, in a project named by its folder. The fake (`FakeGitService`) keeps a repository in memory with the same contract, so widget tests and other platforms need no device.
+- **The meaning** (`core/git/`): the parsers of porcelain v2, `log`, `for-each-ref` and `diff-tree`, the URL rules, and git's words read into `GitProblem`s. Nothing here runs anything; everything is tested against real output (TESTING §1.7).
+- **The controller** (`application/git/git_controller.dart`): the open workspace's repository state, one status at a time, changes queued, a refresh after each operation, each save, the watcher's batches, a change in `.git` whoever made it, and resume. `git_panel_controller.dart` holds the panel's own reads (branches, the last 100 commits, a commit's files, the identity), `git_file_states.dart` the explorer's colours, and `git_diff_controller.dart` what a file is compared with (GIT_ARCHITECTURE §3.4).
+- **The screens:** the *Source control* panel (`features/workbench/panels/git_panel.dart`), the status strip's branch chip, Home → *Clone repository*, the credential prompts above every screen (`features/git/credential_prompts.dart`), and Settings → Source control (the identity, the accounts, the SSH key).
+- **The secret stays below Dart:** the app asks the user and shows what is kept; Kotlin seals it under a Keystore key and hands it to git through git's own credential helper on that run's FIFOs (§4's table, SECURITY §2.4, GIT_ARCHITECTURE §2.4).
+
 ## 3. Android host structure
 
 ```
@@ -230,7 +238,7 @@ As built (Phase 4), beside those:
 As built (Phase 5), beside those:
 - **The terminal** (W2–W5, TERMINAL_ARCHITECTURE.md §1 and §4): in `runtime/`, `Terminals.kt` starts sessions and `TerminalSession.kt` runs each through the launcher's terminal mode (a PTY, ADR-0014), with `SessionRegistry.kt`, `SessionLimits.kt` and `SessionLedger.kt` (the tombstones); in `terminal/`, `TerminalHost.kt` implements the Pigeon `TerminalApi` and `SessionService.kt` is the foreground service that runs while any session does.
 - **The language servers** (Phase 6 W2 and W3, LSP_ARCHITECTURE.md): in `runtime/`, `LanguageServers.kt` installs a server from the APK's archive when it is first asked for, verifying every file, `LspHost.kt` runs each server through the launcher with stdin open, and `LspFraming.kt` frames its messages; in `lsp/`, `LanguageServerHost.kt` implements the Pigeon `LspApi`. Dart's client is `application/lsp/` since W4, over `LspService` (its Pigeon client in `services/lsp/native/`). Since W5 `application/lsp/lsp_features.dart` answers the editor page's language requests and shows the servers' diagnostics, and `rename.dart` applies a rename all or nothing.
-- **Git** (Phase 7 W2, GIT_ARCHITECTURE.md): in `git/`, `GitCommands.kt` lists what may run and with which settings, `GitRunner.kt` runs it in a project named by its folder, and `GitHost.kt` implements the Pigeon `GitApi`. Dart's `HostGitService` (`services/git/`) gives the commands their meaning, `core/git/` reads their output, and `application/git/git_controller.dart` keeps the open project's state.
+- **Git** (Phase 7 W2 to W6, GIT_ARCHITECTURE.md): in `git/`, `GitCommands.kt` lists what may run and with which settings, `GitRunner.kt` runs it in a project named by its folder, and `GitHost.kt` implements the Pigeon `GitApi`. Since W3, `CredentialChannel.kt` gives each remote run two FIFOs of its own, `CredentialBroker.kt` answers git's helper and ssh's askpass on them, `CredentialStore.kt` seals what is remembered under an Android Keystore key, and `SshKeys.kt` makes CodeForge's ed25519 key with the runtime's `ssh-keygen`. Dart's `HostGitService` (`services/git/`) gives the commands their meaning, `core/git/` reads their output, and `application/git/` keeps the open project's state, the panel's reads, the explorer's colours and the diffs.
 - **`webview/PagePorts.kt`** (W6, TERMINAL_ARCHITECTURE.md §2.2): the terminal page's MessagePort, the native half of `lib/services/editor/page_port.dart` on the MethodChannel `dev.codeforge/page_port`. It is a Flutter plugin of the app's own, which `MainActivity.kt` adds to the engine (and removes with it), because webview_flutter_android hands out its WebViews to native code only through a plugin binding (`WebViewFlutterAndroidExternalApi.getWebView`).
 - **The manifest's `io.flutter.embedding.android.EnableHcpp`** (W6, the owner's decision): the engine composes every platform view, the editor's and the terminal's WebViews, with Hybrid Composition++ (SurfaceControl) on Android 14 and later with Impeller on Vulkan, and with Flutter's texture layer elsewhere.
 
@@ -287,3 +295,5 @@ The workbench's demo code view gave way to the real editor pane. Features still 
 **Phase 5** swapped in the terminal: the Pigeon client of the host's terminal sessions, the xterm.js page in its own WebView, and *Run* on top of them (§2.11, §3). The Git service is still a fake, for Phase 7. There was no LSP service yet, real or fake. The exit report is [PHASE_5_REPORT.md](phases/PHASE_5_REPORT.md).
 
 **Phase 6** added the language servers: `LspService` with its Pigeon client and an honest fake, the Kotlin host that installs and runs Pyright and the TypeScript server under the sealed runtime's node, Dart's clients, and the editor's completion, diagnostics, hover, definition and rename (§2.12, §3; LSP_ARCHITECTURE.md). The Git service is still a fake, for Phase 7. The exit report is [PHASE_6_REPORT.md](phases/PHASE_6_REPORT.md).
+
+**Phase 7** swapped in the last fake: `GitService` is the sealed runtime's own git behind a Kotlin host, with the credential store in the Android Keystore, the *Source control* panel, the explorer's colours and the diffs in the editor (§2.13, §3, §4; GIT_ARCHITECTURE.md). The exit report is [PHASE_7_REPORT.md](phases/PHASE_7_REPORT.md).

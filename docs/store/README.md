@@ -1,6 +1,6 @@
 # Play preparation (Phase 4 W7)
 
-> **Drafts, 2026-11-18,** updated at Phase 5's end (2026-11-21) for the terminal and *Run*, and at Phase 6's end (2026-11-23) for the language servers, which add no permission and send nothing. Written by the agent from t1's `store/` templates (m-cyber12/t1 at `d9789a2`, ADR-0010), checked against what the app does today. Nothing here is submitted. The owner submits it, and checks each answer against Play Console's form on the day, because Google changes the forms.
+> **Drafts, 2026-11-18,** updated at Phase 5's end (2026-11-21) for the terminal and *Run*, at Phase 6's end (2026-11-23) for the language servers, which add no permission and send nothing, and at Phase 7's end (2026-11-28) for source control, which adds no permission either: a clone or a push reaches only the host the user typed, and the credential for it is sealed on the device. Written by the agent from t1's `store/` templates (m-cyber12/t1 at `d9789a2`, ADR-0010), checked against what the app does today. Nothing here is submitted. The owner submits it, and checks each answer against Play Console's form on the day, because Google changes the forms.
 
 | File | What it is |
 |---|---|

@@ -44,9 +44,10 @@ CodeForge-/
 │   │   │                         #   bench/: the engine benchmark runner;
 │   │   │                         #   lsp/: the language clients and their controller
 │   │   │                         #   (Ph. 6 W4), the editor's features and rename (W5);
-│   │   │                         #   git/: the repository's controllers (Ph. 7 W2, W4) and
-│   │   │                         #   git_diff_controller.dart, what a file is compared
-│   │   │                         #   with (W5)
+│   │   │                         #   git/: the repository's controllers (Ph. 7 W2, W4),
+│   │   │                         #   git_file_states.dart (the explorer's colours, W4)
+│   │   │                         #   and git_diff_controller.dart, what a file is
+│   │   │                         #   compared with (W5)
 │   │   ├── features/             # home, workbench, explorer, editor, terminal,
 │   │   │   └── <feature>/        #   search, source_control, extensions,
 │   │   │       ├── presentation/ #   run_debug, settings (settings/developer/:
@@ -65,6 +66,11 @@ CodeForge-/
 │   │                             #   SessionLedger (tombstones), SessionLimits (W5);
 │   │                             #   …/webview/PagePorts.kt: the terminal page's
 │   │                             #   MessagePort, a plugin of the app's own (W6);
+│   │                             #   …/lsp/: the language servers' host (Ph. 6 W3);
+│   │                             #   …/git/: GitHost, GitCommands (what may run) and
+│   │                             #   GitRunner (Ph. 7 W2), and the credentials —
+│   │                             #   CredentialChannel (a run's FIFOs), CredentialBroker,
+│   │                             #   CredentialStore (the Keystore) and SshKeys (W3);
 │   │                             #   app/src/androidTest/: the instrumented runtime tests
 │   ├── assets/
 │   │   ├── editor/               # built editor page (gitignored; CI builds it from editor/)

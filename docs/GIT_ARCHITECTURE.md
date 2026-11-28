@@ -1,6 +1,6 @@
 # Git Architecture
 
-**Status:** **Begun in Phase 7 W2, with W3's remotes and credentials** (2026-11-25; [PHASE_7_PLAN.md](phases/PHASE_7_PLAN.md), [ADR-0016](adr/0016-git.md)). It records the Git host, the service, and how a credential reaches git and ssh without being in a file, an argument or the environment. W4 adds the *Source control* panel, W5 diffs in the editor and W6 the Git gate, and each adds its section here. W7 completes the document at the phase's end.
+**Status:** **As built, at Phase 7's end** (2026-11-28; [PHASE_7_PLAN.md](phases/PHASE_7_PLAN.md), [PHASE_7_REPORT.md](phases/PHASE_7_REPORT.md), [ADR-0016](adr/0016-git.md)). Begun in W2 with the host and the service, it took W3's remotes and credentials, W4's *Source control* panel, W5's diffs in the editor and W6's figures from the gate and the phone. It records what Git is in CodeForge: what may run, how it runs, how a credential reaches git and ssh without ever being a file, an argument or a variable, what the app does with it all, and what it costs.
 
 ---
 

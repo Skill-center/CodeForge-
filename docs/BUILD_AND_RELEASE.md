@@ -187,6 +187,8 @@ The authoring sandbox cannot reach GitHub's log and artifact download hosts, so 
 ### 2.7 Added in Phase 7
 
 - **W1, the Git spike:** the legs run `GitTest`, copy its `git-report.txt` and expect its 7 tests, as does Test Lab's judge. A phase gate cancelled before its Test Lab job submits spends no Test Lab run, but its jobs still commit back what they have: the cancelled gate 45244989137 left the Test Lab and gate evidence folders nearly empty (`bb540e4d`, `0bd8f2d3`) until the next gate's (`e5c38722`, `c1c0cb4d`).
+- **W2 and W3, the host and the remotes:** the legs and Test Lab run `GitHostTest` (6) and `GitRemoteTest` (4), each with its own report copied back; the judge's expectations grew with them.
+- **W6, the Git gate:** the emulator job gains the `git` group — `git_test.dart`, then `phone_git_test.dart`, whose exit and figures are recorded there and never judged — and writes `ci-results/gate/git.txt`. The phase gate's limit went from 100 to 130 minutes for it. The Test Lab job judges the phone's budgets (`--require git_phone_*_frames_under_budget=1`, `git_phone_status_{clean,changed}_under_budget=1`, `git_phone_frozen_frames=0`, `--need-document CODEFORGE_GIT_JSON`), and its entrypoint's expectation went from five Dart tests to six. **Test Lab's APK is a profile build,** which is why a test that types has to write the field itself (TESTING §5).
 
 ## 3. Toolchain pins in CI
 
