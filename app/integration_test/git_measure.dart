@@ -610,22 +610,28 @@ final class GitDriver {
   /// Puts [text] in the field [key] names without the keyboard: the
   /// controller is set and the field is told, as typing tells it.
   ///
-  /// A phone's own IME owns a field that has the focus, and the text an
-  /// integration test enters arrives as a client the engine never
-  /// attached: the keyboard can answer with its own idea of the field
-  /// and leave it empty (Test Lab 46172819562, where the clone dialog
-  /// refused what it had been given). Writing the controller is the one
-  /// way in that no keyboard can argue with.
+  /// `enterText` sends the text as text input client -1, which the
+  /// framework accepts only behind an assert — that is, only in a debug
+  /// build (services/text_input.dart, "we allow -1 as a magical client
+  /// ID … so that tests can always get through"). Test Lab runs the
+  /// profile build, where asserts are gone and every `enterText` is
+  /// dropped in silence: the clone dialog was given an empty URL and an
+  /// empty name, refused them both, and stayed up until the test gave
+  /// up two minutes later (46157328074, 46172819562). The emulator gate
+  /// builds debug, which is why it never saw this. Writing the
+  /// controller is the way in that holds in either build.
   Future<void> setFieldText(String key, String text) async {
     final editable = _editable(key);
     if (editable.evaluate().isEmpty) {
       return;
     }
-    tester.widget<EditableText>(editable.first).controller.value =
-        TextEditingValue(
-          text: text,
-          selection: TextSelection.collapsed(offset: text.length),
-        );
+    tester
+        .widget<EditableText>(editable.first)
+        .controller
+        .value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
     final field = find.descendant(
       of: find.byKey(ValueKey(key)),
       matching: find.byType(TextField),
@@ -651,9 +657,17 @@ final class GitDriver {
   /// rises with it and takes the bottom of the screen: a button under
   /// it is still in the tree, so a test finds it, but the tap lands on
   /// the keyboard. Nothing is typed with a field still focused here.
+  ///
+  /// The binding is told to forget the field as well. `enterText` asks
+  /// for the keyboard only when the field it is given is not the one
+  /// the binding already holds (`focusedEditable`'s setter), so a field
+  /// typed into, let go of, and typed into again would never be
+  /// reconnected, and the second text would go nowhere — which is what
+  /// the gate's second commit message did (46172819562).
   Future<void> letGoOfTheField() async {
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pump();
+    tester.binding.focusedEditable = null;
     await tester.pump(const Duration(milliseconds: 300));
   }
 
