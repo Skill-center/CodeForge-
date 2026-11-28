@@ -81,7 +81,7 @@ void _frames(String label, UiFrames frames) {
   _figure('${label}_slow_pct', frames.slowPct);
   _figure('${label}_frozen', frames.frozen);
   _figure('${label}_p95_ms', frames.p95TotalMs);
-  _figure('${label}_under_budget', frames.underBudget ? 1 : 0);
+  _figure('${label}_frames_under_budget', frames.underBudget ? 1 : 0);
   _line(
     'frames_$label frames=${frames.frames} slow=${frames.slow} '
     'slow_pct=${frames.slowPct} frozen=${frames.frozen} '
@@ -253,15 +253,24 @@ void phoneGitTests() {
       late UiFrames cloneFrames;
       late MemorySample after;
       try {
+        // Each step says it has happened: when the phone's run fails
+        // here, the device log is all there is to read, and a wait that
+        // ends in silence says nothing about which one it was waiting
+        // on (Test Lab 46157328074).
         await app.closePanel();
+        _line('clone step=panel_closed');
         await app.tap('workbench_home');
         await app.waitFor('clone_repository');
+        _line('clone step=home');
         await app.tap('clone_repository');
         await app.waitFor('clone_dialog');
+        _line('clone step=dialog');
         await app.type('clone_url', server.url);
         await app.type('clone_name', _clone);
+        _line('clone step=typed url_chars=${server.url.length}');
         final cloneWatch = Stopwatch()..start();
         await app.tap('clone_confirm');
+        _line('clone step=confirmed');
         final (_, frames) = await measureFrames(tester, binding, () async {
           // The credential dialog, answered with the run's token and
           // *Remember on this device* left on.
@@ -270,6 +279,7 @@ void phoneGitTests() {
             timeout: const Duration(minutes: 2),
           );
           credentialAsks += 1;
+          _line('clone step=asked');
           await app.type('git_credential_user', serverUser);
           await app.type('git_credential_token', token);
           expect(
@@ -282,12 +292,14 @@ void phoneGitTests() {
             reason: 'the token is remembered by default',
           );
           await app.tap('git_credential_confirm');
+          _line('clone step=answered');
           await pumpUntil(
             tester,
             () => Directory('$cloneRoot/.git').existsSync(),
             what: 'the clone to land',
             timeout: const Duration(minutes: 8),
           );
+          _line('clone step=landed');
           await pumpUntil(
             tester,
             () => app.repo.project == _clone,

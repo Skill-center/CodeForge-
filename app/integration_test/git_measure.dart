@@ -559,16 +559,30 @@ final class GitDriver {
   /// Whether anything [key] names is on screen.
   bool shown(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
 
-  /// The Git keys the app has built, for a failure to say what it saw.
+  /// The keys the app has built, for a failure to say what it saw: all
+  /// of them, since what is missing is often somewhere else entirely
+  /// (the clone dialog, Home, the credential prompt).
   List<String> keysShown() {
     final keys = tester.allWidgets
         .map((widget) => widget.key)
         .whereType<ValueKey<String>>()
         .map((key) => key.value)
-        .where((key) => key.startsWith('git_') || key.startsWith('activity_'))
+        .toSet()
         .toList();
     keys.sort();
-    return keys;
+    return keys.length > 80 ? keys.sublist(0, 80) : keys;
+  }
+
+  /// Lets go of whatever field has the focus.
+  ///
+  /// Typing focuses a field, and on a real phone the soft keyboard
+  /// rises with it and takes the bottom of the screen: a button under
+  /// it is still in the tree, so a test finds it, but the tap lands on
+  /// the keyboard. Nothing is typed with a field still focused here.
+  Future<void> letGoOfTheField() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
   }
 
   /// Brings what [key] names into the tree, where it can be.
@@ -646,6 +660,23 @@ final class GitDriver {
     }
     await tester.ensureVisible(finder);
     await tester.pump();
+    // A tap outside the view hits nothing and says nothing, and the
+    // test then waits for something that was never asked for. The soft
+    // keyboard is the usual reason on a phone: it takes the bottom of
+    // the screen, and a dialog's buttons go under it until it is down.
+    final view = tester.view.physicalSize / tester.view.devicePixelRatio;
+    var where = tester.getRect(finder);
+    for (var tries = 0; tries < 8; tries++) {
+      if ((Offset.zero & view).contains(where.center)) {
+        break;
+      }
+      await tester.pump(const Duration(milliseconds: 250));
+      await tester.ensureVisible(finder);
+      where = tester.getRect(finder);
+    }
+    if (!(Offset.zero & view).contains(where.center)) {
+      debugPrint('GIT_GATE off_screen $key at=$where view=$view');
+    }
     await tester.tap(finder);
     await tester.pump(const Duration(milliseconds: 150));
   }
@@ -661,7 +692,7 @@ final class GitDriver {
     await tester.pump(const Duration(milliseconds: 150));
   }
 
-  /// Types [text] into the field [key] names.
+  /// Types [text] into the field [key] names, and lets it go after.
   Future<void> type(String key, String text) async {
     await reveal(key);
     final finder = find.byKey(ValueKey(key));
@@ -671,6 +702,7 @@ final class GitDriver {
     await tester.ensureVisible(finder);
     await tester.enterText(finder, text);
     await tester.pump(const Duration(milliseconds: 150));
+    await letGoOfTheField();
   }
 
   /// Waits for what [key] names, looking down the panel's list for it
@@ -683,12 +715,17 @@ final class GitDriver {
     if (!shown(key)) {
       await reveal(key);
     }
-    await pumpUntil(
-      tester,
-      () => shown(key),
-      what: 'the $key to be on screen',
-      timeout: timeout,
-    );
+    try {
+      await pumpUntil(
+        tester,
+        () => shown(key),
+        what: 'the $key to be on screen',
+        timeout: timeout,
+      );
+    } on TestFailure {
+      debugPrint('GIT_GATE missing $key; on screen: ${keysShown().join(' ')}');
+      rethrow;
+    }
   }
 
   Future<void> waitGone(

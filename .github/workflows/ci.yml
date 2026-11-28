@@ -1545,7 +1545,7 @@ jobs:
             args+=(--document CODEFORGE_TERMINAL_JSON "$log" --document CODEFORGE_COPY_JSON "$log")
             args+=(--document CODEFORGE_LSP_JSON "$log")
             args+=(--document CODEFORGE_GIT_JSON "$log")
-            grep -E 'CodeForgeRuntimeGate|CodeForgeRuntime|CodeForgeSearch|CodeForgeGate|CodeForgePagePort|CodeForgeLsp|CodeForgeGit|ExecModel|CODEFORGE_SYNC_JSON|CODEFORGE_SEARCH_JSON|CODEFORGE_TERMINAL_JSON|CODEFORGE_COPY_JSON|CODEFORGE_LSP_JSON|CODEFORGE_GIT_JSON|RUNTIME_GATE page_|RUNTIME_GATE copy_|RUNTIME_GATE lsp_phone_|RUNTIME_GATE git_phone_|LSP_GATE|GIT_GATE|phone terminal|phone copy|terminal measure|PlatformViewsChannel|Impeller|FlutterTestRunner|TestRunner|AndroidRuntime' \
+            grep -E 'CodeForgeRuntimeGate|CodeForgeRuntime|CodeForgeSearch|CodeForgeGate|CodeForgePagePort|CodeForgeLsp|CodeForgeGit|ExecModel|CODEFORGE_SYNC_JSON|CODEFORGE_SEARCH_JSON|CODEFORGE_TERMINAL_JSON|CODEFORGE_COPY_JSON|CODEFORGE_LSP_JSON|CODEFORGE_GIT_JSON|RUNTIME_GATE page_|RUNTIME_GATE copy_|RUNTIME_GATE lsp_phone_|RUNTIME_GATE git_phone_|LSP_GATE|GIT_GATE|phone terminal|phone copy|terminal measure|PlatformViewsChannel|Impeller|FlutterTestRunner|TestRunner|AndroidRuntime|Timed out after|EXCEPTION CAUGHT|TestFailure|Which: |A call to tap' \
               "$log" | tail -n 3000 > "$RESULTS/logcat-runtime.txt" || true
           fi
           python3 app/tool/ci/gate_results.py "${args[@]}" \
