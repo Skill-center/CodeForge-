@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "codeforge-large-files-gate",
   "gate": "G7",
-  "generatedAt": "2026-11-28T19:36:08.683Z",
+  "generatedAt": "2026-11-28T21:55:20.481Z",
   "environment": {
     "device": "CI emulator, API 36 google_apis x86_64, swiftshader_indirect GPU",
     "build": "debug APK (the DevTools socket needs it; Flutter refuses profile mode on emulators)",
@@ -49,16 +49,21 @@
   "baselineMemory": {
     "memory": {
       "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-      "appPssMB": 437.5,
+      "appPssMB": 421.2,
       "renderers": [
         {
-          "pid": 10685,
+          "pid": 4944,
           "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-          "pssMB": 83.4
+          "pssMB": 23.8
+        },
+        {
+          "pid": 10311,
+          "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+          "pssMB": 71.5
         }
       ],
-      "rendererPssMB": 83.4,
-      "totalPssMB": 520.9
+      "rendererPssMB": 95.3,
+      "totalPssMB": 516.5
     },
     "jsHeap": {
       "usedMB": 9.5,
@@ -74,49 +79,49 @@
       "mib": 0.5,
       "lines": 17621,
       "app": {
-        "writeMs": 123,
-        "openMs": 247,
-        "openReturnMs": 96,
-        "pageAnswerMs": 151,
+        "writeMs": 70,
+        "openMs": 139,
+        "openReturnMs": 49,
+        "pageAnswerMs": 90,
         "gotoOk": true,
-        "gotoMs": 72,
+        "gotoMs": 109,
         "typedArrived": true,
-        "syncMs": 21,
+        "syncMs": 3,
         "persistMs": 0,
-        "saveMs": 192,
+        "saveMs": 94,
         "trouble": []
       },
       "page": {
         "open": {
           "type": "doc.open",
           "chars": 541907,
-          "processMs": 80.3,
-          "paintedMs": 104
+          "processMs": 61.9,
+          "paintedMs": 69.7
         },
         "openLongTasks": {
           "supported": true,
-          "count": 8,
-          "totalMs": 750,
-          "maxMs": 107
+          "count": 5,
+          "totalMs": 437,
+          "maxMs": 109
         },
         "domLines": 81,
         "scroll": {
-          "frames": 22,
-          "slowFrames": 20,
-          "slowFramePct": 90.9,
-          "p95FrameMs": 200,
-          "maxFrameMs": 250,
+          "frames": 25,
+          "slowFrames": 23,
+          "slowFramePct": 92,
+          "p95FrameMs": 183.4,
+          "maxFrameMs": 183.4,
           "thresholdMs": 32,
-          "distancePx": 18800,
+          "distancePx": 18500,
           "scrollMaxPx": 369406
         },
         "typing": {
           "keys": 60,
           "count": 60,
-          "p50Ms": 83.3,
-          "p95Ms": 191.2,
-          "maxMs": 269.7,
-          "meanMs": 88.1,
+          "p50Ms": 53.4,
+          "p95Ms": 173.8,
+          "maxMs": 261.3,
+          "meanMs": 73.4,
           "events": {
             "keydown": 60,
             "beforeinput": 60
@@ -125,16 +130,21 @@
         "focused": true,
         "memory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 438.3,
+          "appPssMB": 413.1,
           "renderers": [
             {
-              "pid": 10685,
+              "pid": 4944,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 106.9
+              "pssMB": 23.8
+            },
+            {
+              "pid": 10311,
+              "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+              "pssMB": 95.1
             }
           ],
-          "rendererPssMB": 106.9,
-          "totalPssMB": 545.2
+          "rendererPssMB": 118.9,
+          "totalPssMB": 532
         },
         "jsHeap": {
           "usedMB": 9.5,
@@ -143,17 +153,17 @@
       },
       "checks": {
         "typingP95Ms": {
-          "value": 191.2,
+          "value": 173.8,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 90.9,
+          "value": 92,
           "budget": 5,
           "within": false
         },
         "totalPssMB": {
-          "value": 545.2,
+          "value": 532,
           "budget": 250,
           "within": false
         }
@@ -167,49 +177,49 @@
       "mib": 1,
       "lines": 35107,
       "app": {
-        "writeMs": 21,
-        "openMs": 145,
-        "openReturnMs": 107,
-        "pageAnswerMs": 38,
+        "writeMs": 118,
+        "openMs": 170,
+        "openReturnMs": 59,
+        "pageAnswerMs": 111,
         "gotoOk": true,
-        "gotoMs": 111,
+        "gotoMs": 182,
         "typedArrived": true,
         "syncMs": 0,
         "persistMs": 0,
-        "saveMs": 174,
+        "saveMs": 92,
         "trouble": []
       },
       "page": {
         "open": {
           "type": "doc.open",
           "chars": 1083843,
-          "processMs": 26.3,
-          "paintedMs": 41.6
+          "processMs": 43,
+          "paintedMs": 116.4
         },
         "openLongTasks": {
           "supported": true,
-          "count": 0,
-          "totalMs": 0,
-          "maxMs": 0
+          "count": 1,
+          "totalMs": 71,
+          "maxMs": 71
         },
-        "domLines": 81,
+        "domLines": 75,
         "scroll": {
-          "frames": 26,
-          "slowFrames": 23,
-          "slowFramePct": 88.5,
-          "p95FrameMs": 200,
-          "maxFrameMs": 216.6,
+          "frames": 31,
+          "slowFrames": 28,
+          "slowFramePct": 90.3,
+          "p95FrameMs": 166.7,
+          "maxFrameMs": 199.9,
           "thresholdMs": 32,
-          "distancePx": 18200,
+          "distancePx": 18800,
           "scrollMaxPx": 736736
         },
         "typing": {
           "keys": 60,
           "count": 60,
-          "p50Ms": 34.4,
-          "p95Ms": 105.9,
-          "maxMs": 121.9,
-          "meanMs": 44.9,
+          "p50Ms": 27.8,
+          "p95Ms": 74.5,
+          "maxMs": 86.7,
+          "meanMs": 31.8,
           "events": {
             "keydown": 60,
             "beforeinput": 60
@@ -218,16 +228,21 @@
         "focused": true,
         "memory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 440.1,
+          "appPssMB": 424,
           "renderers": [
             {
-              "pid": 10685,
+              "pid": 4944,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 140.1
+              "pssMB": 23.8
+            },
+            {
+              "pid": 10311,
+              "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+              "pssMB": 131.1
             }
           ],
-          "rendererPssMB": 140.1,
-          "totalPssMB": 580.2
+          "rendererPssMB": 154.9,
+          "totalPssMB": 578.9
         },
         "jsHeap": {
           "usedMB": 9.5,
@@ -236,17 +251,17 @@
       },
       "checks": {
         "typingP95Ms": {
-          "value": 105.9,
+          "value": 74.5,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 88.5,
+          "value": 90.3,
           "budget": 5,
           "within": false
         },
         "totalPssMB": {
-          "value": 580.2,
+          "value": 578.9,
           "budget": 250,
           "within": false
         }
@@ -260,49 +275,49 @@
       "mib": 1,
       "lines": 35107,
       "app": {
-        "writeMs": 101,
-        "openMs": 189,
-        "openReturnMs": 109,
-        "pageAnswerMs": 80,
+        "writeMs": 42,
+        "openMs": 149,
+        "openReturnMs": 79,
+        "pageAnswerMs": 70,
         "gotoOk": true,
-        "gotoMs": 9,
+        "gotoMs": 20,
         "typedArrived": true,
         "syncMs": 0,
         "persistMs": 0,
-        "saveMs": 409,
+        "saveMs": 97,
         "trouble": []
       },
       "page": {
         "open": {
           "type": "doc.open",
           "chars": 1083843,
-          "processMs": 60.6,
-          "paintedMs": 76
+          "processMs": 15.6,
+          "paintedMs": 29.3
         },
         "openLongTasks": {
           "supported": true,
           "count": 1,
-          "totalMs": 73,
-          "maxMs": 73
+          "totalMs": 53,
+          "maxMs": 53
         },
         "domLines": 81,
         "scroll": {
-          "frames": 26,
-          "slowFrames": 22,
-          "slowFramePct": 84.6,
-          "p95FrameMs": 200,
-          "maxFrameMs": 200,
+          "frames": 29,
+          "slowFrames": 26,
+          "slowFramePct": 89.7,
+          "p95FrameMs": 183.4,
+          "maxFrameMs": 183.4,
           "thresholdMs": 32,
-          "distancePx": 18200,
+          "distancePx": 18300,
           "scrollMaxPx": 736612
         },
         "typing": {
           "keys": 60,
           "count": 60,
-          "p50Ms": 41.1,
-          "p95Ms": 105.3,
-          "maxMs": 160.5,
-          "meanMs": 47.8,
+          "p50Ms": 37.8,
+          "p95Ms": 83,
+          "maxMs": 90.4,
+          "meanMs": 39.8,
           "events": {
             "keydown": 60,
             "beforeinput": 60
@@ -311,16 +326,21 @@
         "focused": true,
         "memory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 472.7,
+          "appPssMB": 436.8,
           "renderers": [
             {
-              "pid": 10685,
+              "pid": 4944,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 142.8
+              "pssMB": 23.8
+            },
+            {
+              "pid": 10311,
+              "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+              "pssMB": 102.8
             }
           ],
-          "rendererPssMB": 142.8,
-          "totalPssMB": 615.5
+          "rendererPssMB": 126.6,
+          "totalPssMB": 563.4
         },
         "jsHeap": {
           "usedMB": 9.5,
@@ -329,17 +349,17 @@
       },
       "checks": {
         "typingP95Ms": {
-          "value": 105.3,
+          "value": 83,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 84.6,
+          "value": 89.7,
           "budget": 5,
           "within": false
         },
         "totalPssMB": {
-          "value": 615.5,
+          "value": 563.4,
           "budget": 250,
           "within": false
         }
@@ -353,49 +373,49 @@
       "mib": 5,
       "lines": 174624,
       "app": {
-        "writeMs": 135,
-        "openMs": 725,
-        "openReturnMs": 321,
-        "pageAnswerMs": 404,
+        "writeMs": 107,
+        "openMs": 558,
+        "openReturnMs": 277,
+        "pageAnswerMs": 281,
         "gotoOk": true,
-        "gotoMs": 28,
+        "gotoMs": 6,
         "typedArrived": true,
         "syncMs": 0,
         "persistMs": 0,
-        "saveMs": 414,
+        "saveMs": 405,
         "trouble": []
       },
       "page": {
         "open": {
           "type": "doc.open",
           "chars": 5417675,
-          "processMs": 189.7,
-          "paintedMs": 215.2
+          "processMs": 148.8,
+          "paintedMs": 173
         },
         "openLongTasks": {
           "supported": true,
           "count": 1,
-          "totalMs": 349,
-          "maxMs": 349
+          "totalMs": 212,
+          "maxMs": 212
         },
         "domLines": 75,
         "scroll": {
-          "frames": 26,
-          "slowFrames": 23,
-          "slowFramePct": 88.5,
-          "p95FrameMs": 183.4,
-          "maxFrameMs": 216.6,
+          "frames": 30,
+          "slowFrames": 27,
+          "slowFramePct": 90,
+          "p95FrameMs": 199.9,
+          "maxFrameMs": 200.1,
           "thresholdMs": 32,
-          "distancePx": 18500,
+          "distancePx": 18700,
           "scrollMaxPx": 3658283
         },
         "typing": {
           "keys": 60,
           "count": 60,
-          "p50Ms": 34.4,
-          "p95Ms": 99.2,
-          "maxMs": 148,
-          "meanMs": 46.8,
+          "p50Ms": 33.5,
+          "p95Ms": 89,
+          "maxMs": 112.6,
+          "meanMs": 41.1,
           "events": {
             "keydown": 60,
             "beforeinput": 60
@@ -404,16 +424,21 @@
         "focused": true,
         "memory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 490,
+          "appPssMB": 471.6,
           "renderers": [
             {
-              "pid": 10685,
+              "pid": 4944,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 136
+              "pssMB": 23.8
+            },
+            {
+              "pid": 10311,
+              "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+              "pssMB": 133
             }
           ],
-          "rendererPssMB": 136,
-          "totalPssMB": 626
+          "rendererPssMB": 156.8,
+          "totalPssMB": 628.4
         },
         "jsHeap": {
           "usedMB": 9.5,
@@ -422,17 +447,17 @@
       },
       "checks": {
         "typingP95Ms": {
-          "value": 99.2,
+          "value": 89,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 88.5,
+          "value": 90,
           "budget": 5,
           "within": false
         },
         "totalPssMB": {
-          "value": 626,
+          "value": 628.4,
           "budget": 250,
           "within": false
         }
@@ -446,49 +471,49 @@
       "mib": 5,
       "lines": 174624,
       "app": {
-        "writeMs": 122,
-        "openMs": 682,
-        "openReturnMs": 373,
-        "pageAnswerMs": 309,
+        "writeMs": 86,
+        "openMs": 444,
+        "openReturnMs": 242,
+        "pageAnswerMs": 202,
         "gotoOk": true,
-        "gotoMs": 7,
+        "gotoMs": 57,
         "typedArrived": true,
         "syncMs": 0,
         "persistMs": 0,
-        "saveMs": 441,
+        "saveMs": 384,
         "trouble": []
       },
       "page": {
         "open": {
           "type": "doc.open",
           "chars": 5417675,
-          "processMs": 158.5,
-          "paintedMs": 168.7
+          "processMs": 109,
+          "paintedMs": 125.4
         },
         "openLongTasks": {
           "supported": true,
           "count": 2,
-          "totalMs": 332,
-          "maxMs": 255
+          "totalMs": 221,
+          "maxMs": 165
         },
         "domLines": 81,
         "scroll": {
-          "frames": 25,
-          "slowFrames": 21,
-          "slowFramePct": 84,
-          "p95FrameMs": 200,
-          "maxFrameMs": 200.1,
+          "frames": 26,
+          "slowFrames": 24,
+          "slowFramePct": 92.3,
+          "p95FrameMs": 199.9,
+          "maxFrameMs": 200,
           "thresholdMs": 32,
-          "distancePx": 18300,
+          "distancePx": 18000,
           "scrollMaxPx": 3658159
         },
         "typing": {
           "keys": 60,
           "count": 60,
-          "p50Ms": 33.7,
-          "p95Ms": 116.1,
-          "maxMs": 206,
-          "meanMs": 46.2,
+          "p50Ms": 23.5,
+          "p95Ms": 79.8,
+          "maxMs": 130.3,
+          "meanMs": 32.4,
           "events": {
             "keydown": 60,
             "beforeinput": 60
@@ -497,16 +522,21 @@
         "focused": true,
         "memory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 493.8,
+          "appPssMB": 475.8,
           "renderers": [
             {
-              "pid": 10685,
+              "pid": 4944,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 171.9
+              "pssMB": 23.9
+            },
+            {
+              "pid": 10311,
+              "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+              "pssMB": 144.6
             }
           ],
-          "rendererPssMB": 171.9,
-          "totalPssMB": 665.7
+          "rendererPssMB": 168.5,
+          "totalPssMB": 644.3
         },
         "jsHeap": {
           "usedMB": 9.5,
@@ -515,17 +545,17 @@
       },
       "checks": {
         "typingP95Ms": {
-          "value": 116.1,
+          "value": 79.8,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 84,
+          "value": 92.3,
           "budget": 5,
           "within": false
         },
         "totalPssMB": {
-          "value": 665.7,
+          "value": 644.3,
           "budget": 250,
           "within": false
         }
@@ -539,49 +569,49 @@
       "mib": 10,
       "lines": 347776,
       "app": {
-        "writeMs": 207,
-        "openMs": 1308,
-        "openReturnMs": 598,
-        "pageAnswerMs": 710,
+        "writeMs": 213,
+        "openMs": 987,
+        "openReturnMs": 495,
+        "pageAnswerMs": 492,
         "gotoOk": true,
-        "gotoMs": 64,
+        "gotoMs": 15,
         "typedArrived": true,
         "syncMs": 0,
         "persistMs": 0,
-        "saveMs": 820,
+        "saveMs": 528,
         "trouble": []
       },
       "page": {
         "open": {
           "type": "doc.open",
           "chars": 10833579,
-          "processMs": 159.9,
-          "paintedMs": 174.8
+          "processMs": 101.1,
+          "paintedMs": 118.6
         },
         "openLongTasks": {
           "supported": true,
           "count": 1,
-          "totalMs": 567,
-          "maxMs": 567
+          "totalMs": 412,
+          "maxMs": 412
         },
         "domLines": 75,
         "scroll": {
-          "frames": 25,
-          "slowFrames": 22,
-          "slowFramePct": 88,
-          "p95FrameMs": 183.4,
-          "maxFrameMs": 216.7,
+          "frames": 29,
+          "slowFrames": 26,
+          "slowFramePct": 89.7,
+          "p95FrameMs": 200,
+          "maxFrameMs": 216.6,
           "thresholdMs": 32,
-          "distancePx": 18001,
+          "distancePx": 18400,
           "scrollMaxPx": 6999472
         },
         "typing": {
           "keys": 60,
           "count": 60,
-          "p50Ms": 36.6,
-          "p95Ms": 113.5,
-          "maxMs": 154.7,
-          "meanMs": 46.3,
+          "p50Ms": 32.9,
+          "p95Ms": 102.8,
+          "maxMs": 122.5,
+          "meanMs": 40.2,
           "events": {
             "keydown": 60,
             "beforeinput": 60
@@ -590,16 +620,21 @@
         "focused": true,
         "memory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 565.3,
+          "appPssMB": 520.7,
           "renderers": [
             {
-              "pid": 10685,
+              "pid": 4944,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 176.2
+              "pssMB": 23.9
+            },
+            {
+              "pid": 10311,
+              "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+              "pssMB": 162.6
             }
           ],
-          "rendererPssMB": 176.2,
-          "totalPssMB": 741.5
+          "rendererPssMB": 186.5,
+          "totalPssMB": 707.2
         },
         "jsHeap": {
           "usedMB": 9.5,
@@ -608,17 +643,17 @@
       },
       "checks": {
         "typingP95Ms": {
-          "value": 113.5,
+          "value": 102.8,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 88,
+          "value": 89.7,
           "budget": 5,
           "within": false
         },
         "totalPssMB": {
-          "value": 741.5,
+          "value": 707.2,
           "budget": 250,
           "within": false
         }
@@ -632,49 +667,49 @@
       "mib": 10,
       "lines": 347776,
       "app": {
-        "writeMs": 92,
-        "openMs": 1105,
-        "openReturnMs": 619,
-        "pageAnswerMs": 486,
+        "writeMs": 88,
+        "openMs": 911,
+        "openReturnMs": 524,
+        "pageAnswerMs": 387,
         "gotoOk": true,
-        "gotoMs": 77,
+        "gotoMs": 17,
         "typedArrived": true,
         "syncMs": 0,
         "persistMs": 0,
-        "saveMs": 675,
+        "saveMs": 554,
         "trouble": []
       },
       "page": {
         "open": {
           "type": "doc.open",
           "chars": 10833579,
-          "processMs": 116.1,
-          "paintedMs": 128.1
+          "processMs": 133.7,
+          "paintedMs": 151.7
         },
         "openLongTasks": {
           "supported": true,
           "count": 1,
-          "totalMs": 399,
-          "maxMs": 399
+          "totalMs": 273,
+          "maxMs": 273
         },
         "domLines": 81,
         "scroll": {
-          "frames": 25,
-          "slowFrames": 23,
-          "slowFramePct": 92,
-          "p95FrameMs": 200,
-          "maxFrameMs": 216.6,
+          "frames": 28,
+          "slowFrames": 26,
+          "slowFramePct": 92.9,
+          "p95FrameMs": 183.3,
+          "maxFrameMs": 183.3,
           "thresholdMs": 32,
-          "distancePx": 18800,
+          "distancePx": 18700,
           "scrollMaxPx": 6999348
         },
         "typing": {
           "keys": 60,
           "count": 60,
-          "p50Ms": 30.9,
-          "p95Ms": 129.8,
-          "maxMs": 162.6,
-          "meanMs": 43.7,
+          "p50Ms": 27.6,
+          "p95Ms": 114.2,
+          "maxMs": 204.7,
+          "meanMs": 38.8,
           "events": {
             "keydown": 60,
             "beforeinput": 60
@@ -683,16 +718,21 @@
         "focused": true,
         "memory": {
           "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-          "appPssMB": 592.6,
+          "appPssMB": 599.2,
           "renderers": [
             {
-              "pid": 10685,
+              "pid": 4944,
               "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-              "pssMB": 176.3
+              "pssMB": 23.9
+            },
+            {
+              "pid": 10311,
+              "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+              "pssMB": 199
             }
           ],
-          "rendererPssMB": 176.3,
-          "totalPssMB": 768.9
+          "rendererPssMB": 222.9,
+          "totalPssMB": 822.1
         },
         "jsHeap": {
           "usedMB": 9.5,
@@ -701,17 +741,17 @@
       },
       "checks": {
         "typingP95Ms": {
-          "value": 129.8,
+          "value": 114.2,
           "budget": 32,
           "within": false
         },
         "scrollSlowFramePct": {
-          "value": 92,
+          "value": 92.9,
           "budget": 5,
           "within": false
         },
         "totalPssMB": {
-          "value": 768.9,
+          "value": 822.1,
           "budget": 250,
           "within": false
         }
@@ -727,76 +767,81 @@
       {
         "mib": 1,
         "chars": 1048614,
-        "digestMs": 13,
-        "normalMedianMs": 20,
-        "fullMedianMs": 16,
+        "digestMs": 38,
+        "normalMedianMs": 21,
+        "fullMedianMs": 19,
         "normalMs": [
-          13,
-          35,
-          20
+          21,
+          15,
+          28
         ],
         "fullMs": [
-          45,
-          14,
-          16
+          19,
+          18,
+          19
         ]
       },
       {
         "mib": 5,
         "chars": 5242929,
-        "digestMs": 67,
-        "normalMedianMs": 123,
-        "fullMedianMs": 82,
+        "digestMs": 56,
+        "normalMedianMs": 91,
+        "fullMedianMs": 101,
         "normalMs": [
-          123,
-          130,
-          98
+          91,
+          117,
+          87
         ],
         "fullMs": [
-          84,
-          82,
-          73
+          136,
+          101,
+          71
         ]
       },
       {
         "mib": 10,
         "chars": 10485793,
-        "digestMs": 129,
-        "normalMedianMs": 203,
-        "fullMedianMs": 148,
+        "digestMs": 124,
+        "normalMedianMs": 177,
+        "fullMedianMs": 190,
         "normalMs": [
-          233,
-          203,
-          165
+          190,
+          177,
+          122
         ],
         "fullMs": [
-          140,
-          216,
-          148
+          190,
+          207,
+          138
         ]
       }
     ],
     "changes": {
       "count": 20,
-      "normalMedianMs": 0.7,
-      "fullMedianMs": 0.8
+      "normalMedianMs": 0.5,
+      "fullMedianMs": 0.6
     }
   },
   "releaseMemory": {
     "session": "large_1mb.js",
     "method": "dumpsys meminfo TOTAL PSS after the session (app process + every WebView sandboxed renderer)",
-    "appPssMB": 146.1,
+    "appPssMB": 132.8,
     "renderers": [
       {
-        "pid": 11313,
+        "pid": 4944,
         "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
-        "pssMB": 89.8
+        "pssMB": 23.9
+      },
+      {
+        "pid": 10962,
+        "name": "com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0",
+        "pssMB": 77.6
       }
     ],
-    "rendererPssMB": 89.8,
-    "totalPssMB": 235.9,
+    "rendererPssMB": 101.5,
+    "totalPssMB": 234.3,
     "check": {
-      "value": 235.9,
+      "value": 234.3,
       "budget": 250,
       "within": true
     }

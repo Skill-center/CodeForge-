@@ -1,12 +1,12 @@
-request 1795896855472.9: die (20:20:19), app pid 19706
+request 1795906748935.9: die (23:05:07), app pid 8197
 --- before: the sessions' processes (pid ppid pgid user oom_score_adj args)
-20059 19706 20059 u0_a244      libcodeforge-spawn.so --status /data/user/0/dev.codeforge.app/files/coding-harness/codeforge/terminal/terminal-4557064685567375095.status --grace 1000 --fsize 4294967296
-20062 20059 20062 u0_a244      bash -c rm -f .cf-beats; n=0; while :; do n=$((n + 1)); date +%s >> .cf-beats; echo "beat $n"; sleep 1; done cf-heartbeat-5201
-20095 20090 20095 u0_a244      sleep 9999.5202
-oom_score_adj 20059: 800
-oom_score_adj 20062: 800
-oom_score_adj 20095: 800
---- after kill -9 (20:20:26): app pid now ''
+ 8489  8197  8489 u0_a245      libcodeforge-spawn.so --status /data/user/0/dev.codeforge.app/files/coding-harness/codeforge/terminal/terminal-5202779113030450843.status --grace 1000 --fsize 4294967296
+ 8493  8489  8493 u0_a245      bash -c rm -f .cf-beats; n=0; while :; do n=$((n + 1)); date +%s >> .cf-beats; echo "beat $n"; sleep 1; done cf-heartbeat-5201
+ 8527  8522  8527 u0_a245      sleep 9999.5202
+oom_score_adj 8489: 800
+oom_score_adj 8493: 800
+oom_score_adj 8527: 800
+--- after kill -9 (23:05:14): app pid now ''
 
 killed=1
 left_after_kill=0
