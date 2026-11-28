@@ -40,7 +40,7 @@ Phase 7 gives CodeForge source control, on the Git that Phase 4 already put in t
 | W4 The Source control panel | 2026-11-26 | 45751281740 ✗, 45753083788 ✗, 45810921329 ✗, 45814316019 (`+1411`, 285 Kotlin); 45839043171 (the docs) | 45817035219 ✗ (a race in Phase 6's `lsp` test), **45828081837** ✓ | — |
 | W5 Diffs in the editor | 2026-11-27 | 46044053602 ✗, 46047852537 ✗, 46051096461 ✗, 46054276473 (`+1441`, 476 vitest), 46067126976 (the docs) | **46057427130** ✓ | — |
 | W6 The Git gate on real targets | 2026-11-28 | 46073352109 ✗, 46110048691 ✗, 46111411540 (478 vitest), 46170644082, 46177779118 ✗; 46186959876 (the docs) | 46112593790 ✗, 46118682499 ✗, 46124081995 ✗, 46130187316 ✗, 46136322814 ✗, 46142496153 ✗, **46149418481** ✓; 46157328074 ✗ and 46172819562 ✗ (Test Lab), **46179408476** ✓ (both) | **46179408476**: Pixel 8a, 60 of 60, the budgets judged and met |
-| W7 The docs and the phase exit | 2026-11-28 | this report's docs run | **the exit gate** (§4) | the phone's evidence is 46179408476, on the same code |
+| W7 The docs and the phase exit | 2026-11-28 | 46200833998 (this report with the gate's result in it) | **46191829702** ✓ (the exit gate, `d4cd384a`) | not asked: the phone's evidence is 46179408476, on the same code |
 
 Every ✗ is explained in §9.3. A `[phase-gate]` push gives one run whose verdict covers CI, the emulator, the five runtime legs and, with `[testlab]`, the Pixel 8a. The gates' evidence is committed back to `app/ci-results/gate/` and `app/ci-results/runtime-gates/`, Test Lab's to `app/ci-results/testlab/`, and the runtime job's to `runtime/ci-results/`. Test Lab's plan allows five physical-device tests a day, counted from midnight Pacific time (08:00 UTC in winter); W6 spent four of 2026-11-28's five, which is why the exit gate runs the emulators and the legs and leans on 46179408476 for the phone.
 
@@ -78,7 +78,7 @@ Every ✗ is explained in §9.3. A `[phase-gate]` push gives one run whose verdi
 
 | Suite | Count at Phase 7's end | Where |
 |---|---|---|
-| Flutter unit, widget, golden, accessibility | **1,441** (1,291 at Phase 6's end): W2 62 more, W3 23, W4 35, W5 30 | CI 46054276473 and every run since (`app/ci-results/test.txt`); analyze clean, and `dart format` changed none of 382 files |
+| Flutter unit, widget, golden, accessibility | **1,441** (1,291 at Phase 6's end): W2 62 more, W3 23, W4 35, W5 30 | CI 46054276473, and green in every run since, last 46200833998; analyze clean, and `dart format` changed none of 382 files. The committed `app/ci-results/test.txt` is older than that: the quality job writes its evidence back only in a `[bootstrap]` run |
 | Kotlin (JVM) | **285**, none skipped (228 at Phase 6's end): `GitCommandsTest` 11, `GitRunnerTest` 11, `GitRemoteRunnerTest` 7, `CredentialBrokerTest` 11, `CredentialStoreTest` 7, `GitUrlsTest` 4, and `CommandRunnerTest`, `RuntimeEnvironmentTest` and `FolderCopyTest` grown | CI 46111411540 (`kotlin-tests.txt`) |
 | The sealed kernel (JVM) | 23 | every CI run (`sealed-runtime-tests.txt`) |
 | The pages (vitest) | **478** in 27 files (448 at Phase 6's end): `diff.test.ts` 22, and the protocol's 8 new fixtures | CI 46111411540's editor job (`app/ci-results/editor/`) |
