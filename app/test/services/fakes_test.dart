@@ -11,6 +11,20 @@ void main() {
       expect(terminal.unavailableReason, contains('on Android'));
     });
 
+    test('extensions report unavailable, and install nothing', () async {
+      final extensions = FakeExtensionService();
+      expect(extensions.available, isFalse);
+      final installed = await extensions.installed();
+      expect(installed.valueOrNull, isEmpty);
+      final attempt = await extensions.install('/sdcard/theme.cfext');
+      expect(attempt.isOk, isFalse);
+      expect(
+        (attempt.failureOrNull! as ExtensionFailure).problem,
+        ExtensionProblem.unavailable,
+      );
+      expect(attempt.failureOrNull!.message, contains('on Android'));
+    });
+
     test('git reports unavailable, and runs nothing', () async {
       final git = FakeGitService();
       expect(git.available, isFalse);

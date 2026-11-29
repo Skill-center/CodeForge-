@@ -6,12 +6,14 @@
 /// (services/search/search_service.dart), the terminal in Phase 5 W3
 /// (services/terminal/native/pigeon_terminal_service.dart), the language
 /// servers' host in Phase 6 W4 (services/lsp/native/pigeon_lsp_service.dart),
-/// and git in Phase 7 W2 (services/git/host_git_service.dart).
+/// and git in Phase 7 W2 (services/git/host_git_service.dart). Extensions
+/// are fake until Phase 8 W4 wires the installer's host.
 library;
 
 import 'dart:typed_data';
 
 import '../core/errors/failure.dart';
+import '../core/extensions/extension_state.dart';
 import '../core/git/git_models.dart';
 import '../core/lsp/lsp_models.dart';
 import '../core/terminal/terminal_models.dart';
@@ -306,4 +308,40 @@ final class FakeGitService implements GitService {
 
   @override
   Future<Result<bool>> deleteSshKey() async => const Err<bool>(_unavailable);
+}
+
+/// No installer: nothing can be installed under `flutter test`, and the
+/// extensions panel shows why. The real one arrives with the host that
+/// unpacks a package (android/…/extensions/ExtensionInstaller.kt).
+final class FakeExtensionService implements ExtensionService {
+  static const ExtensionFailure _unavailable = ExtensionFailure(
+    'Extensions are installed by the app on Android.',
+    problem: ExtensionProblem.unavailable,
+  );
+
+  @override
+  bool get available => false;
+
+  @override
+  Future<Result<List<InstalledExtension>>> installed() async =>
+      const Ok<List<InstalledExtension>>(<InstalledExtension>[]);
+
+  @override
+  Future<Result<InstalledExtension>> install(String path) async =>
+      const Err<InstalledExtension>(_unavailable);
+
+  @override
+  Future<Result<void>> remove(String id) async => const Err<void>(_unavailable);
+
+  @override
+  Future<Result<InstalledExtension>> setEnabled(
+    String id,
+    bool enabled,
+  ) async => const Err<InstalledExtension>(_unavailable);
+
+  @override
+  Future<Result<InstalledExtension>> grant(
+    String id,
+    Set<String> permissions,
+  ) async => const Err<InstalledExtension>(_unavailable);
 }

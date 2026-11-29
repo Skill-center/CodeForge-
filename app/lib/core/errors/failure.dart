@@ -448,6 +448,73 @@ final class GitFailure extends Failure {
   String get kind => 'git';
 }
 
+/// Why an extension's package was refused (Phase 8 W2,
+/// docs/EXTENSION_API.md §2): the installer's codes
+/// (extensions/ExtensionManifest.kt's ExtensionProblem), which the Dart
+/// validator (core/extensions/extension_manifest.dart) answers with as
+/// well, so one package is refused for the same reason on both sides.
+enum ExtensionProblem {
+  /// Not a zip, truncated, or an entry that could not be read.
+  unreadable('unreadable'),
+
+  /// No `extension.json`, not JSON, a field that is not what it must be, or
+  /// a field this version does not know.
+  malformed('malformed'),
+
+  /// An absolute path, a `..` segment, a symbolic link, an executable bit,
+  /// or a name twice.
+  unsafe('unsafe'),
+
+  /// Past a cap: entries, one file's size, everything's size, or a
+  /// compression ratio.
+  tooLarge('too_large'),
+
+  /// Another `api` version, or an `engines.codeforge` this build does not
+  /// satisfy.
+  incompatible('incompatible'),
+
+  /// The device could not store it: no space, or a write failed.
+  storage('storage'),
+
+  /// Asked about an extension that is not installed.
+  notInstalled('not_installed'),
+
+  /// No installer here (`flutter test`), or the host did not answer. The
+  /// client's own: the installer never says this.
+  unavailable('unavailable'),
+
+  unknown('unknown');
+
+  const ExtensionProblem(this.code);
+
+  final String code;
+
+  static ExtensionProblem fromCode(String? code) {
+    for (final problem in values) {
+      if (problem.code == code) {
+        return problem;
+      }
+    }
+    return unknown;
+  }
+}
+
+/// An extension's package, manifest or install that was refused (Phase 8
+/// W2). [problem] is why; [message] names the offending field or path and
+/// is what the user is shown.
+final class ExtensionFailure extends Failure {
+  const ExtensionFailure(
+    super.message, {
+    required this.problem,
+    super.cause,
+  });
+
+  final ExtensionProblem problem;
+
+  @override
+  String get kind => 'extension';
+}
+
 /// A child process failed to start, misbehaved, or exited unexpectedly.
 final class ProcessFailure extends Failure {
   const ProcessFailure(super.message, {this.exitCode, super.cause});

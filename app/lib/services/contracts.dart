@@ -11,6 +11,7 @@ library;
 import 'dart:typed_data';
 
 import '../core/errors/failure.dart';
+import '../core/extensions/extension_state.dart';
 import '../core/files/file_stamp.dart';
 import '../core/files/text_codec.dart';
 import '../core/git/git_models.dart';
@@ -584,4 +585,37 @@ abstract interface class GitService {
 
   /// Removes the SSH key.
   Future<Result<bool>> deleteSshKey();
+}
+
+/// Extensions for the app (Phase 8 W2, docs/EXTENSION_API.md §2, §8): the
+/// packages installed on this device, what they contribute, and the state
+/// and grants the app keeps for each ([ExtensionEntry]).
+///
+/// Installing is not enabling and enabling is not granting: a `.cfext` is
+/// unpacked by the Kotlin installer, which validates it and leaves nothing
+/// behind on failure; it then sits [ExtensionState.disabled] with no
+/// permissions until the user says otherwise. Every error is an
+/// [ExtensionFailure] whose [ExtensionProblem] says what went wrong.
+abstract interface class ExtensionService {
+  /// Whether extensions can be installed here: false without the
+  /// installer's host (`flutter test`).
+  bool get available;
+
+  /// What is installed, by id, with its state and grants.
+  Future<Result<List<InstalledExtension>>> installed();
+
+  /// Installs the `.cfext` at [path] (a file the user picked), replacing
+  /// any copy of the same extension. It arrives disabled and ungranted.
+  Future<Result<InstalledExtension>> install(String path);
+
+  /// Removes [id]: its files, its grants and its state.
+  Future<Result<void>> remove(String id);
+
+  /// Turns [id] on or off. Turning one on that still waits for a grant
+  /// fails; [grant] comes first.
+  Future<Result<InstalledExtension>> setEnabled(String id, bool enabled);
+
+  /// Grants [permissions] to [id] — exactly what its manifest asks for,
+  /// and nothing else. Ungranting is removing them from the set.
+  Future<Result<InstalledExtension>> grant(String id, Set<String> permissions);
 }
