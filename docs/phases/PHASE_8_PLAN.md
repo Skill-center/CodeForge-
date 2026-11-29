@@ -62,7 +62,17 @@ ROADMAP's row: *manifest + permissions; themes/snippets/commands install/remove/
 
 ### W1 — Where an extension's code runs (1 session) 🔑 first → G1 · **running**
 
-**As built (W1):** the spike is `app/android/app/src/androidTest/kotlin/dev/codeforge/app/extensions/ExtensionHostTest.kt`, four tests, in the runtime legs (API 26, 27, 28, 34, 36) and in Test Lab's phone run; its figures land in `ci-results/runtime-gates/api-*/extension-host-report.txt` as `ext_*`, and three of them are required (`ext_node_beyond_cap_group_left`, `ext_node_killed_group_left`, `ext_node_runaway_group_left`, each 0: nothing left behind). Candidate (c) is measured honestly as a *floor* — the same message encoded, dispatched and decoded with no process boundary — because no engine is built yet, and no engine can beat its own floor.
+**As built (W1), and the answer: [ADR-0017](../adr/0017-extension-host.md) — a node process under the sealed runtime, one host for all enabled extensions.** The spike is `app/android/app/src/androidTest/kotlin/dev/codeforge/app/extensions/ExtensionHostTest.kt`, four tests, in the runtime legs (API 26, 27, 28, 34, 36) and in Test Lab's phone run; its figures are `ext_*` in `ci-results/runtime-gates/api-*/`, and three are required (`ext_node_cap_cleanup_group_left`, `ext_node_killed_group_left`, `ext_node_runaway_group_left`, each 0: nothing left behind). Candidate (c) is measured as a *floor* — the same message encoded, dispatched and decoded with no process boundary — because no engine is built, and no engine can beat its own floor.
+
+What the five legs said (phase gate **`46265775352`**, commit `5aefe2e1`; every leg `verdict=pass`):
+
+- **(b), the hidden WebView page, fails ROADMAP's "crash-isolated" — measured, not assumed.** Two pages share **one** renderer, and ending that renderer took **both pages** with it on API 34 and 36. Before API 29 WebView cannot even be asked.
+- **(c), in-process, is the fastest and the least contained.** Its floor is 14–218 µs at p50 against (a)'s 115–681 µs, so a real process costs **0.1–0.5 ms a call** against a 16.7 ms frame — and a runaway thread **survived `interrupt()` on every target** (6 million spins while "interrupted"); only a cooperative flag stopped it.
+- **(a) is contained, everywhere.** SIGKILL to node: reported as signaled, **nothing of its group left**; a host that would not stop: gone in 4–54 ms; past its heap cap: node ended itself alone (SIGABRT) and the app went on. Start 138–557 ms, ~50 MiB PSS at rest, and 16 MiB of extension data costs 16 MiB.
+- **The heap cap binds, but not at its own number:** `--max-old-space-size=64` gave a reported V8 limit of **160 MiB**, against **1,076–1,083 MiB** uncapped (a control host started beside it). Memory outside V8's heap is not covered at all — W5 owes a real quota.
+- **A correction worth keeping:** the first run (`46262940786`) "allocated" 528 MiB of strings for 5.5 MiB of heap and no resident pages — V8 answered `'x'.repeat(1048576)` with a rope it never flattened. The probe now fills arrays of doubles, which are really there.
+
+**Still open from W1:** the phone's own figures (one Test Lab run, `[testlab]`), which the report and the ADR will carry.
 
 Everything after this depends on the answer, and ROADMAP's "crash-isolated" cannot be claimed without numbers.
 
@@ -131,7 +141,7 @@ Everything after this depends on the answer, and ROADMAP's "crash-isolated" cann
 
 | Gate | Criterion | Evidence |
 |---|---|---|
-| **G1 Host** | The three candidates measured on API 26 to 36 and the arm64 phone: start, memory, round-trip, and what a crash takes with it (the renderer count for the WebView candidate). ADR-0017 records the choice with the numbers, and EXTENSION_API v1 is written from it | the runtime legs, Test Lab, ADR-0017 |
+| **G1 Host** 🟡 | The three candidates measured on API 26 to 36 and the arm64 phone: start, memory, round-trip, and what a crash takes with it (the renderer count for the WebView candidate). ADR-0017 records the choice with the numbers, and EXTENSION_API v1 is written from it | **met on the five legs** (gate `46265775352`), [ADR-0017](../adr/0017-extension-host.md) and [EXTENSION_API.md](../EXTENSION_API.md) v1 written; the phone's run is the one piece left |
 | **G2 Package** | Every bad package in the corpus is refused with its reason and leaves nothing behind; a good one installs atomically, is listed, and survives a restart; uninstall leaves no file, grant or state | CI (JVM and Dart), the phase gate |
 | **G3 Tier 0** | A theme, icons, snippets and a keymap take effect without a restart and go cleanly; a theme failing 4.5:1 is refused with the pair named; goldens for both themes | CI, goldens, the phase gate's `ext` group |
 | **G4 Screen and grants** | In the real app: installed from a file, granted, listed, disabled, enabled, uninstalled; a revoked grant disables what needed it and says so; labels and 48 dp targets at 1.3× text | the phase gate's `ext` group, widget tests, goldens |

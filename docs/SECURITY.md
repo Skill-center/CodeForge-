@@ -176,9 +176,18 @@ ROADMAP's gate for Phase 3. Written before the storage broker's code, and kept a
 
 **Limits.** Android caps how many grants an app keeps. Since W3 the app gives a grant back when its folder leaves the recents (*Remove from recents*), when a reconnect points the entry at another folder (the old place's grant), and when a folder picked for a reconnect is turned down. The broker logs how many grants it keeps after each take and release (`workspace_switch_test` and `home_launcher_test` check the releases). Providers other than the device's shared storage are best effort: the rules above apply to them, and the gate tests the device's own.
 
-## 5. Extension security model (Phase 8 preview)
+## 5. Extension security model (Phase 8 W1 decided the host; the rest is being built)
 
-Manifest-declared permissions (`workspace.read`, `workspace.write`, `terminal.spawn`, `network`, `theme`, `snippets`); install-time grant dialog; extensions run in a scoped JS interpreter (QuickJS evaluated in Phase 8) with **only** bridged APIs, no raw filesystem/process access; themes/snippets are declarative (no code). Failure isolation: extension crash ≠ IDE crash. Full spec: EXTENSION_API.md (written in Phase 8).
+Manifest-declared permissions (`workspace.read`, `workspace.write`, `editor.write` in v1; `terminal.spawn` and `network` are the owner's decision and are **not** in v1), an install-time grant dialog that names each in plain words, and grants listed and revocable in Settings.
+
+**Where the code runs, as measured (W1, [ADR-0017](adr/0017-extension-host.md), gate `46265775352`):** a node process under the sealed runtime, started by the launcher under the session limits, leading a process group of its own, reaching the app only through one JSON-per-line pipe — **the permission check sits on the app's side of it**. One host serves every enabled extension.
+
+- A host killed with SIGKILL was reported as signaled with **nothing of its group left**, on all five API levels; one that would not stop was ended in 4 to 54 ms; one that allocated past its heap cap ended itself alone while the app went on.
+- **A hidden WebView page was measured and rejected:** two pages share one renderer, and ending it took both pages with it (API 34, 36) — an extension page's crash would be the editor's crash.
+- **An in-process interpreter was rejected for the same reason in a worse form:** a runaway thread survived `interrupt()` on every target.
+- **What the quotas do not cover yet:** memory outside V8's heap. `--max-old-space-size=64` lowered V8's reported limit to 160 MiB (from 1,076–1,083 MiB), but a `Buffer` is allocated where that limit cannot see it. A real memory quota is Phase 8 W5's.
+
+**Still not an OS sandbox** (§1): the host runs as the app's own user id. A crash is contained from the IDE, and not from other extensions in the same host. Themes, icons, snippets, keymaps and language definitions are declarative and run no code at all. Full spec: [EXTENSION_API.md](EXTENSION_API.md) v1.
 
 ## 6. Supply chain
 
