@@ -1,6 +1,6 @@
 # Extension API
 
-**Status:** **v1, written in Phase 8 W1 (2026-11-29); §2, §3 and §8 are as built in W2** from the spike's measurements and [ADR-0017](adr/0017-extension-host.md), which chose where an extension's code runs. This replaces the Phase 0 seed. The parts still open are marked **open (W…)** or **owner (§10)**, and each names where it is settled: [PHASE_8_PLAN.md](phases/PHASE_8_PLAN.md). The package, the manifest, the installer and the register are built (W2); the contributions themselves begin in W3.
+**Status:** **v1, written in Phase 8 W1 (2026-11-29); §2, §3 and §8 are as built in W2, §4.1 in W3** from the spike's measurements and [ADR-0017](adr/0017-extension-host.md), which chose where an extension's code runs. This replaces the Phase 0 seed. The parts still open are marked **open (W…)** or **owner (§10)**, and each names where it is settled: [PHASE_8_PLAN.md](phases/PHASE_8_PLAN.md). The package, the manifest, the installer and the register are built (W2); the Tier 0 files and the gate that reads them at install are built (W3), and applying them without a restart is the rest of W3.
 
 **Read with:** [SECURITY.md](SECURITY.md) §1 and §5 (what is isolated and what is not), [ARCHITECTURE.md](ARCHITECTURE.md), [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) (the tokens a theme replaces), [EDITOR_ARCHITECTURE.md](EDITOR_ARCHITECTURE.md) (the page a snippet or a language reaches), [ADR-0015](adr/0015-language-servers.md) (the host pattern this reuses).
 
@@ -90,15 +90,92 @@ Unknown fields are refused, not ignored, at every level: the manifest, `engines`
 
 ### 4.1 Tier 0
 
-| Contribution | What it becomes | Checked at install |
+**The files are as built in W3** (`android/…/extensions/ExtensionTheme.kt`, `Tier0Content.kt`; `lib/core/extensions/extension_theme.dart`, `extension_tier0.dart`). Applying them live — a theme repainting, snippets appearing, icons changing, without a restart — is the rest of W3.
+
+| Contribution | What it becomes | Refused at install when |
 |---|---|---|
-| `themes` | a `CfColors` set, which the editor page receives as its palette through the one path the app already uses (`editor_appearance.dart`) | every text-on-surface pair at 4.5:1, as CI checks the app's own (UI_DESIGN_SYSTEM §8); a failing pair is named and the theme refused |
-| `fileIcons` | names and extensions mapped onto the glyph set, or onto an asset the package carries | the asset's size and format |
-| `snippets` | completions for a language id, beside the language server's and never above them | the language id is one the app knows; the prefix and placeholders parse |
-| `keymaps` | other keys for existing `APP_SHORTCUTS` and `EDITOR_COMMANDS` | nothing the system owns; a conflict is shown, never silently won |
-| `languages` | a JSON token specification compiled in the page into a CodeMirror `StreamLanguage` — no grammar code ships | the specification parses; the cost in the page is measured (**open (W3)**: it lands in W3 or is written down as a limitation) |
+| `themes` | a `CfColors` set, which the editor page receives as its palette through the one path the app already uses (`editor_appearance.dart`) | any of the 36 text-on-surface pairs is below 4.5:1, as CI checks the app's own (UI_DESIGN_SYSTEM §8); the failing pair and its ratio are named |
+| `fileIcons` | whole names and extensions mapped onto the glyph set, or onto a PNG the package carries | a glyph the app does not draw, an asset that is missing, is not a PNG, or is over 64 KiB, or an icon nothing uses |
+| `snippets` | completions for a language id, beside the language server's and never above them | the language is neither one the app has nor one this package contributes; a prefix twice; a body field that is numbered rather than named |
+| `keymaps` | other keys for existing `appShortcuts` and `editorCommands` | a key the system owns, a command this app does not have, modifiers out of order, or a bare letter that would fire while typing |
+| `languages` | a JSON token specification compiled in the page into a CodeMirror `StreamLanguage` — no grammar code ships | an id the editor already has, a "keyword" that is not one word, a definition that would colour nothing |
+
+**Every one of these files is read at install**, while the package is still in a staging folder: `Tier0.check` runs between unpacking and the marker, so a package whose theme is unreadable or whose keymap takes Escape is refused whole and leaves nothing behind (§2). An extension on the disk is one whose every file this build has already parsed — the user never switches one on and watches it fail. Dart reads them again when it loads the extension, because a folder on a device is still a folder on a device.
 
 Tier 0 needs no host process: enabling, disabling and uninstalling take effect at once and survive a restart.
+
+#### Two rules hold across all five
+
+- **No package ever hands us a pattern.** A language definition is lists of literal words and literal delimiters; a snippet body uses the editor's own fields. Compiling a stranger's regular expression in the editor page would put a catastrophic backtrack one keystroke away from the user's text, and no amount of reviewing packages would find it. The cost — a language whose tokens need context (a here-document, a nested template) cannot be described here — is a **limitation, written down**; such a language wants a real grammar, which Tier 0 does not have and v1 does not ship.
+- **An unknown field is a refusal**, exactly as in the manifest (§3), and for the same reason: a file written for a later schema must not half-apply. Every file begins with `"schema": 1`; a later number is `incompatible`, not `malformed`, so the app can say *this needs a newer CodeForge* rather than *this is broken*. A contrast failure is reported as `malformed` — the vocabulary of §2 stayed closed in W3 — with the whole story in the message.
+
+#### A theme
+
+```json
+{
+  "schema": 1,
+  "name": "Midnight",
+  "dark": true,
+  "colors": { "surfaceBase": "#0F1115", "textPrimary": "#E8EAF0", "…": "…" }
+}
+```
+
+`colors` sets **all 23 fields of `CfColors`**, no more and no less, each `#RRGGBB` or `#RRGGBBAA` (alpha last, as CSS writes it and as the app writes it to the editor page). `dark` must agree with the manifest's. The gate measures seven foregrounds (`textPrimary`, `textSecondary`, `accentEmber`, `success`, `warning`, `danger`, `info`) on all four surfaces, the seven `syntax*` colours on the editor's sunken surface, and `onAccent` on `accentEmber`: 36 pairs, each at 4.5:1. `textDisabled`, the two borders and `accentEmberSoft` are set but not measured — WCAG exempts disabled controls and holds non-text contrast to a lower bar.
+
+Two rules are **stricter than the app's own test**, on purpose. A surface must be opaque, because a package cannot know what would be behind a see-through one and the measured ratio would be a guess. And a translucent foreground is measured composited over the surface, which is what the eye gets: `#FFFFFF20` on a near-black editor scores 1.3:1, not 19:1.
+
+The fixture the installer's own tests install is CodeForge's dark palette. If a change to our colours would fail this gate, those tests go red beside `contrast_test.dart` — there is no second, kinder threshold for the app's own themes.
+
+#### Snippets
+
+```json
+{
+  "schema": 1,
+  "snippets": [
+    { "prefix": "def", "label": "function", "description": "…",
+      "body": ["def ${name}(${arguments}):", "\t${body}"] }
+  ]
+}
+```
+
+The body's only syntax is the editor's own: `${name}` is a field, `${}` an unnamed one, and a backslash before a dollar is a dollar. **TextMate's numbered `${1:name}` is refused**, with that explanation: CodeMirror visits fields in the order they are written, so a file that numbered them would be visited in an order it did not ask for, and silently reinterpreting it would be worse than saying no. At most 200 snippets, 12 fields each, 64 lines of 200 characters.
+
+#### A keymap
+
+```json
+{ "schema": 1, "bindings": [{ "key": "Mod-Alt-s", "command": "save" }] }
+```
+
+`command` is one of the editor protocol's own `appShortcuts` or `editorCommands`, so **a keymap adds no behaviour** — the worst it can do is move something the user could already do. `focus` and `blur` are not keys: they are how the host moves focus into and out of the page, and a keymap that could take them could take the keyboard. `key` is modifiers in the order `Mod-Ctrl-Alt-Shift-Meta`, each at most once (`Mod` *is* `Ctrl` here, so both is a mistake), then one key: a lower-case character, `F1`–`F12`, or a named key. A key with no modifier is refused unless it is a function key, or it would fire while typing. The system's own — `Escape`, `Tab`, `Enter`, `Backspace`, `Delete`, and the clipboard and undo keys — may not be bound at all: a user who rebinds Escape cannot get out of the dialog that would let them change it back. A binding that *collides with one of the app's defaults* is not refused here; it is shown to the user rather than silently won.
+
+#### A file-icon set
+
+```json
+{
+  "schema": 1,
+  "icons": { "vue": { "asset": "icons/vue.png" }, "settings": { "glyph": "config" } },
+  "names": { "Dockerfile": "settings" },
+  "extensions": { "vue": "vue" }
+}
+```
+
+The table is indirect on purpose: `icons` says what an icon *is* once, and `names` and `extensions` point at it, so a set that dresses forty extensions in one glyph says the glyph once and cannot disagree with itself about it. An icon is **one** `glyph` (a name the app already draws) or **one** `asset` (a relative `.png` the package carries, at most 64 KiB) — never both, never neither, and never one nothing uses. Whole names win over extensions, as the app's own glyphs do; extensions are written without their dot.
+
+#### A simple language
+
+```json
+{
+  "schema": 1, "name": "toml", "lineComment": "#",
+  "keywords": ["true", "false"],
+  "strings": [{ "start": "\"", "end": "\"", "escape": "\\" }],
+  "brackets": ["[]", "{}"],
+  "indent": { "unit": 2, "increase": ["["], "decrease": ["]"] }
+}
+```
+
+Also `types`, `constants`, `operators`, `blockComment`, `numbers`, `identifiers`, `caseInsensitive`. Words are literal and single (at most 512 of them, 40 characters each); delimiters are 1 to 4 characters with no spaces. The id may not be one the editor already has, and the file's `name` must be the id the manifest gave it. A definition that would colour nothing — no keywords, no strings, no comments, no numbers — is refused rather than installed as a no-op.
+
+**Per-kind size caps**, well under the package's own 8 MiB per file: a theme 128 KiB, a keymap 64 KiB, an icon set 128 KiB, snippets and a language 256 KiB each, one icon asset 64 KiB.
 
 ### 4.2 Tier 1
 

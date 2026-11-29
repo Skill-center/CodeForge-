@@ -463,10 +463,10 @@ void main() {
         isEmpty,
         reason: "the host's own commands are not keys",
       );
-      expect(
-        copied.union(tier0UnbindableCommands),
-        <String>{...appShortcuts, ...editorCommands},
-      );
+      expect(copied.union(tier0UnbindableCommands), <String>{
+        ...appShortcuts,
+        ...editorCommands,
+      });
     });
 
     test("the glyph names are the design system's, on both sides", () {

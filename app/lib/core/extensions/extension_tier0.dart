@@ -176,11 +176,12 @@ final class SnippetFile {
       final prefixes = <String>{};
       final snippets = <Snippet>[];
       for (final entry in entries) {
-        _unknown(
-          entry,
-          const {'prefix', 'label', 'description', 'body'},
-          'a snippet of $where',
-        );
+        _unknown(entry, const {
+          'prefix',
+          'label',
+          'description',
+          'body',
+        }, 'a snippet of $where');
         final prefix = _text(entry, 'prefix', where, maxPrefix);
         if (!_prefix.hasMatch(prefix)) {
           throw _refuse('$where: "$prefix" is not a prefix a user could type');
@@ -663,11 +664,12 @@ final class LanguageSpec {
       }
       final strings = <LanguageStringRule>[];
       for (final rule in _objects(root, 'strings', where, maxStrings)) {
-        _unknown(
-          rule,
-          const {'start', 'end', 'escape', 'multiline'},
-          'a string rule of $where',
-        );
+        _unknown(rule, const {
+          'start',
+          'end',
+          'escape',
+          'multiline',
+        }, 'a string rule of $where');
         final escape = rule['escape'];
         strings.add(
           LanguageStringRule(
@@ -675,10 +677,7 @@ final class LanguageSpec {
             end: _delimiter(_text(rule, 'end', where, maxDelimiter), where),
             escape: escape == null
                 ? null
-                : _delimiter(
-                    _text(rule, 'escape', where, maxDelimiter),
-                    where,
-                  ),
+                : _delimiter(_text(rule, 'escape', where, maxDelimiter), where),
             multiline: _flag(rule, 'multiline', where, false),
           ),
         );
@@ -699,11 +698,11 @@ final class LanguageSpec {
         if (indent is! Map<String, Object?>) {
           throw _refuse('$where: indent is not an object');
         }
-        _unknown(
-          indent,
-          const {'unit', 'increase', 'decrease'},
-          'the indent of $where',
-        );
+        _unknown(indent, const {
+          'unit',
+          'increase',
+          'decrease',
+        }, 'the indent of $where');
         final declared = indent['unit'];
         if (declared != null && declared is! int) {
           throw _refuse('$where: the indent unit is not a number');
@@ -797,9 +796,7 @@ final class LanguageSpec {
       );
     }
     if (value.runes.any((rune) => _isControl(rune) || rune == 0x20)) {
-      throw _refuse(
-        '$where: a delimiter holds a space or a control character',
-      );
+      throw _refuse('$where: a delimiter holds a space or a control character');
     }
     return value;
   }
@@ -892,12 +889,7 @@ String _text(Map<String, Object?> map, String key, String where, int limit) {
   return value;
 }
 
-bool _flag(
-  Map<String, Object?> map,
-  String key,
-  String where,
-  bool fallback,
-) {
+bool _flag(Map<String, Object?> map, String key, String where, bool fallback) {
   final value = map[key];
   if (value == null) {
     return fallback;

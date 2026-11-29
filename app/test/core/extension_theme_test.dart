@@ -133,16 +133,13 @@ void main() {
     });
 
     test('the groups partition the colours a theme must set', () {
-      expect(
-        <String>{
-          ...extensionThemeSurfaces,
-          ...extensionThemeForegrounds,
-          ...extensionThemeSyntax,
-          ...extensionThemeUnmeasured,
-          'onAccent',
-        },
-        extensionThemeColors.toSet(),
-      );
+      expect(<String>{
+        ...extensionThemeSurfaces,
+        ...extensionThemeForegrounds,
+        ...extensionThemeSyntax,
+        ...extensionThemeUnmeasured,
+        'onAccent',
+      }, extensionThemeColors.toSet());
       expect(
         extensionThemeColors.length,
         extensionThemeSurfaces.length +
@@ -163,10 +160,9 @@ void main() {
       ).firstMatch(source);
       expect(constructor, isNotNull);
       final fields = [
-        for (final field
-            in RegExp(r'required this\.(\w+)').allMatches(
-              constructor!.group(1)!,
-            ))
+        for (final field in RegExp(
+          r'required this\.(\w+)',
+        ).allMatches(constructor!.group(1)!))
           field.group(1)!,
       ];
       expect(fields, extensionThemeColors);

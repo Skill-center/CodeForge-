@@ -1,6 +1,6 @@
 # Phase 8 Plan — Extensions
 
-**Status:** **W1 and W2 done, G1 and G2 met** (the host is decided: [ADR-0017](../adr/0017-extension-host.md)); proposed, the day Phase 7 was accepted and this plan was proposed, on the owner's "next" · **Spec reference:** §6.8 (extensions), §7 (security: an extension is not an OS sandbox), §9 (performance: measure, never assume) · **Architecture:** [EXTENSION_API.md](../EXTENSION_API.md) (the Phase 0 seed, rewritten here as v1), [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md) §1 and §5, [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md) (the tokens a theme would replace), [EDITOR_ARCHITECTURE.md](../EDITOR_ARCHITECTURE.md) (protocol v1), [LSP_ARCHITECTURE.md](../LSP_ARCHITECTURE.md) (the host pattern a code extension would reuse), [ADR-0005](../adr/0005-sealed-runtime.md), [ADR-0010](../adr/0010-distribution.md), [ADR-0011](../adr/0011-license.md) · **Builds on:** Phase 7 ([report](PHASE_7_REPORT.md)), Phase 6's server host, and the sealed runtime since Phase 4
+**Status:** **W1 and W2 done, G1 and G2 met; W3 half done — the Tier 0 files and the install gate are built** (the host is decided: [ADR-0017](../adr/0017-extension-host.md)); proposed, the day Phase 7 was accepted and this plan was proposed, on the owner's "next" · **Spec reference:** §6.8 (extensions), §7 (security: an extension is not an OS sandbox), §9 (performance: measure, never assume) · **Architecture:** [EXTENSION_API.md](../EXTENSION_API.md) (the Phase 0 seed, rewritten here as v1), [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md) §1 and §5, [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md) (the tokens a theme would replace), [EDITOR_ARCHITECTURE.md](../EDITOR_ARCHITECTURE.md) (protocol v1), [LSP_ARCHITECTURE.md](../LSP_ARCHITECTURE.md) (the host pattern a code extension would reuse), [ADR-0005](../adr/0005-sealed-runtime.md), [ADR-0010](../adr/0010-distribution.md), [ADR-0011](../adr/0011-license.md) · **Builds on:** Phase 7 ([report](PHASE_7_REPORT.md)), Phase 6's server host, and the sealed runtime since Phase 4
 
 ---
 
@@ -83,7 +83,7 @@ Everything after this depends on the answer, and ROADMAP's "crash-isolated" cann
 - **A fourth question, cheap to answer:** how much a *Tier-0-only* extension costs — nothing but JSON and assets read at install.
 - **The outcome:** ADR-0017 (`adr/0017-extension-host.md`, written in W1) records the choice with the numbers, and **EXTENSION_API.md v1** is rewritten from the Phase 0 seed to match what was chosen. W1's report brings the owner §10's items 2 and 4 with a recommendation.
 
-### W2 — The package, the manifest and installation (2 sessions) → G2 · **done 2026-11-05**
+### W2 — The package, the manifest and installation (2 sessions) → G2 · **done 2026-11-29**
 
 **As built (W2).** Three Kotlin files under `app/android/app/src/main/kotlin/dev/codeforge/app/extensions/` — `ExtensionManifest.kt` (the manifest and the refusal codes), `ExtensionPackage.kt` (the zip, read with suspicion), `ExtensionInstaller.kt` (staging, rename, sweep, remove) — and in Dart `core/extensions/extension_manifest.dart` (the same rules), `core/extensions/extension_state.dart` (state, grants, last error) and `services/extensions/extension_register.dart` (the store). Three deviations from the sketch above, each on purpose:
 
@@ -101,7 +101,18 @@ The caps and the full refusal list are now written down in [EXTENSION_API.md](..
 - **The register** (Dart, `services/extensions/`): what is installed, its state (`enabled`, `disabled`, `failed`, `incompatible`), its grants and its last error, in the app's own store, written once per change.
 - **The service contract** (`ExtensionService` in `services/contracts.dart`) with an honest fake, as every other service has.
 
-### W3 — Tier 0: themes, icons, snippets, keymaps, simple languages (2 sessions) → G3
+### W3 — Tier 0: themes, icons, snippets, keymaps, simple languages (2 sessions) → G3 · **first session done: the files and the gate**
+
+**As built (W3, first session).** The five Tier 0 file formats, read in both languages, and the gate that reads all of them **at install**: `ExtensionTheme.kt` (the 23 colours and the 36-pair contrast gate) and `Tier0Content.kt` (snippets, keymaps, file-icon sets, simple languages, and `Tier0.check`) in Kotlin; `core/extensions/extension_theme.dart` and `core/extensions/extension_tier0.dart` in Dart. `ExtensionInstaller.install` calls `Tier0.check` between unpacking and the marker, so a package whose theme fails 4.5:1 or whose keymap takes Escape is refused whole and leaves nothing behind. Three decisions worth recording:
+
+- **The gate is at install, not at load.** Data that is wrong is otherwise discovered when the user switches it on, while the app is already repainting. Reading every file while the package is still in staging moves that discovery to the one place where the answer can be "no" and nothing is written. The price is that `Tier0.check` has to know a little of what the page knows; Kotlin copies three vocabularies Dart owns (the bindable commands, the glyph names, the languages the page already highlights) and `extension_tier0_test.dart` holds each equal to its original.
+- **`languages` lands in W3** — the open question in EXTENSION_API §4.1 is closed. A definition is lists of literal words and literal delimiters, never a pattern: a stranger's regular expression compiled in the page would put a catastrophic backtrack one keystroke from the user's text. The limitation that follows (a language whose tokens need context cannot be described) is written down in §4.1 rather than paid for in frozen frames.
+- **A contrast failure is `malformed`.** W2's problem vocabulary stayed closed; the whole story — the pair, the ratio, the threshold — is in the message, which is what a theme author can act on.
+
+The theme gate is deliberately stricter than the app's own test in two places (an opaque surface is required; a translucent foreground is measured composited over the surface), and the fixture the installer tests install is CodeForge's own dark palette, so a change that would refuse our colours goes red here as well as in `contrast_test.dart`.
+
+**Still to come in W3:** applying all of this live — the theme override through `CfTheme`, the page's snippets and keymap, the explorer's icons — without a restart, and the goldens for both themes. G3 is not met until then.
+
 
 - **A theme** contributes a full colour set. It becomes a `CfColors` and, through `editor_appearance.dart`, the editor page's palette — one path, so the whole app changes together. **The contrast gate runs at install:** a theme whose text fails 4.5:1 on its own surfaces is refused, with the failing pair named, exactly as CI refuses one of ours (UI_DESIGN_SYSTEM §8).
 - **A file-icon set** maps whole names and extensions onto the glyph set, or onto an asset the package carries, within a size cap.
