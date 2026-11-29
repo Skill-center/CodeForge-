@@ -18,6 +18,12 @@
 #                        audit; W5: the kernel's manifest stream needs API 33;
 #   SealedShellTest      t1's, ported: bash, sed and the core tools from the
 #                        APK's payload, the app's own startup path twice, dpkg;
+#   ExtensionHostTest    Phase 8 W1 (G1): the extension-host spike — a node
+#                        process under the sealed runtime (start, round trip,
+#                        memory, the heap cap), its containment under SIGKILL
+#                        and when it will not stop, a hidden WebView page and
+#                        whether a second page gets a renderer of its own,
+#                        and the floor an in-process engine could reach;
 #   SessionServiceTest   Phase 5 W5 (G5): the foreground service with the
 #                        first session and not after the last, End all from
 #                        its notification leaving no process, the limits a
@@ -55,6 +61,10 @@ CLASSES="$CLASSES,dev.codeforge.app.runtime.LanguageServerInstallTest,dev.codefo
 # W3: remotes and credentials (G3).
 CLASSES="$CLASSES,dev.codeforge.app.runtime.GitTest,dev.codeforge.app.git.GitHostTest"
 CLASSES="$CLASSES,dev.codeforge.app.git.GitRemoteTest"
+# Phase 8 W1 (G1): the extension-host spike — a node process under the sealed
+# runtime, a hidden WebView page and the floor of an in-process engine, each
+# measured here before ADR-0017 chooses one (PHASE_8_PLAN §3).
+CLASSES="$CLASSES,dev.codeforge.app.extensions.ExtensionHostTest"
 # The checkout carries the last run's committed evidence for every leg; this
 # leg's artifact must hold its own folder alone (the first run's evidence job
 # merged five artifacts that each held all five, stale ones included).
@@ -209,7 +219,7 @@ timeout --kill-after=30s 30m "$ADB" shell am instrument -w -r -e class "$CLASSES
   > "$RESULTS/instrumented.txt" 2>&1
 echo "am_instrument_exit=$?" >> "$RESULTS/readiness.txt"
 for report in report commands-report exec-model-report sealed-shell-report session-service-report terminal-report \
-  lsp-report lsp-install-report git-report githost-report gitremote-report; do
+  lsp-report lsp-install-report git-report githost-report gitremote-report extension-host-report; do
   "$ADB" shell run-as "$APP_ID" cat "files/runtime-gate/$report.txt" < /dev/null \
     > "$RESULTS/$report.txt" 2>&1 || true
 done
@@ -227,6 +237,7 @@ python3 tool/ci/gate_results.py \
   --figures "$RESULTS/lsp-report.txt" --figures "$RESULTS/lsp-install-report.txt" \
   --figures "$RESULTS/git-report.txt" --figures "$RESULTS/githost-report.txt" \
   --figures "$RESULTS/gitremote-report.txt" \
+  --figures "$RESULTS/extension-host-report.txt" \
   --expect dev.codeforge.app.runtime.ExecModelTest:1 \
   --expect dev.codeforge.app.runtime.SealedShellTest:2 \
   --expect dev.codeforge.app.runtime.RuntimeInstallTest:7 \
@@ -238,6 +249,7 @@ python3 tool/ci/gate_results.py \
   --expect dev.codeforge.app.runtime.GitTest:7 \
   --expect dev.codeforge.app.git.GitHostTest:6 \
   --expect dev.codeforge.app.git.GitRemoteTest:4 \
+  --expect dev.codeforge.app.extensions.ExtensionHostTest:4 \
   --require lsp_install_damaged=damaged \
   --require lsp_crash=signaled:9 \
   --require exec_model_audit_outside_apk=0 \
@@ -265,6 +277,9 @@ python3 tool/ci/gate_results.py \
   --require service_nproc_safe=1 \
   --require service_ledger_running_tombstone=system \
   --require service_ledger_exited_tombstone=exit:7 \
+  --require ext_node_beyond_cap_group_left=0 \
+  --require ext_node_killed_group_left=0 \
+  --require ext_node_runaway_group_left=0 \
   --meta "leg=api-$API" --meta "api=$API" --meta "system_image=$SYSTEM_IMAGE" \
   --meta "accel=$ACCEL" --meta "webview=${webview:-unknown}" \
   --meta "apk_bytes=$(stat -c %s "$APP_APK")" \

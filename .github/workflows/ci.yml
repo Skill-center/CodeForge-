@@ -1560,6 +1560,7 @@ jobs:
             --expect dev.codeforge.app.runtime.GitTest:7 \
             --expect dev.codeforge.app.git.GitHostTest:6 \
             --expect dev.codeforge.app.git.GitRemoteTest:4 \
+            --expect dev.codeforge.app.extensions.ExtensionHostTest:4 \
             --expect dev.codeforge.app.syncmodes.SyncModesTest:6 \
             --require lsp_install_damaged=damaged \
             --require lsp_crash=signaled:9 \
@@ -1607,6 +1608,9 @@ jobs:
             --require git_phone_commit_frames_under_budget=1 \
             --require git_phone_clone_frames_under_budget=1 \
             --require git_phone_frozen_frames=0 \
+            --require ext_node_beyond_cap_group_left=0 \
+            --require ext_node_killed_group_left=0 \
+            --require ext_node_runaway_group_left=0 \
             --need-document CODEFORGE_SYNC_JSON \
             --need-document CODEFORGE_SEARCH_JSON \
             --need-document CODEFORGE_TERMINAL_JSON \
