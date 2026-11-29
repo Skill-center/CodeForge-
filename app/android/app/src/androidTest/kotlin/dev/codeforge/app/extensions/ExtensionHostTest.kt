@@ -132,6 +132,17 @@ class ExtensionHostTest {
             record("node_heap_cap_mb", HEAP_CAP_MB)
             record("node_sees", figures(host.call("memory", JSONObject()).first))
 
+            // The control: the same host started with no cap. Whether
+            // --max-old-space-size binds at all is the difference between
+            // these two heap limits, not an assumption about NODE_OPTIONS.
+            val uncapped = NodeHost.start(heapCapMb = 0)
+            try {
+                record("node_uncapped_start_ms", uncapped.startMs)
+                record("node_uncapped_sees", figures(uncapped.call("memory", JSONObject()).first))
+            } finally {
+                uncapped.close()
+            }
+
             val held = host.call("hold", JSONObject().put("mib", HOLD_MIB)).first
             assertEquals("the host did not hold the strings", HOLD_MIB, held.optInt("heldMib", -1))
             SystemClock.sleep(SETTLE_MS)
@@ -703,14 +714,17 @@ class ExtensionHostTest {
                   reply(message.id, memory());
                   break;
                 case 'hold': {
-                  // One-byte strings: a mebibyte each, inside V8's heap, so
-                  // --max-old-space-size is what stops them. A Buffer would
-                  // be allocated outside the heap and walk straight past the
-                  // cap into the kernel's OOM killer.
+                  // A mebibyte of doubles each, filled, so the pages are
+                  // really there: 131072 x 8 bytes in V8's old space. The
+                  // first run of this spike asked for strings instead, and
+                  // V8 answered with ropes — 528 "mebibyte" strings that
+                  // cost 5.5 MiB and never touched a page. A Buffer would
+                  // be the opposite mistake: allocated outside the heap,
+                  // where --max-old-space-size cannot see it at all.
                   const mib = params.mib || 0;
                   let refused = '';
                   try {
-                    for (let i = 0; i < mib; i++) held.push('x'.repeat(1024 * 1024));
+                    for (let i = 0; i < mib; i++) held.push(new Array(131072).fill(i + 0.5));
                   } catch (error) {
                     refused = String(error && error.message).slice(0, 80);
                   }
