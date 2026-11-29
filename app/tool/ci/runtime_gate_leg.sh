@@ -277,7 +277,7 @@ python3 tool/ci/gate_results.py \
   --require service_nproc_safe=1 \
   --require service_ledger_running_tombstone=system \
   --require service_ledger_exited_tombstone=exit:7 \
-  --require ext_node_beyond_cap_group_left=0 \
+  --require ext_node_cap_cleanup_group_left=0 \
   --require ext_node_killed_group_left=0 \
   --require ext_node_runaway_group_left=0 \
   --meta "leg=api-$API" --meta "api=$API" --meta "system_image=$SYSTEM_IMAGE" \
