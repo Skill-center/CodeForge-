@@ -1,6 +1,6 @@
 # Phase 8 Plan — Extensions
 
-**Status:** **W1 in progress since 2026-11-29**, the day Phase 7 was accepted and this plan was proposed, on the owner's "next" · **Spec reference:** §6.8 (extensions), §7 (security: an extension is not an OS sandbox), §9 (performance: measure, never assume) · **Architecture:** [EXTENSION_API.md](../EXTENSION_API.md) (the Phase 0 seed, rewritten here as v1), [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md) §1 and §5, [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md) (the tokens a theme would replace), [EDITOR_ARCHITECTURE.md](../EDITOR_ARCHITECTURE.md) (protocol v1), [LSP_ARCHITECTURE.md](../LSP_ARCHITECTURE.md) (the host pattern a code extension would reuse), [ADR-0005](../adr/0005-sealed-runtime.md), [ADR-0010](../adr/0010-distribution.md), [ADR-0011](../adr/0011-license.md) · **Builds on:** Phase 7 ([report](PHASE_7_REPORT.md)), Phase 6's server host, and the sealed runtime since Phase 4
+**Status:** **W1 done on 2026-11-29, G1 met** (the host is decided: [ADR-0017](../adr/0017-extension-host.md)); proposed, the day Phase 7 was accepted and this plan was proposed, on the owner's "next" · **Spec reference:** §6.8 (extensions), §7 (security: an extension is not an OS sandbox), §9 (performance: measure, never assume) · **Architecture:** [EXTENSION_API.md](../EXTENSION_API.md) (the Phase 0 seed, rewritten here as v1), [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md) §1 and §5, [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md) (the tokens a theme would replace), [EDITOR_ARCHITECTURE.md](../EDITOR_ARCHITECTURE.md) (protocol v1), [LSP_ARCHITECTURE.md](../LSP_ARCHITECTURE.md) (the host pattern a code extension would reuse), [ADR-0005](../adr/0005-sealed-runtime.md), [ADR-0010](../adr/0010-distribution.md), [ADR-0011](../adr/0011-license.md) · **Builds on:** Phase 7 ([report](PHASE_7_REPORT.md)), Phase 6's server host, and the sealed runtime since Phase 4
 
 ---
 
@@ -60,7 +60,7 @@ ROADMAP's row: *manifest + permissions; themes/snippets/commands install/remove/
 
 ## 3. Technical implementation (work packages)
 
-### W1 — Where an extension's code runs (1 session) 🔑 first → G1 · **running**
+### W1 — Where an extension's code runs (1 session) 🔑 first → G1 · **done 2026-11-29, G1 met**
 
 **As built (W1), and the answer: [ADR-0017](../adr/0017-extension-host.md) — a node process under the sealed runtime, one host for all enabled extensions.** The spike is `app/android/app/src/androidTest/kotlin/dev/codeforge/app/extensions/ExtensionHostTest.kt`, four tests, in the runtime legs (API 26, 27, 28, 34, 36) and in Test Lab's phone run; its figures are `ext_*` in `ci-results/runtime-gates/api-*/`, and three are required (`ext_node_cap_cleanup_group_left`, `ext_node_killed_group_left`, `ext_node_runaway_group_left`, each 0: nothing left behind). Candidate (c) is measured as a *floor* — the same message encoded, dispatched and decoded with no process boundary — because no engine is built, and no engine can beat its own floor.
 
@@ -72,7 +72,7 @@ What the five legs said (phase gate **`46265775352`**, commit `5aefe2e1`; every 
 - **The heap cap binds, but not at its own number:** `--max-old-space-size=64` gave a reported V8 limit of **160 MiB**, against **1,076–1,083 MiB** uncapped (a control host started beside it). Memory outside V8's heap is not covered at all — W5 owes a real quota.
 - **A correction worth keeping:** the first run (`46262940786`) "allocated" 528 MiB of strings for 5.5 MiB of heap and no resident pages — V8 answered `'x'.repeat(1048576)` with a rope it never flattened. The probe now fills arrays of doubles, which are really there.
 
-**Still open from W1:** the phone's own figures (one Test Lab run, `[testlab]`), which the report and the ADR will carry.
+**On the phone** (Pixel 8a `akita`, API 34, arm64, profile; Test Lab `46267698122`, `verdict=pass`, one run spent): start **274 ms**, round trip p50 **827 µs**, 64 KiB p50 4.1 ms, idle **49.4 MiB** and **+15.0 MiB** holding 16 MiB, the capped limit **160 MiB** against **1,120 MiB** uncapped, past it signal 6 with nothing left, SIGKILL signaled 9 with nothing left, a runaway ended in **29 ms** — and the same WebView answer: **one renderer, and killing it took both pages**.
 
 Everything after this depends on the answer, and ROADMAP's "crash-isolated" cannot be claimed without numbers.
 
@@ -141,7 +141,7 @@ Everything after this depends on the answer, and ROADMAP's "crash-isolated" cann
 
 | Gate | Criterion | Evidence |
 |---|---|---|
-| **G1 Host** 🟡 | The three candidates measured on API 26 to 36 and the arm64 phone: start, memory, round-trip, and what a crash takes with it (the renderer count for the WebView candidate). ADR-0017 records the choice with the numbers, and EXTENSION_API v1 is written from it | **met on the five legs** (gate `46265775352`), [ADR-0017](../adr/0017-extension-host.md) and [EXTENSION_API.md](../EXTENSION_API.md) v1 written; the phone's run is the one piece left |
+| **G1 Host** ✅ | The three candidates measured on API 26 to 36 and the arm64 phone: start, memory, round-trip, and what a crash takes with it (the renderer count for the WebView candidate). ADR-0017 records the choice with the numbers, and EXTENSION_API v1 is written from it | **met**: five legs (gate `46265775352`) and the phone (Test Lab `46267698122`), [ADR-0017](../adr/0017-extension-host.md) and [EXTENSION_API.md](../EXTENSION_API.md) v1 written |
 | **G2 Package** | Every bad package in the corpus is refused with its reason and leaves nothing behind; a good one installs atomically, is listed, and survives a restart; uninstall leaves no file, grant or state | CI (JVM and Dart), the phase gate |
 | **G3 Tier 0** | A theme, icons, snippets and a keymap take effect without a restart and go cleanly; a theme failing 4.5:1 is refused with the pair named; goldens for both themes | CI, goldens, the phase gate's `ext` group |
 | **G4 Screen and grants** | In the real app: installed from a file, granted, listed, disabled, enabled, uninstalled; a revoked grant disables what needed it and says so; labels and 48 dp targets at 1.3× text | the phase gate's `ext` group, widget tests, goldens |

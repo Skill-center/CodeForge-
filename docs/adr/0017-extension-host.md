@@ -17,32 +17,32 @@
 
 ## Measured
 
-`app/android/app/src/androidTest/kotlin/dev/codeforge/app/extensions/ExtensionHostTest.kt`, four tests, on every runtime leg (phase gate `46265775352`, commit `5aefe2e1`; the first run `46262940786` is kept below for what it taught). No product code: each candidate is started from what the app already has, timed, and taken down.
+`app/android/app/src/androidTest/kotlin/dev/codeforge/app/extensions/ExtensionHostTest.kt`, four tests, on every runtime leg (phase gate `46265775352`, commit `5aefe2e1`; the first run `46262940786` is kept below for what it taught) and on a **Pixel 8a** (`akita`, API 34, arm64, a profile build — Test Lab run `46267698122`, `verdict=pass`). No product code: each candidate is started from what the app already has, timed, and taken down.
 
-| | API 26 | API 27 | API 28 | API 34 | API 36 |
-|---|---|---|---|---|---|
-| **(a)** start to first answer | 138 ms | 169 ms | 214 ms | 557 ms | 441 ms |
-| **(a)** round trip, p50 / p95 | 347 / 515 µs | 361 / 761 µs | 618 / 1,093 µs | 681 / 14,423 µs | 115 / 981 µs |
-| **(a)** round trip with 64 KiB, p50 / p95 | 1.7 / 5.7 ms | 1.8 / 4.4 ms | 1.8 / 5.0 ms | 5.4 / 29.5 ms | 2.3 / 11.2 ms |
-| **(a)** idle PSS, launcher + node | 51.6 MiB | 51.0 MiB | 51.7 MiB | 49.3 MiB | 48.6 MiB |
-| **(a)** PSS holding 16 MiB | 67.8 MiB | 67.1 MiB | 67.8 MiB | 64.7 MiB | 64.5 MiB |
-| **(a)** V8 heap limit, capped / uncapped | 160 / 1,083 MiB | 160 / 1,083 MiB | 160 / 1,083 MiB | 160 / 1,077 MiB | 160 / 1,076 MiB |
-| **(a)** past the cap | signal 6, 0 left | signal 6, 0 left | signal 6, 0 left | signal 6, 0 left | signal 6, 0 left |
-| **(a)** SIGKILL to node | signaled 9, 0 left | signaled 9, 0 left | signaled 9, 0 left | signaled 9, 0 left | signaled 9, 0 left |
-| **(a)** a host that will not stop, ended in | 53 ms | 53 ms | 4 ms | 8 ms | 54 ms |
-| **(b)** first page ready | 257 ms | 264 ms | 287 ms | 507 ms | 271 ms |
-| **(b)** a second page | 39 ms | 46 ms | 54 ms | 30 ms | 48 ms |
-| **(b)** round trip, p50 / p95 | 1,084 / 1,513 µs | 1,211 / 1,812 µs | 1,314 / 1,787 µs | 543 / 711 µs | 257 / 2,216 µs |
-| **(b)** renderers for two pages | — | — | — | **1** | **1** |
-| **(b)** one renderer killed | — | — | — | **both pages gone** | **both pages gone** |
-| **(c)** floor round trip, p50 / p95 | 111 / 307 µs | 101 / 340 µs | 113 / 336 µs | 218 / 329 µs | 14 / 31 µs |
-| **(c)** a runaway thread, interrupted | survives | survives | survives | survives | survives |
+| | API 26 | API 27 | API 28 | API 34 | API 36 | **Pixel 8a, arm64** |
+|---|---|---|---|---|---|---|
+| **(a)** start to first answer | 138 ms | 169 ms | 214 ms | 557 ms | 441 ms | **274 ms** |
+| **(a)** round trip, p50 / p95 | 347 / 515 µs | 361 / 761 µs | 618 / 1,093 µs | 681 / 14,423 µs | 115 / 981 µs | **827 / 1,460 µs** |
+| **(a)** round trip with 64 KiB, p50 / p95 | 1.7 / 5.7 ms | 1.8 / 4.4 ms | 1.8 / 5.0 ms | 5.4 / 29.5 ms | 2.3 / 11.2 ms | **4.1 / 30.0 ms** |
+| **(a)** idle PSS, launcher + node | 51.6 MiB | 51.0 MiB | 51.7 MiB | 49.3 MiB | 48.6 MiB | **49.4 MiB** |
+| **(a)** PSS holding 16 MiB | 67.8 MiB | 67.1 MiB | 67.8 MiB | 64.7 MiB | 64.5 MiB | **64.4 MiB** |
+| **(a)** V8 heap limit, capped / uncapped | 160 / 1,083 MiB | 160 / 1,083 MiB | 160 / 1,083 MiB | 160 / 1,077 MiB | 160 / 1,076 MiB | **160 / 1,120 MiB** |
+| **(a)** past the cap | signal 6, 0 left | signal 6, 0 left | signal 6, 0 left | signal 6, 0 left | signal 6, 0 left | **signal 6, 0 left** |
+| **(a)** SIGKILL to node | signaled 9, 0 left | signaled 9, 0 left | signaled 9, 0 left | signaled 9, 0 left | signaled 9, 0 left | **signaled 9, 0 left** |
+| **(a)** a host that will not stop, ended in | 53 ms | 53 ms | 4 ms | 8 ms | 54 ms | **29 ms** |
+| **(b)** first page ready | 257 ms | 264 ms | 287 ms | 507 ms | 271 ms | **341 ms** |
+| **(b)** a second page | 39 ms | 46 ms | 54 ms | 30 ms | 48 ms | **37 ms** |
+| **(b)** round trip, p50 / p95 | 1,084 / 1,513 µs | 1,211 / 1,812 µs | 1,314 / 1,787 µs | 543 / 711 µs | 257 / 2,216 µs | **2,163 / 7,143 µs** |
+| **(b)** renderers for two pages | — | — | — | **1** | **1** | **1** |
+| **(b)** one renderer killed | — | — | — | **both pages gone** | **both pages gone** | **both pages gone** |
+| **(c)** floor round trip, p50 / p95 | 111 / 307 µs | 101 / 340 µs | 113 / 336 µs | 218 / 329 µs | 14 / 31 µs | **387 / 1,653 µs** |
+| **(c)** a runaway thread, interrupted | survives | survives | survives | survives | survives | **survives** |
 
-WebView versions: Chrome 69 (API 26, 28), WebView 61 (27), 113 (34), 133 (36). Before API 29 WebView cannot be asked which renderer a page uses, so (b)'s decisive rows are API 34 and 36.
+WebView versions: Chrome 69 (API 26, 28), WebView 61 (27), 113 (34), 133 (36), and the phone's own current WebView. Before API 29 WebView cannot be asked which renderer a page uses, so (b)'s decisive rows are API 34, 36 and the phone.
 
 **What each number means.**
 
-- **(b) fails ROADMAP's criterion, measured.** Two pages in one app share **one** renderer process, and `WebViewRenderProcess.terminate()` — which ends a renderer exactly as a crash does — took **both pages** with it on API 34 and on API 36. An extension page that crashes is the editor's crash. That is the end of (b) for Phase 8, and it is the answer the app's own documents could not give.
+- **(b) fails ROADMAP's criterion, measured.** Two pages in one app share **one** renderer process, and `WebViewRenderProcess.terminate()` — which ends a renderer exactly as a crash does — took **both pages** with it on API 34, on API 36 and on the phone. An extension page that crashes is the editor's crash. That is the end of (b) for Phase 8, and it is the answer the app's own documents could not give.
 - **(c) is the fastest and the least contained.** Its floor — the same request and reply, encoded, dispatched and decoded, with no process boundary — is 14 to 218 µs at p50, against (a)'s 115 to 681 µs. So the whole price of a real process is **0.1 to 0.5 ms a call**, against a frame of 16.7 ms. What the floor buys away is everything: an in-process interpreter runs on the app's threads and in the app's heap, a thread that will not stop **survived `interrupt()` on every target** (6 million spins while "interrupted"), and only a cooperative flag ever stopped it. A native crash in such an engine is the app's crash, and it would be new native code in four ABIs.
 - **(a)'s cost is a one-off, and its containment is complete.** 138 to 557 ms to start, which lazy activation pays once; ~50 MiB of PSS for the launcher and node at rest; 16 MiB of extension data costs 16 MiB. SIGKILL to node was reported as signaled with **nothing of its group left** on every target; a host that will not stop was gone in 4 to 54 ms; and the app was alive after each.
 - **The heap cap binds, but not at the number you type.** With `NODE_OPTIONS=--max-old-space-size=64` V8 reported a heap limit of **160 MiB**; the same host started without it reported **1,076 to 1,083 MiB**. Past that limit node aborted itself (SIGABRT) and left nothing behind, while the app went on. So the cap is a real backstop against a runaway allocation — and the quota must be written in what V8 reports, never in the flag's own number.
@@ -62,7 +62,7 @@ WebView versions: Chrome 69 (API 26, 28), WebView 61 (27), 113 (34), 133 (36). B
 ## Consequences
 
 - **An extension's crash is contained from the IDE, and not from another extension.** One shared host means a crash ends every active extension in it; they are reactivated on demand, and the panel says what happened. Per-extension hosts are the way out if that ever matters, at ~50 MiB each. This is written in [EXTENSION_API.md](../EXTENSION_API.md) §7 and in SECURITY §5, in those words.
-- **Nothing starts with the app.** An installed extension that is never activated costs its manifest and nothing else; the first activation pays 138 to 557 ms on these targets (the phone's figure follows in W1's Test Lab run).
+- **Nothing starts with the app.** An installed extension that is never activated costs its manifest and nothing else; the first activation pays 138 to 557 ms on the emulators and **274 ms on the phone**.
 - **Tier 0 needs no host at all.** Themes, icons, snippets and keymaps are JSON read at install; the host is only for Tier 1.
 - **W5 owes two things this ADR cannot settle:** a memory quota that also covers what V8's heap does not (a sampler over the host's PSS, or a limit the launcher sets), and an API whose calls do not carry whole files.
 - **The runtime is now load-bearing for extensions too.** An extension cannot run before the runtime is installed; the panel must say so instead of failing, as Run and the language servers do.
