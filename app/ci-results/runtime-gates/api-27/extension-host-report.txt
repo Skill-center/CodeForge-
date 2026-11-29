@@ -1,44 +1,46 @@
 ext_device_sdk=27
 ext_abi=x86_64
 ext_candidate_a=node under the sealed runtime, as LspHost starts a language server
-ext_node_start_ms=108
+ext_node_start_ms=169
 ext_node_version=v26.13.1
-ext_node_pid=2995
-ext_node_group=2993
-ext_node_roundtrip_us=n=200 p50=284 p95=456 max=997
-ext_node_roundtrip_64kib_us=n=50 p50=917 p95=3779 max=6938
-ext_node_memory_idle=pss_kib=52804 rss_kib=56728 processes=2
+ext_node_pid=2979
+ext_node_group=2977
+ext_node_roundtrip_us=n=200 p50=361 p95=761 max=4790
+ext_node_roundtrip_64kib_us=n=50 p50=1756 p95=4370 max=5623
+ext_node_memory_idle=pss_kib=52248 rss_kib=56604 processes=2
 ext_node_heap_cap_mb=64
-ext_node_sees=externalKib=1938 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=5255 nodeOptions=--max-old-space-size=64 rssKib=54324
-ext_node_memory_holding_16mib=pss_kib=52848 rss_kib=56988 processes=2
-ext_node_sees_holding_16mib=externalKib=1938 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=5293 heldMib=16 nodeOptions=--max-old-space-size=64 refused= rssKib=54324
+ext_node_sees=externalKib=1906 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=5001 nodeOptions=--max-old-space-size=64 rssKib=53864
+ext_node_uncapped_start_ms=162
+ext_node_uncapped_sees=externalKib=1658 heapLimitKib=1108992 heapTotalKib=6276 heapUsedKib=4515 nodeOptions=unset rssKib=47568
+ext_node_memory_holding_16mib=pss_kib=68728 rss_kib=73356 processes=2
+ext_node_sees_holding_16mib=externalKib=1658 heapLimitKib=163840 heapTotalKib=26824 heapUsedKib=21567 heldMib=16 nodeOptions=--max-old-space-size=64 refused= rssKib=71780
 ext_node_beyond_cap_mib=512
-ext_node_beyond_cap_answered=true
-ext_node_beyond_cap_sees=externalKib=1938 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=5617 heldMib=528 nodeOptions=--max-old-space-size=64 refused= rssKib=54324
-ext_node_beyond_cap_status=reason=null exit=null signal=null
-ext_node_beyond_cap_memory=pss_kib=52908 rss_kib=56988 processes=2
-ext_node_beyond_cap_group_left=2
+ext_node_beyond_cap_answered=false
+ext_node_beyond_cap_sees=no answer
+ext_node_beyond_cap_status=reason=signaled exit=null signal=6
+ext_node_beyond_cap_memory=pss_kib=0 rss_kib=0 processes=0
+ext_node_beyond_cap_group_left=0
 ext_node_beyond_cap_app_alive=1
 ext_node_cap_cleanup_group_left=0
 ext_node_killed_status=reason=signaled exit=null signal=9
 ext_node_killed_group_left=0
 ext_node_killed_app_alive=1
 ext_node_runaway_answers=no
-ext_node_runaway_stopped_ms=63
+ext_node_runaway_stopped_ms=53
 ext_node_runaway_group_left=0
 ext_candidate_b=a hidden WebView page, as the editor and the terminal run
 ext_webview_available=yes
-ext_webview_start_ms=242
-ext_webview_second_start_ms=25
-ext_webview_roundtrip_us=n=200 p50=878 p95=1431 max=6210
-ext_webview_app_pss_kib=72363
+ext_webview_start_ms=264
+ext_webview_second_start_ms=46
+ext_webview_roundtrip_us=n=200 p50=1211 p95=1812 max=12563
+ext_webview_app_pss_kib=70478
 ext_webview_renderer_pss=unreadable_from_app_uid
 ext_webview_renderer_shared=unsupported_before_api_29
 ext_webview_renderer_crash=unsupported_before_api_29
 ext_candidate_c=an interpreter in the app's process (QuickJS); not built, its floor measured
-ext_inprocess_floor_roundtrip_us=n=200 p50=44 p95=151 max=515
+ext_inprocess_floor_roundtrip_us=n=200 p50=101 p95=340 max=1518
 ext_inprocess_floor_start_ms=0
 ext_inprocess_isolation=none: the app's heap, the app's threads, the app's crash
 ext_inprocess_runaway_survives_interrupt=true
 ext_inprocess_runaway_cooperative_stop_ms=0
-ext_inprocess_runaway_spins=386667565
+ext_inprocess_runaway_spins=410398583

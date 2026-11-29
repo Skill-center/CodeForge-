@@ -19,14 +19,14 @@ class dev.codeforge.app.runtime.SessionServiceTest tests=4 passed=4 failed=0 ski
 class dev.codeforge.app.runtime.TerminalSessionTest tests=7 passed=7 failed=0 skipped=0
 abi=x86_64
 apk_bytes=216815827
-audit_ms=284
+audit_ms=378
 audit_outside_apk=0
 audit_outside_scripts=24
 audit_scanned=7611
 audit_shipped=535
 audit_truncated=false
 commands_addon_from_storage=loaded
-commands_addon_from_storage_detail=exit=0 sdk=36 ms=122 loaded Module did not self-register: '/data/user/0/dev.codeforge.app/files/runtime-gate/commands/home/cf-addon-probe.node'.
+commands_addon_from_storage_detail=exit=0 sdk=36 ms=171 loaded Module did not self-register: '/data/user/0/dev.codeforge.app/files/runtime-gate/commands/home/cf-addon-probe.node'.
 commands_addon_from_storage_expected=refused
 commands_cap=kept=1024 bytes=300000 truncated=true
 commands_end=failure=ended ended=5 remaining=0 ms=100 left=0 in_group=0 processes_before=1 processes_after=1
@@ -36,21 +36,21 @@ commands_gem_home=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/roo
 commands_git_exec_path=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/libexec/git-core
 commands_git_template_dir=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/share/git-core/templates
 commands_node_path=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/node_modules
-commands_npm_version=12.2.2 exit=0 failure=null ms=256
+commands_npm_version=12.2.2 exit=0 failure=null ms=259
 commands_perl5lib=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0/x86_64-android:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/5.44.0/x86_64-android:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/5.44.0
 commands_pythonhome=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr
 commands_rubylib=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/4.0.0:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/4.0.0/x86_64-linux-android
 commands_timeout=failure=timed_out ms=509 ended=1
 commands_timeout_tree=ended=3 left=0
-commands_tool_bash=5.3.9/ok pinned=5.3.9 ms=13 detail=5.3.9(1)-release
-commands_tool_git=2.56.1/ok pinned=2.56.1 ms=13 detail=git version 2.56.1
-commands_tool_node=26.13.1/ok pinned=26.13.1 ms=138 detail=26.13.1 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/node_modules/npm/package.json
-commands_tool_perl=5.44.0/ok pinned=5.44.0-1 ms=19 detail=5.44.0 3
-commands_tool_python=3.14.10/ok pinned=3.14.10 ms=176 detail=3.14.10 OpenSSL 3.6.5 29 Sep 2026
-commands_tool_rg=15.2.0/ok pinned=15.2.0 ms=15 detail=ripgrep 15.2.0
-commands_tool_ruby=4.0.9/ok pinned=4.0.9 ms=58 detail=4.0.9 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/gems/4.0.0
-commands_tools_ms=436
-commands_tree=sleeps=5 with_marker=6 group=9065 in_group=5 setsid=true
+commands_tool_bash=5.3.9/ok pinned=5.3.9 ms=12 detail=5.3.9(1)-release
+commands_tool_git=2.56.1/ok pinned=2.56.1 ms=12 detail=git version 2.56.1
+commands_tool_node=26.13.1/ok pinned=26.13.1 ms=153 detail=26.13.1 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/node_modules/npm/package.json
+commands_tool_perl=5.44.0/ok pinned=5.44.0-1 ms=15 detail=5.44.0 3
+commands_tool_python=3.14.10/ok pinned=3.14.10 ms=183 detail=3.14.10 OpenSSL 3.6.5 29 Sep 2026
+commands_tool_rg=15.2.0/ok pinned=15.2.0 ms=11 detail=ripgrep 15.2.0
+commands_tool_ruby=4.0.9/ok pinned=4.0.9 ms=52 detail=4.0.9 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/gems/4.0.0
+commands_tools_ms=443
+commands_tree=sleeps=5 with_marker=6 group=9122 in_group=5 setsid=true
 digest_detail=digest differs: bin/am
 digest_problem=corrupt
 exec_manifest_entries=535
@@ -71,38 +71,40 @@ ext_candidate_a=node under the sealed runtime, as LspHost starts a language serv
 ext_candidate_b=a hidden WebView page, as the editor and the terminal run
 ext_candidate_c=an interpreter in the app's process (QuickJS); not built, its floor measured
 ext_device_sdk=36
-ext_inprocess_floor_roundtrip_us=n=200 p50=11 p95=24 max=133
+ext_inprocess_floor_roundtrip_us=n=200 p50=14 p95=31 max=158
 ext_inprocess_floor_start_ms=0
 ext_inprocess_isolation=none: the app's heap, the app's threads, the app's crash
-ext_inprocess_runaway_cooperative_stop_ms=0
-ext_inprocess_runaway_spins=257597022
+ext_inprocess_runaway_cooperative_stop_ms=1
+ext_inprocess_runaway_spins=501698100
 ext_inprocess_runaway_survives_interrupt=true
-ext_node_beyond_cap_answered=true
+ext_node_beyond_cap_answered=false
 ext_node_beyond_cap_app_alive=1
-ext_node_beyond_cap_group_left=2
-ext_node_beyond_cap_memory=pss_kib=49924 rss_kib=55032 processes=2
+ext_node_beyond_cap_group_left=0
+ext_node_beyond_cap_memory=pss_kib=0 rss_kib=0 processes=0
 ext_node_beyond_cap_mib=512
-ext_node_beyond_cap_sees=externalKib=2171 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=6106 heldMib=528 nodeOptions=--max-old-space-size=64 refused= rssKib=51936
-ext_node_beyond_cap_status=reason=null exit=null signal=null
+ext_node_beyond_cap_sees=no answer
+ext_node_beyond_cap_status=reason=signaled exit=null signal=6
 ext_node_cap_cleanup_group_left=0
-ext_node_group=4662
+ext_node_group=4754
 ext_node_heap_cap_mb=64
 ext_node_killed_app_alive=1
 ext_node_killed_group_left=0
 ext_node_killed_status=reason=signaled exit=null signal=9
-ext_node_memory_holding_16mib=pss_kib=49856 rss_kib=54904 processes=2
-ext_node_memory_idle=pss_kib=49804 rss_kib=54904 processes=2
-ext_node_pid=4664
-ext_node_roundtrip_64kib_us=n=50 p50=1408 p95=5009 max=5469
-ext_node_roundtrip_us=n=200 p50=95 p95=362 max=8121
+ext_node_memory_holding_16mib=pss_kib=66060 rss_kib=70940 processes=2
+ext_node_memory_idle=pss_kib=49740 rss_kib=54512 processes=2
+ext_node_pid=4756
+ext_node_roundtrip_64kib_us=n=50 p50=2327 p95=11176 max=23387
+ext_node_roundtrip_us=n=200 p50=115 p95=981 max=2040
 ext_node_runaway_answers=no
 ext_node_runaway_group_left=0
-ext_node_runaway_stopped_ms=55
-ext_node_sees=externalKib=2170 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=6023 nodeOptions=--max-old-space-size=64 rssKib=51808
-ext_node_sees_holding_16mib=externalKib=2170 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=6062 heldMib=16 nodeOptions=--max-old-space-size=64 refused= rssKib=51808
-ext_node_start_ms=277
+ext_node_runaway_stopped_ms=54
+ext_node_sees=externalKib=2210 heapLimitKib=163840 heapTotalKib=9348 heapUsedKib=6029 nodeOptions=--max-old-space-size=64 rssKib=51448
+ext_node_sees_holding_16mib=externalKib=1635 heapLimitKib=163840 heapTotalKib=25796 heapUsedKib=20012 heldMib=16 nodeOptions=--max-old-space-size=64 refused= rssKib=67876
+ext_node_start_ms=441
+ext_node_uncapped_sees=externalKib=1658 heapLimitKib=1102080 heapTotalKib=6532 heapUsedKib=4534 nodeOptions=unset rssKib=48396
+ext_node_uncapped_start_ms=198
 ext_node_version=v26.13.1
-ext_webview_app_pss_kib=95240
+ext_webview_app_pss_kib=94647
 ext_webview_available=yes
 ext_webview_crash_isolated=no: one renderer, both pages
 ext_webview_crash_takes_first=true
@@ -111,173 +113,173 @@ ext_webview_renderer_pss=unreadable_from_app_uid
 ext_webview_renderer_shared=true
 ext_webview_renderer_terminated=true
 ext_webview_renderers=1
-ext_webview_roundtrip_us=n=200 p50=119 p95=642 max=5837
-ext_webview_second_start_ms=18
-ext_webview_start_ms=282
+ext_webview_roundtrip_us=n=200 p50=257 p95=2216 max=5296
+ext_webview_second_start_ms=48
+ext_webview_start_ms=271
 first_install_bytes=274844694
 first_install_executables=535
 first_install_files=13894
 first_install_links=1169
-first_install_ms=3136
+first_install_ms=4248
 first_install_verified=13894
 flipped_byte_detail=the payload archive is damaged: invalid entry size (expected 5822696 but got 5822723 bytes)
 flipped_byte_offset=33554432
 flipped_byte_problem=corrupt
-git_conflict=listed=1 markers=1 resolved=1 parents=2 merge_ms=27
-git_https_clone=ok exit=0 failure=null ms=734 detail= files=2
-git_https_ls_remote=ok exit=0 failure=null ms=779 detail=
-git_large=files=10000 written_ms=373 untracked_status_ms=35 untracked_status_bytes=160000 add_ms=424 commit_ms=82
-git_large_changes=status_ms=36 add_ms=45 commit_ms=46 log_ms=18 diff_stat_ms=22
+git_conflict=listed=1 markers=1 resolved=1 parents=2 merge_ms=23
+git_https_clone=ok exit=0 failure=null ms=828 detail= files=2
+git_https_ls_remote=ok exit=0 failure=null ms=927 detail=
+git_large=files=10000 written_ms=492 untracked_status_ms=30 untracked_status_bytes=160000 add_ms=535 commit_ms=125
+git_large_changes=status_ms=28 add_ms=38 commit_ms=48 log_ms=13 diff_stat_ms=17
 git_large_objects=loose=10704 packs=0 pack_kib=0
-git_large_status_first_ms=30
-git_large_status_ms=n=20 p50=31 p95=39 max=39
-git_large_status_no_locks_ms=n=20 p50=30 p95=36 max=36
-git_local=ok ms=4282
-git_local_status_ms=n=20 p50=15 p95=19 max=19
-git_remote_clone=ok ms=172
-git_remote_no_credential=refused ms=59 detail=fatal: could not read Username for 'http://127.0.0.1:36841': No such device or address
-git_remote_pull=ok ms=167
-git_remote_push=ok ms=156
+git_large_status_first_ms=32
+git_large_status_ms=n=20 p50=27 p95=40 max=40
+git_large_status_no_locks_ms=n=20 p50=27 p95=29 max=29
+git_local=ok ms=5019
+git_local_status_ms=n=20 p50=14 p95=17 max=17
+git_remote_clone=ok ms=155
+git_remote_no_credential=refused ms=55 detail=fatal: could not read Username for 'http://127.0.0.1:46641': No such device or address
+git_remote_pull=ok ms=142
+git_remote_push=ok ms=128
 git_remote_secret_in_files=0
 git_remote_server=ended=ended leftovers=1
-git_remote_wrong_password=refused erased=1 ms=79
-git_ssh_github=handshake=ok exit=255 ms=687 host_key_matches=true detail=git@github.com: Permission denied (publickey).
+git_remote_wrong_password=refused erased=1 ms=65
+git_ssh_github=handshake=ok exit=255 ms=834 host_key_matches=true detail=git@github.com: Permission denied (publickey).
 git_ssh_keygen=exit=0 read_back=true
-git_ssh_local_clone=failed exit=128 failure=null ms=106 detail=and the repository exists. files=0
-git_ssh_local_sshd=ended=ended log=Connection closed by invalid user u0_a216 127.0.0.1 port 33656 [preauth]
+git_ssh_local_clone=failed exit=128 failure=null ms=108 detail=and the repository exists. files=0
+git_ssh_local_sshd=ended=ended log=Received signal 15; terminating.
 git_ssh_version=OpenSSH_10.6p2, OpenSSL 3.6.5 29 Sep 2026
 git_version=git version 2.56.1
-git_very_large=files=50000 import_ms=777 checkout_ms=1011
-git_very_large_changes=status_ms=84 add_ms=104 commit_ms=91 log_ms=15 diff_stat_ms=23
+git_very_large=files=50000 import_ms=1173 checkout_ms=1239
+git_very_large_changes=status_ms=84 add_ms=106 commit_ms=89 log_ms=14 diff_stat_ms=18
 git_very_large_objects=loose=202 packs=1 pack_kib=4270
-git_very_large_status_first_ms=183
-git_very_large_status_ms=n=20 p50=138 p95=276 max=276
-git_very_large_status_no_locks_ms=n=20 p50=97 p95=201 max=201
+git_very_large_status_first_ms=227
+git_very_large_status_ms=n=20 p50=84 p95=211 max=211
+git_very_large_status_no_locks_ms=n=20 p50=84 p95=94 max=94
 githost_10k=ok
-githost_10k_add_ms=377
-githost_10k_commit_ms=507
-githost_10k_status_ms=p50=58 p95=76 max=80
+githost_10k_add_ms=502
+githost_10k_commit_ms=543
+githost_10k_status_ms=p50=24 p95=35 max=36
 githost_10k_untracked_status_chars=140000
-githost_10k_untracked_status_ms=44
-githost_10k_write_ms=423
-githost_busy=ok add_ms=42
-githost_conflict=ok merge_ms=24
-githost_operations=ok ms=3841
+githost_10k_untracked_status_ms=71
+githost_10k_write_ms=549
+githost_busy=ok add_ms=55
+githost_conflict=ok merge_ms=21
+githost_operations=ok ms=4933
 githost_refusals=ok
-githost_stop=ok stopped_ms=4 capped_ms=25 cap=ended
-gitremote_clone_asked=ok ms=137
-gitremote_clone_stored=ok ms=139
-gitremote_github_ssh=exit=128 failure=null ms=748 host_key_asked=true fingerprint_ok=true publickey_refused=false detail=and the repository exists.
-gitremote_push_fetch_pull=ok push_ms=147 fetch_ms=156 pull_ms=142
+githost_stop=ok stopped_ms=5 capped_ms=15 cap=git_done_first
+gitremote_clone_asked=ok ms=123
+gitremote_clone_stored=ok ms=119
+gitremote_github_ssh=exit=128 failure=null ms=853 host_key_asked=true fingerprint_ok=true publickey_refused=false detail=and the repository exists.
+gitremote_push_fetch_pull=ok push_ms=115 fetch_ms=120 pull_ms=105
 gitremote_refusals=ok
 gitremote_secret_in_files=0
-gitremote_ssh_key=ok made_ms=144
-gitremote_stop_while_asked=ok ms=65
-gitremote_store=ok put_ms=24 find_ms=2
-gitremote_wrong_token=refused erased=1 ms=68
+gitremote_ssh_key=ok made_ms=159
+gitremote_stop_while_asked=ok ms=64
+gitremote_store=ok put_ms=30 find_ms=2
+gitremote_wrong_token=refused erased=1 ms=64
 installed_total_bytes=631655961
 kernel_manifest_stream=read 1 sdk=36
 lsp_abi=x86_64
 lsp_crash=signaled:9
-lsp_crash_detail=ms=6 stderr_bytes=0 leftovers=0 remaining=0
+lsp_crash_detail=ms=7 stderr_bytes=0 leftovers=0 remaining=0
 lsp_crash_left=0
 lsp_device_sdk=36
 lsp_install_after_damaged=reused=false files=5423
 lsp_install_damaged=damaged
 lsp_install_damaged_detail=the pyright server's archive is damaged: invalid entry CRC (expected 0x2953b93 but got 0x1c230260)
-lsp_install_pyright=reused=false files=5423 on_disk=5424 bytes=19457120 ms=990
+lsp_install_pyright=reused=false files=5423 on_disk=5424 bytes=19457120 ms=2699
 lsp_install_pyright_again=reused=true ms=0
 lsp_install_servers=pyright:5423,typescript:145
-lsp_install_typescript=reused=false files=145 on_disk=146 bytes=26803017 ms=388
-lsp_install_typescript_again=reused=true ms=0
-lsp_pyright_cleared_ms=264
-lsp_pyright_completion_cold=ms=24 items=25 member=true
+lsp_install_typescript=reused=false files=145 on_disk=146 bytes=26803017 ms=470
+lsp_install_typescript_again=reused=true ms=2
+lsp_pyright_cleared_ms=262
+lsp_pyright_completion_cold=ms=22 items=25 member=true
 lsp_pyright_completion_edit_p95_under_budget=1
-lsp_pyright_completion_edit_us=n=50 p50=16032 p95=35444 max=41611
-lsp_pyright_completion_repeat_us=n=50 p50=963 p95=2776 max=3716
-lsp_pyright_definition=ok=true ms=5 targets=1
+lsp_pyright_completion_edit_us=n=50 p50=8833 p95=22986 max=40363
+lsp_pyright_completion_repeat_us=n=50 p50=960 p95=2556 max=3141
+lsp_pyright_definition=ok=true ms=1 targets=1
 lsp_pyright_diagnostics=count=1 errors=1 error="undefined_thing" is not defined
-lsp_pyright_first_diagnostics_ms=640
+lsp_pyright_first_diagnostics_ms=698
 lsp_pyright_import_pip=resolved
-lsp_pyright_initialize_ms=366
-lsp_pyright_install=reused=true files=5423 ms=0
+lsp_pyright_initialize_ms=427
+lsp_pyright_install=reused=true files=5423 ms=2
 lsp_pyright_left=group_found=true processes=0
-lsp_pyright_memory_after=pss_kib=168265 rss_kib=173228 processes=2
-lsp_pyright_memory_idle=pss_kib=140445 rss_kib=145456 processes=2
-lsp_pyright_project_completion_cold=ms=24 items=26 member=true
+lsp_pyright_memory_after=pss_kib=180366 rss_kib=185152 processes=2
+lsp_pyright_memory_idle=pss_kib=122794 rss_kib=127668 processes=2
+lsp_pyright_project_completion_cold=ms=26 items=26 member=true
 lsp_pyright_project_completion_edit_p95_under_budget=1
-lsp_pyright_project_completion_edit_us=n=50 p50=11773 p95=49858 max=76937
-lsp_pyright_project_completion_repeat_us=n=50 p50=1020 p95=3143 max=8436
+lsp_pyright_project_completion_edit_us=n=50 p50=11288 p95=25469 max=55656
+lsp_pyright_project_completion_repeat_us=n=50 p50=1046 p95=2024 max=4459
 lsp_pyright_project_diagnostics=count=1 errors=1 error="not_defined_anywhere" is not defined
 lsp_pyright_project_files=202
-lsp_pyright_project_first_diagnostics_ms=746
-lsp_pyright_project_initialize_ms=368
+lsp_pyright_project_first_diagnostics_ms=708
+lsp_pyright_project_initialize_ms=401
 lsp_pyright_project_left=group_found=true processes=0
-lsp_pyright_project_memory_after=pss_kib=198151 rss_kib=202912 processes=2
-lsp_pyright_project_memory_idle=pss_kib=147835 rss_kib=152716 processes=2
+lsp_pyright_project_memory_after=pss_kib=196341 rss_kib=201224 processes=2
+lsp_pyright_project_memory_idle=pss_kib=147425 rss_kib=152232 processes=2
 lsp_pyright_project_server=unnamed
-lsp_pyright_project_shutdown=end=exited exit=0 ms=21 messages=117 sent=158 largest_message=6931 log_messages=11
+lsp_pyright_project_shutdown=end=exited exit=0 ms=76 messages=117 sent=158 largest_message=6931 log_messages=11
 lsp_pyright_project_sync=2
-lsp_pyright_rename=files=2 ms=13 prepare_ms=4
+lsp_pyright_rename=files=2 ms=3 prepare_ms=1
 lsp_pyright_server=unnamed
-lsp_pyright_shutdown=end=exited exit=0 ms=18 messages=121 sent=162 largest_message=6341 log_messages=11
+lsp_pyright_shutdown=end=exited exit=0 ms=19 messages=121 sent=162 largest_message=6341 log_messages=11
 lsp_pyright_sync=2
 lsp_second_pyright=already_running running=true
 lsp_servers=pyright@1.1.414,typescript@6.0.3,typescript-language-server@6.1.0
-lsp_stages_capped1_delivery_us=n=50 p50=76 p95=141 max=5028
-lsp_stages_capped1_edit_us=n=50 p50=9621 p95=21863 max=50313
-lsp_stages_capped1_memory_after=pss_kib=167615 rss_kib=172696 processes=2
+lsp_stages_capped1_delivery_us=n=50 p50=62 p95=159 max=9912
+lsp_stages_capped1_edit_us=n=50 p50=10185 p95=19143 max=52251
+lsp_stages_capped1_memory_after=pss_kib=174112 rss_kib=178880 processes=2
 lsp_stages_capped1_node_options=--max-old-space-size=256
-lsp_stages_capped1_queue_us=n=50 p50=59 p95=590 max=3411
-lsp_stages_capped1_server_us=n=50 p50=9055 p95=20946 max=46568
-lsp_stages_capped2_delivery_us=n=50 p50=80 p95=2069 max=5212
-lsp_stages_capped2_edit_us=n=50 p50=8635 p95=16705 max=39889
-lsp_stages_capped2_memory_after=pss_kib=172738 rss_kib=177704 processes=2
+lsp_stages_capped1_queue_us=n=50 p50=47 p95=1025 max=4551
+lsp_stages_capped1_server_us=n=50 p50=9475 p95=17160 max=41600
+lsp_stages_capped2_delivery_us=n=50 p50=60 p95=503 max=1743
+lsp_stages_capped2_edit_us=n=50 p50=9354 p95=22285 max=48264
+lsp_stages_capped2_memory_after=pss_kib=168545 rss_kib=173348 processes=2
 lsp_stages_capped2_node_options=--max-old-space-size=256
-lsp_stages_capped2_queue_us=n=50 p50=46 p95=732 max=3544
-lsp_stages_capped2_server_us=n=50 p50=7861 p95=16270 max=30894
-lsp_stages_uncapped1_delivery_us=n=50 p50=93 p95=2897 max=44162
-lsp_stages_uncapped1_edit_us=n=50 p50=8985 p95=19176 max=57270
-lsp_stages_uncapped1_memory_after=pss_kib=164763 rss_kib=169820 processes=2
+lsp_stages_capped2_queue_us=n=50 p50=51 p95=1300 max=23949
+lsp_stages_capped2_server_us=n=50 p50=8676 p95=18767 max=23761
+lsp_stages_uncapped1_delivery_us=n=50 p50=73 p95=140 max=986
+lsp_stages_uncapped1_edit_us=n=50 p50=9369 p95=18257 max=19309
+lsp_stages_uncapped1_memory_after=pss_kib=175320 rss_kib=180228 processes=2
 lsp_stages_uncapped1_node_options=none
-lsp_stages_uncapped1_queue_us=n=50 p50=51 p95=1756 max=3794
-lsp_stages_uncapped1_server_us=n=50 p50=8039 p95=15445 max=24833
-lsp_stages_uncapped2_delivery_us=n=50 p50=92 p95=2549 max=20236
-lsp_stages_uncapped2_edit_us=n=50 p50=10048 p95=21326 max=42790
-lsp_stages_uncapped2_memory_after=pss_kib=168214 rss_kib=173004 processes=2
+lsp_stages_uncapped1_queue_us=n=50 p50=61 p95=380 max=3035
+lsp_stages_uncapped1_server_us=n=50 p50=8578 p95=17862 max=18700
+lsp_stages_uncapped2_delivery_us=n=50 p50=48 p95=149 max=2386
+lsp_stages_uncapped2_edit_us=n=50 p50=7990 p95=16908 max=18374
+lsp_stages_uncapped2_memory_after=pss_kib=175935 rss_kib=180780 processes=2
 lsp_stages_uncapped2_node_options=none
-lsp_stages_uncapped2_queue_us=n=50 p50=57 p95=1897 max=16211
-lsp_stages_uncapped2_server_us=n=50 p50=8900 p95=19056 max=19858
-lsp_typescript_cleared_ms=366
-lsp_typescript_completion_cold=ms=40 items=2 member=true
+lsp_stages_uncapped2_queue_us=n=50 p50=49 p95=1494 max=2783
+lsp_stages_uncapped2_server_us=n=50 p50=7464 p95=16300 max=18048
+lsp_typescript_cleared_ms=364
+lsp_typescript_completion_cold=ms=36 items=2 member=true
 lsp_typescript_completion_edit_p95_under_budget=1
-lsp_typescript_completion_edit_us=n=50 p50=5541 p95=15808 max=16878
-lsp_typescript_completion_repeat_us=n=50 p50=1101 p95=2255 max=3055
-lsp_typescript_definition=ok=true ms=11 targets=2
+lsp_typescript_completion_edit_us=n=50 p50=3810 p95=14664 max=18850
+lsp_typescript_completion_repeat_us=n=50 p50=1039 p95=2197 max=2457
+lsp_typescript_definition=ok=true ms=12 targets=2
 lsp_typescript_diagnostics=count=1 errors=1 error=Type 'string' is not assignable to type 'number'.
-lsp_typescript_first_diagnostics_ms=1199
-lsp_typescript_initialize_ms=331
+lsp_typescript_first_diagnostics_ms=1282
+lsp_typescript_initialize_ms=310
 lsp_typescript_install=reused=true files=145 ms=0
 lsp_typescript_left=group_found=true processes=0
-lsp_typescript_memory_after=pss_kib=243686 rss_kib=284120 processes=3
-lsp_typescript_memory_idle=pss_kib=215042 rss_kib=254960 processes=3
-lsp_typescript_project_completion_cold=ms=31 items=3 member=true
+lsp_typescript_memory_after=pss_kib=244370 rss_kib=284820 processes=3
+lsp_typescript_memory_idle=pss_kib=223774 rss_kib=263888 processes=3
+lsp_typescript_project_completion_cold=ms=42 items=3 member=true
 lsp_typescript_project_completion_edit_p95_under_budget=1
-lsp_typescript_project_completion_edit_us=n=50 p50=9981 p95=23422 max=55875
-lsp_typescript_project_completion_repeat_us=n=50 p50=1048 p95=2527 max=4738
+lsp_typescript_project_completion_edit_us=n=50 p50=8231 p95=39622 max=69393
+lsp_typescript_project_completion_repeat_us=n=50 p50=1103 p95=2253 max=3226
 lsp_typescript_project_diagnostics=count=199 errors=1 error=Type 'string' is not assignable to type 'number'.
 lsp_typescript_project_files=202
-lsp_typescript_project_first_diagnostics_ms=1269
-lsp_typescript_project_initialize_ms=259
+lsp_typescript_project_first_diagnostics_ms=1461
+lsp_typescript_project_initialize_ms=303
 lsp_typescript_project_left=group_found=true processes=0
-lsp_typescript_project_memory_after=pss_kib=261844 rss_kib=306288 processes=3
-lsp_typescript_project_memory_idle=pss_kib=226752 rss_kib=270764 processes=3
+lsp_typescript_project_memory_after=pss_kib=264318 rss_kib=308716 processes=3
+lsp_typescript_project_memory_idle=pss_kib=235102 rss_kib=278856 processes=3
 lsp_typescript_project_server=unnamed
-lsp_typescript_project_shutdown=end=exited exit=0 ms=39 messages=111 sent=158 largest_message=37986 log_messages=1
+lsp_typescript_project_shutdown=end=exited exit=0 ms=26 messages=111 sent=158 largest_message=37986 log_messages=1
 lsp_typescript_project_sync=2
 lsp_typescript_rename=files=2 ms=2 prepare_ms=9
 lsp_typescript_server=unnamed
-lsp_typescript_shutdown=end=exited exit=0 ms=21 messages=115 sent=162 largest_message=1613 log_messages=1
+lsp_typescript_shutdown=end=exited exit=0 ms=37 messages=114 sent=162 largest_message=1613 log_messages=1
 lsp_typescript_sync=2
 native_library_bytes=139995440
 payload=3dc2163786c5abef
@@ -295,13 +297,13 @@ sealed_shell_bash_version=5.3.9(1)-release
 sealed_shell_device_sdk=36
 sealed_shell_dpkg=ok
 sealed_shell_first_start_audit_outside_apk=0
-sealed_shell_first_start_install_ms=27190
+sealed_shell_first_start_install_ms=40705
 sealed_shell_first_start_ms=0
 sealed_shell_first_start_state=ready
 sealed_shell_git=git version 2.56.1
 sealed_shell_install_executables=535
 sealed_shell_install_files=13894
-sealed_shell_install_ms=3328
+sealed_shell_install_ms=4318
 sealed_shell_install_verified=13894
 sealed_shell_node=v26.13.1
 sealed_shell_perl=v5.44.0
@@ -309,15 +311,15 @@ sealed_shell_python=py-ssl OpenSSL 3.6.5 29 Sep 2026
 sealed_shell_rg=ripgrep 15.2.0  features:+pcre2 simd(compile):+SSE2,+SSSE3,-
 sealed_shell_ruby=ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x86_64-l
 sealed_shell_second_start_audit_outside_apk=0
-sealed_shell_second_start_ms=20
+sealed_shell_second_start_ms=22
 sealed_shell_second_start_relinked=0
-sealed_shell_second_start_warm_ms=19
+sealed_shell_second_start_warm_ms=22
 sealed_shell_sed=ok
 sealed_shell_target_sdk=36
 service_app_fsize=unlimited
 service_app_nproc=15659
 service_app_oom_score_adj=0
-service_end_all=ms=143 shell=ended/4 script=ended/3 processes_before=1 processes_after=1
+service_end_all=ms=197 shell=ended/4 script=ended/3 processes_before=1 processes_after=1
 service_end_all_left=0
 service_end_all_processes_left=0
 service_end_all_stopped=1
@@ -339,9 +341,9 @@ service_session_fsize_hard_bytes=4294967296
 service_session_nproc=2048
 service_session_nproc_hard=2048
 service_session_oom_score_adj=800
-service_start_ms=148
+service_start_ms=177
 service_started_with_first=1
-service_stop_ms=51
+service_stop_ms=4
 service_stopped_after_last=1
 service_title_one=1 terminal session running
 service_title_two=2 terminal sessions running
@@ -349,21 +351,21 @@ service_uid_tasks=26
 terminal_bash=ok
 terminal_bash_exit=3
 terminal_echo_p95_under_budget=1
-terminal_echo_us=p50=536 p95=787 max=2200 n=50
-terminal_end_all=left=0 ms=109 shell=ended/4 script=ended/3 remaining=0 processes_before=1 processes_after=1
+terminal_echo_us=p50=459 p95=618 max=628 n=50
+terminal_end_all=left=0 ms=106 shell=ended/4 script=ended/3 remaining=0 processes_before=1 processes_after=1
 terminal_end_all_left=0
 terminal_end_all_processes_left=0
 terminal_end_all_tree=sleeps=5 with_marker=7
-terminal_first_answer_ms=34
-terminal_flood=bytes=10485760 batches=41 ms=782 high_water=262144 window=262144 buffer=1048576 heap_growth_kib=1036 native_growth_kib=-1
+terminal_first_answer_ms=36
+terminal_flood=bytes=10485760 batches=42 ms=817 high_water=262144 window=262144 buffer=1048576 heap_growth_kib=1040 native_growth_kib=-1
 terminal_flood_whole=1
 terminal_flood_within_window=1
 terminal_ninth=too_many
-terminal_node_prompt_ms=155
+terminal_node_prompt_ms=160
 terminal_node_repl=ok exit=0
 terminal_stty=24x80,40x120
-warm_audit_ms=265
+warm_audit_ms=344
 warm_audit_outside_apk=0
 warm_start_budget_ms=100
-warm_start_ms_median=15
-warm_start_ms_samples=13,15,16,15,15
+warm_start_ms_median=18
+warm_start_ms_samples=18,18,17,18,17
