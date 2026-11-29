@@ -1,444 +1,525 @@
 --------- beginning of main
 --------- beginning of system
-11-28 21:38:35.383  4664  4681 I TestRunner: run started: 54 tests
-11-28 21:38:35.384  4664  4681 I TestRunner: started: dataDirectoryExecutionFollowsTargetSdk(dev.codeforge.app.runtime.ExecModelTest)
-11-28 21:38:35.389  4664  4681 I CodeForgeRuntimeGate: exec-model: targetSdk=36 sdk=26 abi=x86_64
-11-28 21:38:35.389  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_target_sdk=36
-11-28 21:38:35.390  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_device_sdk=26
-11-28 21:38:35.390  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_abi=x86_64
-11-28 21:38:35.390  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_data_exec_expected=allowed
-11-28 21:38:35.390  4664  4681 I CodeForgeRuntimeGate: exec-model: exec audit: 0 executable entries, 0 shipped in the APK, 0 binary executables outside it, 0 scripts outside it (run through the preload) | native libraries: /data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64 | scanned paths: 0 | verdict: publishable at any targetSdk (no binaries outside the APK) | 
-11-28 21:38:35.390  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_audit_outside_apk=0
-11-28 21:38:35.390  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_audit_truncated=false
-11-28 21:38:35.391  4664  4681 I ExecModel: measuring the sealed exec model at targetSdk 36
-11-28 21:38:35.494  4664  4681 I CodeForgeRuntimeGate: exec-model: native library directory -> ok (harness-probe-ok argv0=/data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64/libharnessprobe.so exe=/data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64/libharnessprobe.so ld_preload=(unset) argc=1)
-11-28 21:38:35.494  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_native_exec=ok
-11-28 21:38:35.598  4664  4681 I CodeForgeRuntimeGate: exec-model: app-private storage (legacy target, or Android 26 before the rule) -> ok (harness-probe-ok argv0=/data/user/0/dev.codeforge.app/files/exec-probe-copy.bin exe=/data/data/dev.codeforge.app/files/exec-probe-copy.bin ld_preload=(unset) argc=1)
-11-28 21:38:35.598  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_data_exec=allowed
-11-28 21:38:35.701  4664  4681 I CodeForgeRuntimeGate: exec-model: prefix symlink into the APK -> ok (harness-probe-ok argv0=/data/user/0/dev.codeforge.app/files/runtime-gate/exec-model/rootfs/data/data/com.termux/files/usr/bin/harness-probe exe=/data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64/libharnessprobe.so ld_preload=(unset) argc=1)
-11-28 21:38:35.701  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_prefix_link_exec=ok
-11-28 21:38:35.806  4664  4681 I CodeForgeRuntimeGate: exec-model: shebang translated by the preload -> ok (harness-probe-ok argv0=/data/user/0/dev.codeforge.app/files/runtime-gate/exec-model/rootfs/data/data/com.termux/files/usr/bin/harness-probe exe=/data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64/libharnessprobe.so ld_preload=/data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64/libharness-exec.so argc=2 arg1=/data/user/0/dev.codeforge.app/files/sealed-shebang.sh)
-11-28 21:38:35.806  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_shebang_preload=ok
-11-28 21:38:35.908  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_direct_script=allowed
-11-28 21:38:35.909  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_result=pass
-11-28 21:38:35.909  4664  4681 I TestRunner: finished: dataDirectoryExecutionFollowsTargetSdk(dev.codeforge.app.runtime.ExecModelTest)
-11-28 21:38:35.913  4664  4681 I TestRunner: started: a_theServiceStartsWithTheFirstSessionAndStopsAfterTheLast(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:35.917  4664  4664 I CodeForgeRuntime: runtime checking abi=null payload=null problem=null installMs=null warmStartMs=null relinked=null auditing=false outsideApk=null shipped=null auditMs=null
-11-28 21:38:35.924  4664  4664 I CodeForgeRuntime: runtime installing abi=x86_64 payload=3dc2163786c5abef problem=null installMs=null warmStartMs=null relinked=null auditing=false outsideApk=null shipped=null auditMs=null
-11-28 21:38:40.340  4664  4664 I CodeForgeRuntime: runtime ready abi=x86_64 payload=3dc2163786c5abef problem=null installMs=4415 warmStartMs=null relinked=null auditing=true outsideApk=null shipped=null auditMs=null
-11-28 21:38:40.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_start_ms=156
-11-28 21:38:40.507  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_started_with_first=1
-11-28 21:38:40.514  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_notifications_allowed_at_first=1
-11-28 21:38:40.680  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_title_two=2 terminal sessions running
-11-28 21:38:40.805  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_title_one=1 terminal session running
-11-28 21:38:40.933  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_stop_ms=3
-11-28 21:38:40.933  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_stopped_after_last=1
-11-28 21:38:40.934  4664  4664 I CodeForgeRuntime: runtime ready abi=x86_64 payload=3dc2163786c5abef problem=null installMs=4415 warmStartMs=null relinked=null auditing=false outsideApk=0 shipped=535 auditMs=593
-11-28 21:38:40.937  4664  4681 I TestRunner: finished: a_theServiceStartsWithTheFirstSessionAndStopsAfterTheLast(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:40.941  4664  4681 I TestRunner: started: b_endAllFromTheNotificationEndsEveryTree(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:41.192  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all=ms=124 shell=ended/4 script=ended/3 processes_before=1 processes_after=1
-11-28 21:38:41.192  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all_left=0
-11-28 21:38:41.193  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all_processes_left=0
-11-28 21:38:41.193  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all_stopped=1
-11-28 21:38:41.193  4664  4681 I TestRunner: finished: b_endAllFromTheNotificationEndsEveryTree(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:41.199  4664  4681 I TestRunner: started: c_theLimitsAreMeasuredInASession(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:41.201  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_app_fsize=unlimited
-11-28 21:38:41.201  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_app_nproc=14587
-11-28 21:38:41.201  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_app_oom_score_adj=0
-11-28 21:38:41.205  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_uid_tasks=25
-11-28 21:38:41.496  4664  4681 I CodeForgeRuntimeGate: session limits: {fsize_blocks=4194304, fsize_hard_blocks=4194304, nproc=2048, nproc_hard=2048, cpu=unlimited, core=0, oom_score_adj=0, fsize_enforced_exit=153, fsize_enforced_bytes=65536, nproc_started=10, nproc_refused=110}
-11-28 21:38:41.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_fsize_bytes=4294967296
-11-28 21:38:41.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_fsize_hard_bytes=4294967296
-11-28 21:38:41.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_nproc=2048
-11-28 21:38:41.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_nproc_hard=2048
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_cpu=unlimited
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_core=0
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_oom_score_adj=0
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_oom_score_raised=0
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_headroom=2023
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_safe=1
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_fsize_enforced=1
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_fsize_enforced_detail=exit=153 bytes=65536
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_enforced=1
-11-28 21:38:41.497  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_enforced_detail=limit=41 started=10 refused=110
-11-28 21:38:41.498  4664  4681 I TestRunner: finished: c_theLimitsAreMeasuredInASession(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:41.499  4664  4681 I TestRunner: started: d_aNewProcessFindsTombstonesInTheLedger(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:41.661  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_ledger_running_tombstone=system
-11-28 21:38:41.661  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE service_ledger_exited_tombstone=exit:7
-11-28 21:38:41.769  4664  4681 I TestRunner: finished: d_aNewProcessFindsTombstonesInTheLedger(dev.codeforge.app.runtime.SessionServiceTest)
-11-28 21:38:41.771  4664  4681 I TestRunner: started: a_eachServerInstallsFromTheApkVerified(dev.codeforge.app.runtime.LanguageServerInstallTest)
-11-28 21:38:41.775  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_servers=pyright:5423,typescript:145
-11-28 21:38:42.549  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_pyright=reused=false files=5423 on_disk=5424 bytes=19457120 ms=684
-11-28 21:38:42.835  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_typescript=reused=false files=145 on_disk=146 bytes=26803017 ms=282
-11-28 21:38:42.835  4664  4681 I TestRunner: finished: a_eachServerInstallsFromTheApkVerified(dev.codeforge.app.runtime.LanguageServerInstallTest)
-11-28 21:38:42.837  4664  4681 I TestRunner: started: b_aLaterStartReusesEachServer(dev.codeforge.app.runtime.LanguageServerInstallTest)
-11-28 21:38:42.840  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_pyright_again=reused=true ms=1
-11-28 21:38:42.841  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_typescript_again=reused=true ms=0
-11-28 21:38:42.841  4664  4681 I TestRunner: finished: b_aLaterStartReusesEachServer(dev.codeforge.app.runtime.LanguageServerInstallTest)
-11-28 21:38:42.843  4664  4681 I TestRunner: started: c_aDamagedArchiveIsRefusedAndTheApksOwnThenInstalls(dev.codeforge.app.runtime.LanguageServerInstallTest)
-11-28 21:38:43.251  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_damaged=damaged
-11-28 21:38:43.251  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_damaged_detail=the pyright server's archive is damaged: invalid entry CRC (expected 0x2953b93 but got 0x1c230260)
-11-28 21:38:43.645  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_after_damaged=reused=false files=5423
-11-28 21:38:43.645  4664  4681 I TestRunner: finished: c_aDamagedArchiveIsRefusedAndTheApksOwnThenInstalls(dev.codeforge.app.runtime.LanguageServerInstallTest)
-11-28 21:38:43.842  4664  4681 I TestRunner: started: a_shellAndToolsRunFromTheApkPayload(dev.codeforge.app.runtime.SealedShellTest)
-11-28 21:38:43.844  4664  4681 I CodeForgeRuntimeGate: sealed-shell: payload abi=x86_64 targetSdk=36 sdk=26
-11-28 21:38:43.845  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_abi=x86_64
-11-28 21:38:43.845  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_target_sdk=36
-11-28 21:38:43.845  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_device_sdk=26
-11-28 21:38:47.974  4664  4681 I CodeForgeRuntimeGate: sealed-shell: sealed payload: 13894 data files (274844694 bytes, 13894 verified), 1169 data links, 535 executables from the APK, in 4129 ms
-11-28 21:38:47.974  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_ms=4129
-11-28 21:38:47.975  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_files=13894
-11-28 21:38:47.975  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_verified=13894
-11-28 21:38:47.975  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_executables=535
-11-28 21:38:47.975  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bin/bash -> /data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64/libbash.so
-11-28 21:38:47.985  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bash -> exit 0 : SEALED-SHELL-OK | version=5.3.9(1)-release | prefix=/data/user/0/dev.codeforge.app/files/runtime-gate/sealed-shell/rootfs/data/data/com.termux/files/usr | path=/data/user/0/dev.codeforge.app/files/runtime-gate/sealed-shell/rootfs/data/data/com.termux/files/usr/bin:/system/bin | /data/user/0/dev.codeforge.app/files/runtime-gate/sealed-shell/rootfs/data/data/com.termux/files/usr/bin/sed | exit-ok |
-11-28 21:38:47.985  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_bash=ok
-11-28 21:38:47.985  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_bash_version=5.3.9(1)-release
-11-28 21:38:47.997  4664  4681 I CodeForgeRuntimeGate: sealed-shell: sed -> exit 0 : A1 | A2 |
-11-28 21:38:47.997  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_sed=ok
-11-28 21:38:48.006  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bin/git -> exit 0 : git version 2.56.1
-11-28 21:38:48.006  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_git=git version 2.56.1
-11-28 21:38:48.175  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bin/python -> exit 0 : py-ssl OpenSSL 3.6.5 29 Sep 2026
-11-28 21:38:48.175  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_python=py-ssl OpenSSL 3.6.5 29 Sep 2026
-11-28 21:38:48.189  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bin/node -> exit 0 : v26.13.1
-11-28 21:38:48.189  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_node=v26.13.1
-11-28 21:38:48.201  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bin/perl -> exit 0 : v5.44.0
-11-28 21:38:48.201  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_perl=v5.44.0
-11-28 21:38:48.212  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bin/ruby -> exit 0 : ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x86_64-linux-android]
-11-28 21:38:48.212  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_ruby=ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x86_64-l
-11-28 21:38:48.221  4664  4681 I CodeForgeRuntimeGate: sealed-shell: bin/rg -> exit 0 : ripgrep 15.2.0  features:+pcre2 simd(compile):+SSE2,+SSSE3,-AVX2 simd(runtime):+SSE2,+SSSE3,-AVX2  PCRE2 10.45 is available (JIT is availabl
-11-28 21:38:48.221  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_rg=ripgrep 15.2.0  features:+pcre2 simd(compile):+SSE2,+SSSE3,-
-11-28 21:38:48.493  4664  4681 I CodeForgeRuntimeGate: sealed-shell: exec audit: 559 executable entries, 535 shipped in the APK, 0 binary executables outside it, 24 scripts outside it (run through the preload) | native libraries: /data/app/dev.codeforge.app-ZMw7DmguKegtHW2qdPlLtw==/lib/x86_64 | scanned paths: 7651 | verdict: publishable at any targetSdk (no binaries outside the APK) | 
-11-28 21:38:48.493  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_outside_apk=0
-11-28 21:38:48.493  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_shipped=535
-11-28 21:38:48.493  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_scanned=7651
-11-28 21:38:48.493  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_truncated=false
-11-28 21:38:48.493  4664  4681 I CodeForgeRuntimeGate: sealed-shell: 24 scripts in the payload run through the interpreter layer
-11-28 21:38:48.493  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_scripts=24
-11-28 21:38:48.493  4664  4681 I TestRunner: finished: a_shellAndToolsRunFromTheApkPayload(dev.codeforge.app.runtime.SealedShellTest)
-11-28 21:38:48.495  4664  4681 I TestRunner: started: b_startupInstallsOnceAndDpkgAgrees(dev.codeforge.app.runtime.SealedShellTest)
-11-28 21:38:48.496  4664  4681 I CodeForgeRuntimeGate: sealed-shell: first startup -> ready installMs=4415 warmStartMs=null audit=0
-11-28 21:38:48.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_state=ready
-11-28 21:38:48.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_install_ms=4415
-11-28 21:38:48.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_ms=0
-11-28 21:38:48.496  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_audit_outside_apk=0
-11-28 21:38:48.812  4664  4681 I CodeForgeRuntimeGate: sealed-shell: second startup took 19 ms (no re-extract)
-11-28 21:38:48.812  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_ms=19
-11-28 21:38:48.813  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_warm_ms=18
-11-28 21:38:48.813  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_relinked=0
-11-28 21:38:48.813  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_audit_outside_apk=0
-11-28 21:38:48.813  4664  4681 I CodeForgeRuntimeGate: sealed-shell: dpkg records the shipped packages as installed
-11-28 21:38:48.813  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_dpkg=ok
-11-28 21:38:48.813  4664  4681 I TestRunner: finished: b_startupInstallsOnceAndDpkgAgrees(dev.codeforge.app.runtime.SealedShellTest)
-11-28 21:38:48.817  4664  4681 I TestRunner: started: a_localWorkLeavesExactlyTheStateExpected(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:53.200  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_version=git version 2.56.1
-11-28 21:38:53.750  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_local_status_ms=n=20 p50=8 p95=10 max=10
-11-28 21:38:53.750  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_local=ok ms=4931
-11-28 21:38:53.750  4664  4681 I TestRunner: finished: a_localWorkLeavesExactlyTheStateExpected(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:53.751  4664  4681 I TestRunner: started: b_aConflictIsListedThenResolved(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:53.988  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_conflict=listed=1 markers=1 resolved=1 parents=2 merge_ms=13
-11-28 21:38:53.988  4664  4681 I TestRunner: finished: b_aConflictIsListedThenResolved(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:53.990  4664  4681 I TestRunner: started: c_aRemoteWithAPasswordGetsItFromTheCredentialHelperOnly(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:54.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_clone=ok ms=307
-11-28 21:38:55.116  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_push=ok ms=147
-11-28 21:38:55.239  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_pull=ok ms=103
-11-28 21:38:55.290  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_wrong_password=refused erased=1 ms=50
-11-28 21:38:55.329  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_no_credential=refused ms=38 detail=fatal: could not read Username for 'http://127.0.0.1:34669': No such device or address
-11-28 21:38:55.338  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_secret_in_files=0
-11-28 21:38:55.341  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_server=ended=ended leftovers=1
-11-28 21:38:55.341  4664  4681 I TestRunner: finished: c_aRemoteWithAPasswordGetsItFromTheCredentialHelperOnly(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:55.342  4664  4681 I TestRunner: started: d_httpsToARealHostIsRecorded(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:55.600  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_https_ls_remote=ok exit=0 failure=null ms=257 detail=
-11-28 21:38:55.945  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_https_clone=ok exit=0 failure=null ms=337 detail= files=2
-11-28 21:38:55.945  4664  4681 I TestRunner: finished: d_httpsToARealHostIsRecorded(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:55.946  4664  4681 I TestRunner: started: e_sshIsProbedAndRecorded(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:55.958  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_version=OpenSSH_10.6p2, OpenSSL 3.6.5 29 Sep 2026
-11-28 21:38:56.436  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_keygen=exit=0 read_back=true
-11-28 21:38:56.954  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_github=handshake=ok exit=255 ms=495 host_key_matches=true detail=git@github.com: Permission denied (publickey).
-11-28 21:38:57.177  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_local_clone=failed exit=128 failure=null ms=79 detail=and the repository exists. files=0
-11-28 21:38:57.180  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_local_sshd=ended=ended log=Connection closed by invalid user u0_a77 127.0.0.1 port 57191 [preauth]
-11-28 21:38:57.180  4664  4681 I TestRunner: finished: e_sshIsProbedAndRecorded(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:57.181  4664  4681 I TestRunner: started: f_aRepositoryOfTenThousandFiles(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:58.191  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_large=files=10000 written_ms=546 untracked_status_ms=38 untracked_status_bytes=160000 add_ms=315 commit_ms=79
-11-28 21:38:59.101  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_status_first_ms=21
-11-28 21:38:59.101  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_status_ms=n=20 p50=20 p95=34 max=34
-11-28 21:38:59.101  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_status_no_locks_ms=n=20 p50=19 p95=27 max=27
-11-28 21:38:59.255  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_changes=status_ms=21 add_ms=34 commit_ms=37 log_ms=19 diff_stat_ms=12
-11-28 21:38:59.283  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_objects=loose=10704 packs=0 pack_kib=0
-11-28 21:38:59.580  4664  4681 I TestRunner: finished: f_aRepositoryOfTenThousandFiles(dev.codeforge.app.runtime.GitTest)
-11-28 21:38:59.582  4664  4681 I TestRunner: started: g_aRepositoryOfFiftyThousandFiles(dev.codeforge.app.runtime.GitTest)
-11-28 21:39:01.930  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large=files=50000 import_ms=804 checkout_ms=1106
-11-28 21:39:04.590  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_status_first_ms=176
-11-28 21:39:04.591  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_status_ms=n=20 p50=56 p95=171 max=171
-11-28 21:39:04.591  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_status_no_locks_ms=n=20 p50=55 p95=66 max=66
-11-28 21:39:04.945  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_changes=status_ms=54 add_ms=80 commit_ms=126 log_ms=22 diff_stat_ms=22
-11-28 21:39:04.976  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_objects=loose=202 packs=1 pack_kib=4270
-11-28 21:39:05.673  4664  4681 I TestRunner: finished: g_aRepositoryOfFiftyThousandFiles(dev.codeforge.app.runtime.GitTest)
-11-28 21:39:06.133  4664  4681 I TestRunner: started: a_theStoreSealsWithTheKeystore(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:10.306  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_store=ok put_ms=73 find_ms=1
-11-28 21:39:10.307  4664  4681 I TestRunner: finished: a_theStoreSealsWithTheKeystore(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:10.308  4664  4681 I TestRunner: started: b_cloneAsksOnceRemembersThenPushFetchAndPullUseTheStore(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:11.143  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_clone_asked=ok ms=103
-11-28 21:39:11.241  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_clone_stored=ok ms=97
-11-28 21:39:11.590  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_push_fetch_pull=ok push_ms=128 fetch_ms=80 pull_ms=68
-11-28 21:39:11.598  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_secret_in_files=0
-11-28 21:39:11.601  4664  4681 I TestRunner: finished: b_cloneAsksOnceRemembersThenPushFetchAndPullUseTheStore(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:11.602  4664  4681 I TestRunner: started: c_aRefusedTokenIsErasedAStopLeavesNothingAndSecretsInUrlsAreRefused(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:11.851  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_wrong_token=refused erased=1 ms=44
-11-28 21:39:11.897  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_stop_while_asked=ok ms=45
-11-28 21:39:11.898  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_refusals=ok
-11-28 21:39:11.901  4664  4681 I TestRunner: finished: c_aRefusedTokenIsErasedAStopLeavesNothingAndSecretsInUrlsAreRefused(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:11.903  4664  4681 I TestRunner: started: d_anSshKeyIsMadeAndGitHubIsAskedAbout(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:12.179  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_ssh_key=ok made_ms=140
-11-28 21:39:12.663  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_github_ssh=exit=128 failure=null ms=483 host_key_asked=true fingerprint_ok=true publickey_refused=false detail=and the repository exists.
-11-28 21:39:12.664  4664  4681 I TestRunner: finished: d_anSshKeyIsMadeAndGitHubIsAskedAbout(dev.codeforge.app.git.GitRemoteTest)
-11-28 21:39:13.015  4664  4681 I TestRunner: started: a_eachOperationRunsWithTheFixedSettings(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:17.323  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_operations=ok ms=4307
-11-28 21:39:17.323  4664  4681 I TestRunner: finished: a_eachOperationRunsWithTheFixedSettings(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:17.324  4664  4681 I TestRunner: started: b_aConflictIsReportedAsGitSaysIt(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:17.617  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_conflict=ok merge_ms=27
-11-28 21:39:17.617  4664  4681 I TestRunner: finished: b_aConflictIsReportedAsGitSaysIt(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:17.618  4664  4681 I TestRunner: started: c_whatIsRefusedAndWhereGitLooks(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:17.843  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_refusals=ok
-11-28 21:39:17.843  4664  4681 I TestRunner: finished: c_whatIsRefusedAndWhereGitLooks(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:17.844  4664  4681 I TestRunner: started: d_oneChangeAtATimePerRepository(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:18.230  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_busy=ok add_ms=32
-11-28 21:39:18.230  4664  4681 I TestRunner: finished: d_oneChangeAtATimePerRepository(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:18.232  4664  4681 I TestRunner: started: e_aStopAndTheCap(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:18.698  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_stop=ok stopped_ms=3 capped_ms=8 cap=ended
-11-28 21:39:18.699  4664  4681 I TestRunner: finished: e_aStopAndTheCap(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:18.700  4664  4681 I TestRunner: started: f_tenThousandFiles(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:18.964  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_write_ms=236
-11-28 21:39:18.985  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_untracked_status_ms=20
-11-28 21:39:18.985  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_untracked_status_chars=140000
-11-28 21:39:19.286  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_add_ms=300
-11-28 21:39:19.730  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_commit_ms=443
-11-28 21:39:20.089  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_status_ms=p50=17 p95=19 max=20
-11-28 21:39:20.089  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k=ok
-11-28 21:39:20.089  4664  4681 I TestRunner: finished: f_tenThousandFiles(dev.codeforge.app.git.GitHostTest)
-11-28 21:39:20.540  4664  4681 I TestRunner: started: a_theToolsAreTheirPinnedVersions(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tools_ms=477
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_node=26.13.1/ok pinned=26.13.1 ms=117 detail=26.13.1 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/node_modules/npm/package.json
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_python=3.14.10/ok pinned=3.14.10 ms=162 detail=3.14.10 OpenSSL 3.6.5 29 Sep 2026
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_git=2.56.1/ok pinned=2.56.1 ms=7 detail=git version 2.56.1
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_bash=5.3.9/ok pinned=5.3.9 ms=6 detail=5.3.9(1)-release
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_perl=5.44.0/ok pinned=5.44.0-1 ms=14 detail=5.44.0 3
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_ruby=4.0.9/ok pinned=4.0.9 ms=42 detail=4.0.9 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/gems/4.0.0
-11-28 21:39:24.768  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_rg=15.2.0/ok pinned=15.2.0 ms=124 detail=ripgrep 15.2.0
-11-28 21:39:24.768  4664  4681 I TestRunner: finished: a_theToolsAreTheirPinnedVersions(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:24.770  4664  4681 I TestRunner: started: b_theEnvironmentIsTheRuntimesOwnAndNothingElse(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:24.784  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_environment_names=ANDROID_DATA,ANDROID_ROOT,GEM_HOME,GIT_EXEC_PATH,GIT_TEMPLATE_DIR,HOME,LANG,LC_ALL,LD_LIBRARY_PATH,LD_PRELOAD,NODE_PATH,NPM_CONFIG_UPDATE_NOTIFIER,PATH,PERL5LIB,PREFIX,PWD,PYTHONHOME,RUBYLIB,SHELL,SSL_CERT_FILE,TERM,TERMUX_APP__DATA_DIR,TERMUX__PREFIX,TERMUX__ROOTFS,TMPDIR,XDG_CACHE_HOME,XDG_CONFIG_HOME,XDG_DATA_HOME,XDG_STATE_HOME
-11-28 21:39:24.785  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_pythonhome=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr
-11-28 21:39:24.785  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_gem_home=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/gems/4.0.0
-11-28 21:39:24.785  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_node_path=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/node_modules
-11-28 21:39:24.785  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_git_exec_path=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/libexec/git-core
-11-28 21:39:24.785  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_git_template_dir=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/share/git-core/templates
-11-28 21:39:24.785  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_rubylib=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/4.0.0:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/4.0.0/x86_64-linux-android
-11-28 21:39:24.786  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_perl5lib=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0/x86_64-android:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/5.44.0/x86_64-android:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/5.44.0
-11-28 21:39:24.786  4664  4681 I TestRunner: finished: b_theEnvironmentIsTheRuntimesOwnAndNothingElse(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:24.786  4664  4681 I TestRunner: started: c_aScriptWithTermuxsOfficialShebangRunsThroughThePreload(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:25.021  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_npm_version=12.2.2 exit=0 failure=null ms=232
-11-28 21:39:25.021  4664  4681 I TestRunner: finished: c_aScriptWithTermuxsOfficialShebangRunsThroughThePreload(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:25.023  4664  4681 I TestRunner: started: d_resultsAreTyped(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:25.051  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_cap=kept=1024 bytes=300000 truncated=true
-11-28 21:39:25.566  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_timeout=failure=timed_out ms=505 ended=1
-11-28 21:39:25.566  4664  4681 I TestRunner: finished: d_resultsAreTyped(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:25.568  4664  4681 I TestRunner: started: e_endingASessionLeavesNoChild(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:25.632  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tree=sleeps=5 with_marker=6 group=8872 in_group=5 setsid=true
-11-28 21:39:25.734  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_end=failure=ended ended=5 remaining=0 ms=100 left=0 in_group=0 processes_before=1 processes_after=1
-11-28 21:39:25.734  4664  4681 I TestRunner: finished: e_endingASessionLeavesNoChild(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:25.736  4664  4681 I TestRunner: started: f_aTimeLimitAndAnExitEndTheirTreesToo(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:26.752  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_timeout_tree=ended=3 left=0
-11-28 21:39:26.752  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_exit_tree=exit=0 ended=1 left=0
-11-28 21:39:26.752  4664  4681 I TestRunner: finished: f_aTimeLimitAndAnExitEndTheirTreesToo(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:26.754  4664  4681 I TestRunner: started: g_whetherNodeLoadsAnAddonFromTheAppsStorage(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:26.864  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_addon_from_storage=loaded
-11-28 21:39:26.864  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_addon_from_storage_expected=loaded
-11-28 21:39:26.864  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE commands_addon_from_storage_detail=exit=0 sdk=26 ms=109 loaded Module did not self-register: '/data/user/0/dev.codeforge.app/files/runtime-gate/commands/home/cf-addon-probe.node'.
-11-28 21:39:26.864  4664  4681 I TestRunner: finished: g_whetherNodeLoadsAnAddonFromTheAppsStorage(dev.codeforge.app.runtime.RuntimeCommandsTest)
-11-28 21:39:26.869  4664  4681 I TestRunner: started: a_pyrightPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:31.109  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_servers=pyright@1.1.414,typescript@6.0.3,typescript-language-server@6.1.0
-11-28 21:39:31.109  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_device_sdk=26
-11-28 21:39:31.110  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_abi=x86_64
-11-28 21:39:31.614  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_install=reused=false files=5423 ms=504
-11-28 21:39:31.959  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_initialize_ms=344
-11-28 21:39:31.959  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_server=unnamed
-11-28 21:39:31.959  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_sync=2
-11-28 21:39:32.570  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_first_diagnostics_ms=612
-11-28 21:39:32.571  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_diagnostics=count=1 errors=1 error="undefined_thing" is not defined
-11-28 21:39:32.571  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_import_pip=resolved
-11-28 21:39:34.582  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_memory_idle=pss_kib=126588 rss_kib=130124 processes=2
-11-28 21:39:34.602  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_cold=ms=19 items=25 member=true
-11-28 21:39:34.714  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_repeat_us=n=50 p50=1485 p95=6705 max=12367
-11-28 21:39:35.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_edit_us=n=50 p50=8167 p95=23551 max=49712
-11-28 21:39:35.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_edit_p95_under_budget=1
-11-28 21:39:35.282  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_memory_after=pss_kib=169816 rss_kib=173452 processes=2
-11-28 21:39:35.284  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_definition=ok=true ms=1 targets=1
-11-28 21:39:35.289  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_rename=files=2 ms=3 prepare_ms=1
-11-28 21:39:35.550  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_cleared_ms=261
-11-28 21:39:35.562  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_shutdown=end=exited exit=0 ms=12 messages=121 sent=162 largest_message=6341 log_messages=11
-11-28 21:39:35.564  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_left=group_found=true processes=0
-11-28 21:39:35.564  4664  4681 I TestRunner: finished: a_pyrightPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:35.565  4664  4681 I TestRunner: started: b_typescriptPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:35.841  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_install=reused=false files=145 ms=275
-11-28 21:39:36.189  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_initialize_ms=348
-11-28 21:39:36.189  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_server=unnamed
-11-28 21:39:36.189  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_sync=2
-11-28 21:39:37.427  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_first_diagnostics_ms=1238
-11-28 21:39:37.427  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_diagnostics=count=1 errors=1 error=Type 'string' is not assignable to type 'number'.
-11-28 21:39:39.439  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_memory_idle=pss_kib=214631 rss_kib=254004 processes=3
-11-28 21:39:39.481  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_cold=ms=42 items=2 member=true
-11-28 21:39:39.554  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_repeat_us=n=50 p50=1248 p95=2829 max=3145
-11-28 21:39:39.880  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_edit_us=n=50 p50=4266 p95=20459 max=29200
-11-28 21:39:39.880  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_edit_p95_under_budget=1
-11-28 21:39:39.894  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_memory_after=pss_kib=243163 rss_kib=282672 processes=3
-11-28 21:39:39.905  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_definition=ok=true ms=10 targets=2
-11-28 21:39:39.916  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_rename=files=2 ms=2 prepare_ms=8
-11-28 21:39:40.277  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_cleared_ms=361
-11-28 21:39:40.286  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_shutdown=end=exited exit=0 ms=9 messages=114 sent=162 largest_message=1613 log_messages=1
-11-28 21:39:40.288  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_left=group_found=true processes=0
-11-28 21:39:40.288  4664  4681 I TestRunner: finished: b_typescriptPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:40.290  4664  4681 I TestRunner: started: c_pyrightOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:40.293  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_install=reused=true files=5423 ms=3
-11-28 21:39:40.298  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_files=202
-11-28 21:39:40.648  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_initialize_ms=345
-11-28 21:39:40.648  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_server=unnamed
-11-28 21:39:40.648  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_sync=2
-11-28 21:39:41.246  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_first_diagnostics_ms=598
-11-28 21:39:41.246  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_diagnostics=count=1 errors=1 error="not_defined_anywhere" is not defined
-11-28 21:39:43.254  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_memory_idle=pss_kib=148682 rss_kib=152916 processes=2
-11-28 21:39:43.279  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_cold=ms=23 items=26 member=true
-11-28 21:39:43.340  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_repeat_us=n=50 p50=992 p95=2399 max=3360
-11-28 21:39:43.993  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_edit_us=n=50 p50=9163 p95=22432 max=53440
-11-28 21:39:43.994  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_edit_p95_under_budget=1
-11-28 21:39:44.001  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_memory_after=pss_kib=195170 rss_kib=199204 processes=2
-11-28 21:39:44.060  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_shutdown=end=exited exit=0 ms=58 messages=117 sent=158 largest_message=6931 log_messages=11
-11-28 21:39:44.061  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_left=group_found=true processes=0
-11-28 21:39:44.061  4664  4681 I TestRunner: finished: c_pyrightOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:44.062  4664  4681 I TestRunner: started: d_typescriptOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:44.063  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_install=reused=true files=145 ms=0
-11-28 21:39:44.065  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_files=202
-11-28 21:39:44.315  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_initialize_ms=246
-11-28 21:39:44.316  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_server=unnamed
-11-28 21:39:44.316  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_sync=2
-11-28 21:39:45.546  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_first_diagnostics_ms=1230
-11-28 21:39:45.546  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_diagnostics=count=199 errors=1 error=Type 'string' is not assignable to type 'number'.
-11-28 21:39:47.557  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_memory_idle=pss_kib=227945 rss_kib=269148 processes=3
-11-28 21:39:47.603  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_cold=ms=44 items=3 member=true
-11-28 21:39:47.671  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_repeat_us=n=50 p50=1165 p95=2359 max=3240
-11-28 21:39:48.198  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_edit_us=n=50 p50=6672 p95=29593 max=56841
-11-28 21:39:48.198  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_edit_p95_under_budget=1
-11-28 21:39:48.212  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_memory_after=pss_kib=259681 rss_kib=302704 processes=3
-11-28 21:39:48.219  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_shutdown=end=exited exit=0 ms=8 messages=110 sent=158 largest_message=37986 log_messages=1
-11-28 21:39:48.220  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_left=group_found=true processes=0
-11-28 21:39:48.221  4664  4681 I TestRunner: finished: d_typescriptOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:48.222  4664  4681 I TestRunner: started: e_aServerKilledWithSigkillIsReportedAndItsTreeIsGone(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:48.568  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_second_pyright=already_running running=true
-11-28 21:39:48.572  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_crash=signaled:9
-11-28 21:39:48.572  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_crash_detail=ms=3 stderr_bytes=0 leftovers=0 remaining=0
-11-28 21:39:48.573  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_crash_left=0
-11-28 21:39:48.573  4664  4681 I TestRunner: finished: e_aServerKilledWithSigkillIsReportedAndItsTreeIsGone(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:48.575  4664  4681 I TestRunner: started: f_pyrightsCompletionStagesWithAndWithoutTheHeapCap(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:48.576  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_install=reused=true files=5423 ms=0
-11-28 21:39:48.632  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_node_options=--max-old-space-size=256
-11-28 21:39:49.856  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_edit_us=n=50 p50=7008 p95=19723 max=42737
-11-28 21:39:49.856  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_queue_us=n=50 p50=61 p95=100 max=180
-11-28 21:39:49.856  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_server_us=n=50 p50=6517 p95=19337 max=42310
-11-28 21:39:49.856  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_delivery_us=n=50 p50=88 p95=133 max=2395
-11-28 21:39:49.864  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_memory_after=pss_kib=168700 rss_kib=172432 processes=2
-11-28 21:39:49.931  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_node_options=none
-11-28 21:39:51.167  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_edit_us=n=50 p50=7328 p95=23108 max=29444
-11-28 21:39:51.167  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_queue_us=n=50 p50=48 p95=102 max=1780
-11-28 21:39:51.168  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_server_us=n=50 p50=6766 p95=22681 max=28922
-11-28 21:39:51.168  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_delivery_us=n=50 p50=59 p95=126 max=147
-11-28 21:39:51.178  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_memory_after=pss_kib=172586 rss_kib=176556 processes=2
-11-28 21:39:51.247  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_node_options=--max-old-space-size=256
-11-28 21:39:52.517  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_edit_us=n=50 p50=7913 p95=14382 max=58221
-11-28 21:39:52.517  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_queue_us=n=50 p50=52 p95=86 max=1353
-11-28 21:39:52.517  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_server_us=n=50 p50=7534 p95=13989 max=55521
-11-28 21:39:52.517  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_delivery_us=n=50 p50=52 p95=112 max=2430
-11-28 21:39:52.525  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_memory_after=pss_kib=172131 rss_kib=176012 processes=2
-11-28 21:39:52.590  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_node_options=none
-11-28 21:39:53.917  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_edit_us=n=50 p50=9425 p95=20614 max=49289
-11-28 21:39:53.917  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_queue_us=n=50 p50=50 p95=88 max=2488
-11-28 21:39:53.917  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_server_us=n=50 p50=8657 p95=20237 max=48867
-11-28 21:39:53.917  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_delivery_us=n=50 p50=97 p95=320 max=3092
-11-28 21:39:53.926  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_memory_after=pss_kib=174262 rss_kib=177896 processes=2
-11-28 21:39:53.937  4664  4681 I TestRunner: finished: f_pyrightsCompletionStagesWithAndWithoutTheHeapCap(dev.codeforge.app.runtime.LanguageServerTest)
-11-28 21:39:54.372  4664  4681 I TestRunner: started: a_theApkCarriesThePayloadAndThePreload(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:54.373  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE abi=x86_64
-11-28 21:39:54.373  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE payload=3dc2163786c5abef
-11-28 21:39:54.373  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE apk_bytes=216815827
-11-28 21:39:54.374  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE exec_manifest_entries=535
-11-28 21:39:54.374  4664  4681 I TestRunner: finished: a_theApkCarriesThePayloadAndThePreload(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:54.375  4664  4681 I TestRunner: started: b_aFirstInstallVerifiesEveryFileAndAuditsClean(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:58.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_ms=3894
-11-28 21:39:58.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_files=13894
-11-28 21:39:58.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_verified=13894
-11-28 21:39:58.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_bytes=274844694
-11-28 21:39:58.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_executables=535
-11-28 21:39:58.271  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_links=1169
-11-28 21:39:58.543  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE audit_outside_apk=0
-11-28 21:39:58.543  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE audit_outside_scripts=24
-11-28 21:39:58.543  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE audit_shipped=535
-11-28 21:39:58.543  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE audit_scanned=7611
-11-28 21:39:58.543  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE audit_truncated=false
-11-28 21:39:58.543  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE audit_ms=271
-11-28 21:39:58.884  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE prefix_bytes=274844694
-11-28 21:39:58.884  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE prefix_files=13894
-11-28 21:39:58.884  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE native_library_bytes=139995440
-11-28 21:39:58.884  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE installed_total_bytes=631655961
-11-28 21:39:58.884  4664  4681 I TestRunner: finished: b_aFirstInstallVerifiesEveryFileAndAuditsClean(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:58.885  4664  4681 I TestRunner: started: c_aWarmStartSkipsTheExtraction(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:58.958  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE warm_start_ms_samples=14,14,14,14,14
-11-28 21:39:58.958  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE warm_start_ms_median=14
-11-28 21:39:58.958  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE warm_start_budget_ms=100
-11-28 21:39:59.256  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE warm_audit_outside_apk=0
-11-28 21:39:59.256  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE warm_audit_ms=297
-11-28 21:39:59.256  4664  4681 I TestRunner: finished: c_aWarmStartSkipsTheExtraction(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:59.258  4664  4681 I TestRunner: started: d_aLinkThatPointsElsewhereIsRepointed(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:59.274  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE relinked_after_move=1
-11-28 21:39:59.274  4664  4681 I TestRunner: finished: d_aLinkThatPointsElsewhereIsRepointed(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:39:59.276  4664  4681 I TestRunner: started: e_aFlippedByteFailsTypedAndIsNeverMarkedInstalled(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:40:00.839  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE flipped_byte_offset=33554432
-11-28 21:40:00.839  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE flipped_byte_problem=corrupt
-11-28 21:40:00.839  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE flipped_byte_detail=the payload archive is damaged: invalid entry size (expected 5822696 but got 5822723 bytes)
-11-28 21:40:00.892  4664  4681 I TestRunner: finished: e_aFlippedByteFailsTypedAndIsNeverMarkedInstalled(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:40:00.894  4664  4681 I TestRunner: started: f_aFileThatDiffersFromItsManifestFailsTyped(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:40:05.045  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE digest_problem=corrupt
-11-28 21:40:05.045  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE digest_detail=digest differs: bin/am
-11-28 21:40:05.380  4664  4681 I TestRunner: finished: f_aFileThatDiffersFromItsManifestFailsTyped(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:40:05.382  4664  4681 I TestRunner: started: g_theKernelReadsAManifestStreamOnEveryApiLevel(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:40:05.382  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE kernel_manifest_stream=read 1 sdk=26
-11-28 21:40:05.382  4664  4681 I TestRunner: finished: g_theKernelReadsAManifestStreamOnEveryApiLevel(dev.codeforge.app.runtime.RuntimeInstallTest)
-11-28 21:40:05.384  4664  4681 I TestRunner: started: a_bashEchoesAndAnswersInAnXtermTerminal(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:09.386  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_first_answer_ms=12
-11-28 21:40:09.402  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_bash=ok
-11-28 21:40:09.422  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_bash_exit=3
-11-28 21:40:09.423  4664  4681 I TestRunner: finished: a_bashEchoesAndAnswersInAnXtermTerminal(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:09.425  4664  4681 I TestRunner: started: b_sttySizeFollowsAResize(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:09.467  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_stty=24x80,40x120
-11-28 21:40:09.573  4664  4681 I TestRunner: finished: b_sttySizeFollowsAResize(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:09.575  4664  4681 I TestRunner: started: c_nodesReplAnswers(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:09.710  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_node_prompt_ms=134
-11-28 21:40:09.868  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_node_repl=ok exit=0
-11-28 21:40:09.868  4664  4681 I TestRunner: finished: c_nodesReplAnswers(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:09.869  4664  4681 I TestRunner: started: d_aKeystrokesEchoIsWellInsideTheBudget(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:12.428  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_echo_us=p50=760 p95=1177 max=3785 n=50
-11-28 21:40:12.428  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_echo_p95_under_budget=1
-11-28 21:40:12.534  4664  4681 I TestRunner: finished: d_aKeystrokesEchoIsWellInsideTheBudget(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:12.536  4664  4681 I TestRunner: started: e_aFloodArrivesWholeWithTheMemoryBounded(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:13.205  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_flood=bytes=10485760 batches=41 ms=668 high_water=262144 window=262144 buffer=1048576 heap_growth_kib=389 native_growth_kib=1
-11-28 21:40:13.205  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_flood_whole=1
-11-28 21:40:13.205  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_flood_within_window=1
-11-28 21:40:13.205  4664  4681 I TestRunner: finished: e_aFloodArrivesWholeWithTheMemoryBounded(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:13.207  4664  4681 I TestRunner: started: f_theNinthSessionIsRefused(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:13.259  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_ninth=too_many
-11-28 21:40:13.378  4664  4681 I TestRunner: finished: f_theNinthSessionIsRefused(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:13.379  4664  4681 I TestRunner: started: g_endAllLeavesNoProcess(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:13.449  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all_tree=sleeps=5 with_marker=7
-11-28 21:40:13.566  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all=left=0 ms=115 shell=ended/4 script=ended/3 remaining=0 processes_before=1 processes_after=1
-11-28 21:40:13.566  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all_left=0
-11-28 21:40:13.566  4664  4681 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all_processes_left=0
-11-28 21:40:13.566  4664  4681 I TestRunner: finished: g_endAllLeavesNoProcess(dev.codeforge.app.runtime.TerminalSessionTest)
-11-28 21:40:13.568  4664  4681 I TestRunner: run finished: 54 tests, 0 failed, 0 ignored
+11-29 12:23:18.002  4698  4715 I TestRunner: run started: 58 tests
+11-29 12:23:18.004  4698  4715 I TestRunner: started: dataDirectoryExecutionFollowsTargetSdk(dev.codeforge.app.runtime.ExecModelTest)
+11-29 12:23:18.010  4698  4715 I CodeForgeRuntimeGate: exec-model: targetSdk=36 sdk=26 abi=x86_64
+11-29 12:23:18.010  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_target_sdk=36
+11-29 12:23:18.010  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_device_sdk=26
+11-29 12:23:18.010  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_abi=x86_64
+11-29 12:23:18.010  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_data_exec_expected=allowed
+11-29 12:23:18.013  4698  4715 I CodeForgeRuntimeGate: exec-model: exec audit: 0 executable entries, 0 shipped in the APK, 0 binary executables outside it, 0 scripts outside it (run through the preload) | native libraries: /data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64 | scanned paths: 0 | verdict: publishable at any targetSdk (no binaries outside the APK) | 
+11-29 12:23:18.013  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_audit_outside_apk=0
+11-29 12:23:18.013  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_audit_truncated=false
+11-29 12:23:18.013  4698  4715 I ExecModel: measuring the sealed exec model at targetSdk 36
+11-29 12:23:18.116  4698  4715 I CodeForgeRuntimeGate: exec-model: native library directory -> ok (harness-probe-ok argv0=/data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64/libharnessprobe.so exe=/data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64/libharnessprobe.so ld_preload=(unset) argc=1)
+11-29 12:23:18.116  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_native_exec=ok
+11-29 12:23:18.119  4698  4715 I CodeForgeRuntimeGate: exec-model: app-private storage (legacy target, or Android 26 before the rule) -> ok (harness-probe-ok argv0=/data/user/0/dev.codeforge.app/files/exec-probe-copy.bin exe=/data/data/dev.codeforge.app/files/exec-probe-copy.bin ld_preload=(unset) argc=1)
+11-29 12:23:18.119  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_data_exec=allowed
+11-29 12:23:18.222  4698  4715 I CodeForgeRuntimeGate: exec-model: prefix symlink into the APK -> ok (harness-probe-ok argv0=/data/user/0/dev.codeforge.app/files/runtime-gate/exec-model/rootfs/data/data/com.termux/files/usr/bin/harness-probe exe=/data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64/libharnessprobe.so ld_preload=(unset) argc=1)
+11-29 12:23:18.222  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_prefix_link_exec=ok
+11-29 12:23:18.228  4698  4715 I CodeForgeRuntimeGate: exec-model: shebang translated by the preload -> ok (harness-probe-ok argv0=/data/user/0/dev.codeforge.app/files/runtime-gate/exec-model/rootfs/data/data/com.termux/files/usr/bin/harness-probe exe=/data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64/libharnessprobe.so ld_preload=/data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64/libharness-exec.so argc=2 arg1=/data/user/0/dev.codeforge.app/files/sealed-shebang.sh)
+11-29 12:23:18.228  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_shebang_preload=ok
+11-29 12:23:18.231  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_direct_script=allowed
+11-29 12:23:18.231  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_model_result=pass
+11-29 12:23:18.231  4698  4715 I TestRunner: finished: dataDirectoryExecutionFollowsTargetSdk(dev.codeforge.app.runtime.ExecModelTest)
+11-29 12:23:18.235  4698  4715 I TestRunner: started: a_theServiceStartsWithTheFirstSessionAndStopsAfterTheLast(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:18.240  4698  4698 I CodeForgeRuntime: runtime checking abi=null payload=null problem=null installMs=null warmStartMs=null relinked=null auditing=false outsideApk=null shipped=null auditMs=null
+11-29 12:23:18.247  4698  4698 I CodeForgeRuntime: runtime installing abi=x86_64 payload=3dc2163786c5abef problem=null installMs=null warmStartMs=null relinked=null auditing=false outsideApk=null shipped=null auditMs=null
+11-29 12:23:23.788  4698  4698 I CodeForgeRuntime: runtime ready abi=x86_64 payload=3dc2163786c5abef problem=null installMs=5540 warmStartMs=null relinked=null auditing=true outsideApk=null shipped=null auditMs=null
+11-29 12:23:23.869  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_start_ms=81
+11-29 12:23:23.879  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_started_with_first=1
+11-29 12:23:23.879  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_notifications_allowed_at_first=1
+11-29 12:23:23.971  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_title_two=2 terminal sessions running
+11-29 12:23:24.046  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_title_one=1 terminal session running
+11-29 12:23:24.170  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_stop_ms=0
+11-29 12:23:24.170  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_stopped_after_last=1
+11-29 12:23:24.178  4698  4715 I TestRunner: finished: a_theServiceStartsWithTheFirstSessionAndStopsAfterTheLast(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:24.179  4698  4715 I TestRunner: started: b_endAllFromTheNotificationEndsEveryTree(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:24.546  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all=ms=142 shell=ended/4 script=ended/3 processes_before=1 processes_after=1
+11-29 12:23:24.546  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all_left=0
+11-29 12:23:24.547  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all_processes_left=0
+11-29 12:23:24.547  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_end_all_stopped=1
+11-29 12:23:24.550  4698  4715 I TestRunner: finished: b_endAllFromTheNotificationEndsEveryTree(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:24.553  4698  4715 I TestRunner: started: c_theLimitsAreMeasuredInASession(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:24.555  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_app_fsize=unlimited
+11-29 12:23:24.555  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_app_nproc=14587
+11-29 12:23:24.555  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_app_oom_score_adj=0
+11-29 12:23:24.557  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_uid_tasks=25
+11-29 12:23:24.786  4698  4715 I CodeForgeRuntimeGate: session limits: {fsize_blocks=4194304, fsize_hard_blocks=4194304, nproc=2048, nproc_hard=2048, cpu=unlimited, core=0, oom_score_adj=0, fsize_enforced_exit=153, fsize_enforced_bytes=65536, nproc_started=10, nproc_refused=110}
+11-29 12:23:24.786  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_fsize_bytes=4294967296
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_fsize_hard_bytes=4294967296
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_nproc=2048
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_nproc_hard=2048
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_cpu=unlimited
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_core=0
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_session_oom_score_adj=0
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_oom_score_raised=0
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_headroom=2023
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_safe=1
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_fsize_enforced=1
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_fsize_enforced_detail=exit=153 bytes=65536
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_enforced=1
+11-29 12:23:24.787  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_nproc_enforced_detail=limit=41 started=10 refused=110
+11-29 12:23:24.788  4698  4715 I TestRunner: finished: c_theLimitsAreMeasuredInASession(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:24.804  4698  4715 I TestRunner: started: d_aNewProcessFindsTombstonesInTheLedger(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:24.904  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_ledger_running_tombstone=system
+11-29 12:23:24.908  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE service_ledger_exited_tombstone=exit:7
+11-29 12:23:24.970  4698  4698 I CodeForgeRuntime: runtime ready abi=x86_64 payload=3dc2163786c5abef problem=null installMs=5540 warmStartMs=null relinked=null auditing=false outsideApk=0 shipped=535 auditMs=1181
+11-29 12:23:25.033  4698  4715 I TestRunner: finished: d_aNewProcessFindsTombstonesInTheLedger(dev.codeforge.app.runtime.SessionServiceTest)
+11-29 12:23:25.038  4698  4715 I TestRunner: started: a_eachServerInstallsFromTheApkVerified(dev.codeforge.app.runtime.LanguageServerInstallTest)
+11-29 12:23:25.043  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_servers=pyright:5423,typescript:145
+11-29 12:23:25.824  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_pyright=reused=false files=5423 on_disk=5424 bytes=19457120 ms=682
+11-29 12:23:26.232  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_typescript=reused=false files=145 on_disk=146 bytes=26803017 ms=405
+11-29 12:23:26.233  4698  4715 I TestRunner: finished: a_eachServerInstallsFromTheApkVerified(dev.codeforge.app.runtime.LanguageServerInstallTest)
+11-29 12:23:26.235  4698  4715 I TestRunner: started: b_aLaterStartReusesEachServer(dev.codeforge.app.runtime.LanguageServerInstallTest)
+11-29 12:23:26.239  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_pyright_again=reused=true ms=1
+11-29 12:23:26.240  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_typescript_again=reused=true ms=0
+11-29 12:23:26.240  4698  4715 I TestRunner: finished: b_aLaterStartReusesEachServer(dev.codeforge.app.runtime.LanguageServerInstallTest)
+11-29 12:23:26.243  4698  4715 I TestRunner: started: c_aDamagedArchiveIsRefusedAndTheApksOwnThenInstalls(dev.codeforge.app.runtime.LanguageServerInstallTest)
+11-29 12:23:26.689  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_damaged=damaged
+11-29 12:23:26.689  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_damaged_detail=the pyright server's archive is damaged: invalid entry CRC (expected 0x2953b93 but got 0x1c230260)
+11-29 12:23:27.421  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_install_after_damaged=reused=false files=5423
+11-29 12:23:27.421  4698  4715 I TestRunner: finished: c_aDamagedArchiveIsRefusedAndTheApksOwnThenInstalls(dev.codeforge.app.runtime.LanguageServerInstallTest)
+11-29 12:23:27.705  4698  4715 I TestRunner: started: a_aNodeHostStartsAnswersAndIsCapped(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:23:27.707  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_device_sdk=26
+11-29 12:23:27.707  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_abi=x86_64
+11-29 12:23:27.707  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_candidate_a=node under the sealed runtime, as LspHost starts a language server
+11-29 12:23:33.102  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_start_ms=160
+11-29 12:23:33.102  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_version=v26.13.1
+11-29 12:23:33.102  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_pid=4819
+11-29 12:23:33.103  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_group=4817
+11-29 12:23:33.157  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_roundtrip_us=n=200 p50=239 p95=456 max=1110
+11-29 12:23:33.255  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_roundtrip_64kib_us=n=50 p50=1484 p95=3198 max=7628
+11-29 12:23:33.768  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_memory_idle=pss_kib=52469 rss_kib=56268 processes=2
+11-29 12:23:34.278  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_memory_holding_16mib=pss_kib=52469 rss_kib=56268 processes=2
+11-29 12:24:34.323  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_heap_cap_mb=64
+11-29 12:24:34.323  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_beyond_cap_reply={"heldMib":528}
+11-29 12:24:34.323  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_beyond_cap_status=reason=null exit=null signal=null
+11-29 12:25:04.359  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_beyond_cap_group_left=2
+11-29 12:25:04.359  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_beyond_cap_app_alive=1
+11-29 12:25:04.462  4698  4715 E TestRunner: failed: a_aNodeHostStartsAnswersAndIsCapped(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:04.462  4698  4715 E TestRunner: ----- begin exception -----
+11-29 12:25:04.462  4698  4715 E TestRunner: java.lang.AssertionError: an extension that passed its heap cap left its process group behind
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.Assert.fail(Assert.java:88)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:41)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at dev.codeforge.app.extensions.ExtensionHostTest.a_aNodeHostStartsAnswersAndIsCapped(ExtensionHostTest.kt:149)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:56)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:395)
+11-29 12:25:04.462  4698  4715 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2074)
+11-29 12:25:04.462  4698  4715 E TestRunner: ----- end exception -----
+11-29 12:25:04.462  4698  4715 I TestRunner: finished: a_aNodeHostStartsAnswersAndIsCapped(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:04.464  4698  4715 I TestRunner: started: b_aNodeHostThatDiesOrRunsAwayIsContained(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:04.659  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_killed_status=reason=signaled exit=null signal=9
+11-29 12:25:04.660  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_killed_group_left=0
+11-29 12:25:04.661  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_killed_app_alive=1
+11-29 12:25:07.813  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_runaway_answers=no
+11-29 12:25:07.866  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_runaway_stopped_ms=53
+11-29 12:25:07.867  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_node_runaway_group_left=0
+11-29 12:25:07.867  4698  4715 I TestRunner: finished: b_aNodeHostThatDiesOrRunsAwayIsContained(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:07.869  4698  4715 I TestRunner: started: c_twoWebViewPagesAndTheirRenderer(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:07.870  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_candidate_b=a hidden WebView page, as the editor and the terminal run
+11-29 12:25:08.138  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_available=yes
+11-29 12:25:08.138  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_start_ms=223
+11-29 12:25:08.138  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_second_start_ms=45
+11-29 12:25:08.234  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_roundtrip_us=n=200 p50=366 p95=615 max=15015
+11-29 12:25:08.262  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_app_pss_kib=73722
+11-29 12:25:08.262  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_renderer_pss=unreadable_from_app_uid
+11-29 12:25:08.262  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_renderer_shared=unsupported_before_api_29
+11-29 12:25:08.263  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_webview_renderer_crash=unsupported_before_api_29
+11-29 12:25:08.264  4698  4715 I TestRunner: finished: c_twoWebViewPagesAndTheirRenderer(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:08.272  4698  4715 I TestRunner: started: d_theFloorOfAnInProcessEngineAndItsPrice(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:08.274  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_candidate_c=an interpreter in the app's process (QuickJS); not built, its floor measured
+11-29 12:25:08.291  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_inprocess_floor_roundtrip_us=n=200 p50=74 p95=150 max=491
+11-29 12:25:08.291  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_inprocess_floor_start_ms=0
+11-29 12:25:08.291  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_inprocess_isolation=none: the app's heap, the app's threads, the app's crash
+11-29 12:25:11.294  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_inprocess_runaway_survives_interrupt=true
+11-29 12:25:11.295  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_inprocess_runaway_cooperative_stop_ms=0
+11-29 12:25:11.295  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE ext_inprocess_runaway_spins=269009946
+11-29 12:25:11.295  4698  4715 I TestRunner: finished: d_theFloorOfAnInProcessEngineAndItsPrice(dev.codeforge.app.extensions.ExtensionHostTest)
+11-29 12:25:11.706  4698  4715 I TestRunner: started: a_shellAndToolsRunFromTheApkPayload(dev.codeforge.app.runtime.SealedShellTest)
+11-29 12:25:11.709  4698  4715 I CodeForgeRuntimeGate: sealed-shell: payload abi=x86_64 targetSdk=36 sdk=26
+11-29 12:25:11.709  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_abi=x86_64
+11-29 12:25:11.709  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_target_sdk=36
+11-29 12:25:11.709  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_device_sdk=26
+11-29 12:25:16.901  4698  4715 I CodeForgeRuntimeGate: sealed-shell: sealed payload: 13894 data files (274844694 bytes, 13894 verified), 1169 data links, 535 executables from the APK, in 5191 ms
+11-29 12:25:16.901  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_ms=5191
+11-29 12:25:16.901  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_files=13894
+11-29 12:25:16.901  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_verified=13894
+11-29 12:25:16.901  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_install_executables=535
+11-29 12:25:16.901  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bin/bash -> /data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64/libbash.so
+11-29 12:25:16.916  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bash -> exit 0 : SEALED-SHELL-OK | version=5.3.9(1)-release | prefix=/data/user/0/dev.codeforge.app/files/runtime-gate/sealed-shell/rootfs/data/data/com.termux/files/usr | path=/data/user/0/dev.codeforge.app/files/runtime-gate/sealed-shell/rootfs/data/data/com.termux/files/usr/bin:/system/bin | /data/user/0/dev.codeforge.app/files/runtime-gate/sealed-shell/rootfs/data/data/com.termux/files/usr/bin/sed | exit-ok |
+11-29 12:25:16.916  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_bash=ok
+11-29 12:25:16.916  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_bash_version=5.3.9(1)-release
+11-29 12:25:16.930  4698  4715 I CodeForgeRuntimeGate: sealed-shell: sed -> exit 0 : A1 | A2 |
+11-29 12:25:16.930  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_sed=ok
+11-29 12:25:16.941  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bin/git -> exit 0 : git version 2.56.1
+11-29 12:25:16.941  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_git=git version 2.56.1
+11-29 12:25:17.162  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bin/python -> exit 0 : py-ssl OpenSSL 3.6.5 29 Sep 2026
+11-29 12:25:17.163  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_python=py-ssl OpenSSL 3.6.5 29 Sep 2026
+11-29 12:25:17.180  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bin/node -> exit 0 : v26.13.1
+11-29 12:25:17.180  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_node=v26.13.1
+11-29 12:25:17.192  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bin/perl -> exit 0 : v5.44.0
+11-29 12:25:17.192  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_perl=v5.44.0
+11-29 12:25:17.206  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bin/ruby -> exit 0 : ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x86_64-linux-android]
+11-29 12:25:17.206  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_ruby=ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [x86_64-l
+11-29 12:25:17.216  4698  4715 I CodeForgeRuntimeGate: sealed-shell: bin/rg -> exit 0 : ripgrep 15.2.0  features:+pcre2 simd(compile):+SSE2,+SSSE3,-AVX2 simd(runtime):+SSE2,+SSSE3,-AVX2  PCRE2 10.45 is available (JIT is availabl
+11-29 12:25:17.216  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_rg=ripgrep 15.2.0  features:+pcre2 simd(compile):+SSE2,+SSSE3,-
+11-29 12:25:17.563  4698  4715 I CodeForgeRuntimeGate: sealed-shell: exec audit: 559 executable entries, 535 shipped in the APK, 0 binary executables outside it, 24 scripts outside it (run through the preload) | native libraries: /data/app/dev.codeforge.app-537u_awzXKyEt4yBrDxPbQ==/lib/x86_64 | scanned paths: 7651 | verdict: publishable at any targetSdk (no binaries outside the APK) | 
+11-29 12:25:17.563  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_outside_apk=0
+11-29 12:25:17.563  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_shipped=535
+11-29 12:25:17.563  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_scanned=7651
+11-29 12:25:17.563  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_truncated=false
+11-29 12:25:17.563  4698  4715 I CodeForgeRuntimeGate: sealed-shell: 24 scripts in the payload run through the interpreter layer
+11-29 12:25:17.563  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_audit_scripts=24
+11-29 12:25:17.563  4698  4715 I TestRunner: finished: a_shellAndToolsRunFromTheApkPayload(dev.codeforge.app.runtime.SealedShellTest)
+11-29 12:25:17.566  4698  4715 I TestRunner: started: b_startupInstallsOnceAndDpkgAgrees(dev.codeforge.app.runtime.SealedShellTest)
+11-29 12:25:17.568  4698  4715 I CodeForgeRuntimeGate: sealed-shell: first startup -> ready installMs=5540 warmStartMs=null audit=0
+11-29 12:25:17.568  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_state=ready
+11-29 12:25:17.568  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_install_ms=5540
+11-29 12:25:17.568  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_ms=0
+11-29 12:25:17.568  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_first_start_audit_outside_apk=0
+11-29 12:25:17.919  4698  4715 I CodeForgeRuntimeGate: sealed-shell: second startup took 24 ms (no re-extract)
+11-29 12:25:17.919  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_ms=24
+11-29 12:25:17.920  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_warm_ms=21
+11-29 12:25:17.920  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_relinked=0
+11-29 12:25:17.920  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_second_start_audit_outside_apk=0
+11-29 12:25:17.920  4698  4715 I CodeForgeRuntimeGate: sealed-shell: dpkg records the shipped packages as installed
+11-29 12:25:17.920  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE sealed_shell_dpkg=ok
+11-29 12:25:17.920  4698  4715 I TestRunner: finished: b_startupInstallsOnceAndDpkgAgrees(dev.codeforge.app.runtime.SealedShellTest)
+11-29 12:25:17.925  4698  4715 I TestRunner: started: a_localWorkLeavesExactlyTheStateExpected(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:23.574  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_version=git version 2.56.1
+11-29 12:25:24.193  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_local_status_ms=n=20 p50=10 p95=11 max=11
+11-29 12:25:24.193  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_local=ok ms=6266
+11-29 12:25:24.193  4698  4715 I TestRunner: finished: a_localWorkLeavesExactlyTheStateExpected(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:24.195  4698  4715 I TestRunner: started: b_aConflictIsListedThenResolved(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:24.453  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_conflict=listed=1 markers=1 resolved=1 parents=2 merge_ms=18
+11-29 12:25:24.453  4698  4715 I TestRunner: finished: b_aConflictIsListedThenResolved(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:24.455  4698  4715 I TestRunner: started: c_aRemoteWithAPasswordGetsItFromTheCredentialHelperOnly(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:25.240  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_clone=ok ms=169
+11-29 12:25:25.553  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_push=ok ms=115
+11-29 12:25:25.676  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_pull=ok ms=111
+11-29 12:25:25.734  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_wrong_password=refused erased=1 ms=58
+11-29 12:25:25.783  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_no_credential=refused ms=48 detail=fatal: could not read Username for 'http://127.0.0.1:40723': No such device or address
+11-29 12:25:25.798  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_secret_in_files=0
+11-29 12:25:25.802  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_remote_server=ended=ended leftovers=1
+11-29 12:25:25.802  4698  4715 I TestRunner: finished: c_aRemoteWithAPasswordGetsItFromTheCredentialHelperOnly(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:25.804  4698  4715 I TestRunner: started: d_httpsToARealHostIsRecorded(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:26.006  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_https_ls_remote=ok exit=0 failure=null ms=201 detail=
+11-29 12:25:26.210  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_https_clone=ok exit=0 failure=null ms=203 detail= files=2
+11-29 12:25:26.211  4698  4715 I TestRunner: finished: d_httpsToARealHostIsRecorded(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:26.212  4698  4715 I TestRunner: started: e_sshIsProbedAndRecorded(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:26.226  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_version=OpenSSH_10.6p2, OpenSSL 3.6.5 29 Sep 2026
+11-29 12:25:26.808  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_keygen=exit=0 read_back=true
+11-29 12:25:27.048  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_github=handshake=ok exit=255 ms=211 host_key_matches=true detail=git@github.com: Permission denied (publickey).
+11-29 12:25:27.319  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_local_clone=failed exit=128 failure=null ms=91 detail=and the repository exists. files=0
+11-29 12:25:27.322  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_ssh_local_sshd=ended=ended log=Connection closed by invalid user u0_a77 127.0.0.1 port 54934 [preauth]
+11-29 12:25:27.323  4698  4715 I TestRunner: finished: e_sshIsProbedAndRecorded(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:27.324  4698  4715 I TestRunner: started: f_aRepositoryOfTenThousandFiles(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:28.614  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_large=files=10000 written_ms=659 untracked_status_ms=41 untracked_status_bytes=160000 add_ms=445 commit_ms=90
+11-29 12:25:29.628  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_status_first_ms=22
+11-29 12:25:29.629  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_status_ms=n=20 p50=24 p95=36 max=36
+11-29 12:25:29.629  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_status_no_locks_ms=n=20 p50=23 p95=27 max=27
+11-29 12:25:29.816  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_changes=status_ms=27 add_ms=50 commit_ms=51 log_ms=22 diff_stat_ms=18
+11-29 12:25:29.848  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_large_objects=loose=10704 packs=0 pack_kib=0
+11-29 12:25:30.209  4698  4715 I TestRunner: finished: f_aRepositoryOfTenThousandFiles(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:30.211  4698  4715 I TestRunner: started: g_aRepositoryOfFiftyThousandFiles(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:33.748  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large=files=50000 import_ms=944 checkout_ms=2191
+11-29 12:25:36.812  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_status_first_ms=304
+11-29 12:25:36.813  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_status_ms=n=20 p50=67 p95=95 max=95
+11-29 12:25:36.813  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_status_no_locks_ms=n=20 p50=66 p95=97 max=97
+11-29 12:25:37.156  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_changes=status_ms=64 add_ms=98 commit_ms=114 log_ms=13 diff_stat_ms=20
+11-29 12:25:37.176  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE git_very_large_objects=loose=202 packs=1 pack_kib=4270
+11-29 12:25:38.139  4698  4715 I TestRunner: finished: g_aRepositoryOfFiftyThousandFiles(dev.codeforge.app.runtime.GitTest)
+11-29 12:25:38.643  4698  4715 I TestRunner: started: a_theStoreSealsWithTheKeystore(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:44.106  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_store=ok put_ms=127 find_ms=91
+11-29 12:25:44.106  4698  4715 I TestRunner: finished: a_theStoreSealsWithTheKeystore(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:44.108  4698  4715 I TestRunner: started: b_cloneAsksOnceRemembersThenPushFetchAndPullUseTheStore(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:45.179  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_clone_asked=ok ms=155
+11-29 12:25:45.308  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_clone_stored=ok ms=128
+11-29 12:25:45.671  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_push_fetch_pull=ok push_ms=102 fetch_ms=102 pull_ms=88
+11-29 12:25:45.679  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_secret_in_files=0
+11-29 12:25:45.682  4698  4715 I TestRunner: finished: b_cloneAsksOnceRemembersThenPushFetchAndPullUseTheStore(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:45.684  4698  4715 I TestRunner: started: c_aRefusedTokenIsErasedAStopLeavesNothingAndSecretsInUrlsAreRefused(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:45.937  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_wrong_token=refused erased=1 ms=57
+11-29 12:25:45.982  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_stop_while_asked=ok ms=43
+11-29 12:25:45.982  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_refusals=ok
+11-29 12:25:45.985  4698  4715 I TestRunner: finished: c_aRefusedTokenIsErasedAStopLeavesNothingAndSecretsInUrlsAreRefused(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:45.986  4698  4715 I TestRunner: started: d_anSshKeyIsMadeAndGitHubIsAskedAbout(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:46.321  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_ssh_key=ok made_ms=170
+11-29 12:25:46.525  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE gitremote_github_ssh=exit=128 failure=null ms=203 host_key_asked=true fingerprint_ok=true publickey_refused=false detail=and the repository exists.
+11-29 12:25:46.526  4698  4715 I TestRunner: finished: d_anSshKeyIsMadeAndGitHubIsAskedAbout(dev.codeforge.app.git.GitRemoteTest)
+11-29 12:25:46.962  4698  4715 I TestRunner: started: a_eachOperationRunsWithTheFixedSettings(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:52.529  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_operations=ok ms=5565
+11-29 12:25:52.530  4698  4715 I TestRunner: finished: a_eachOperationRunsWithTheFixedSettings(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:52.532  4698  4715 I TestRunner: started: b_aConflictIsReportedAsGitSaysIt(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:52.780  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_conflict=ok merge_ms=21
+11-29 12:25:52.780  4698  4715 I TestRunner: finished: b_aConflictIsReportedAsGitSaysIt(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:52.781  4698  4715 I TestRunner: started: c_whatIsRefusedAndWhereGitLooks(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:53.013  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_refusals=ok
+11-29 12:25:53.013  4698  4715 I TestRunner: finished: c_whatIsRefusedAndWhereGitLooks(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:53.015  4698  4715 I TestRunner: started: d_oneChangeAtATimePerRepository(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:53.194  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_busy=ok add_ms=41
+11-29 12:25:53.194  4698  4715 I TestRunner: finished: d_oneChangeAtATimePerRepository(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:53.197  4698  4715 I TestRunner: started: e_aStopAndTheCap(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:53.316  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_stop=ok stopped_ms=3 capped_ms=11 cap=git_done_first
+11-29 12:25:53.317  4698  4715 I TestRunner: finished: e_aStopAndTheCap(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:53.319  4698  4715 I TestRunner: started: f_tenThousandFiles(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:53.880  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_write_ms=474
+11-29 12:25:53.905  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_untracked_status_ms=23
+11-29 12:25:53.905  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_untracked_status_chars=140000
+11-29 12:25:54.306  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_add_ms=400
+11-29 12:25:55.246  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_commit_ms=939
+11-29 12:25:55.817  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k_status_ms=p50=23 p95=46 max=64
+11-29 12:25:55.818  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE githost_10k=ok
+11-29 12:25:55.818  4698  4715 I TestRunner: finished: f_tenThousandFiles(dev.codeforge.app.git.GitHostTest)
+11-29 12:25:56.468  4698  4715 I TestRunner: started: a_theToolsAreTheirPinnedVersions(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:02.165  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tools_ms=466
+11-29 12:26:02.166  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_node=26.13.1/ok pinned=26.13.1 ms=151 detail=26.13.1 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/node_modules/npm/package.json
+11-29 12:26:02.166  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_python=3.14.10/ok pinned=3.14.10 ms=213 detail=3.14.10 OpenSSL 3.6.5 29 Sep 2026
+11-29 12:26:02.166  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_git=2.56.1/ok pinned=2.56.1 ms=10 detail=git version 2.56.1
+11-29 12:26:02.166  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_bash=5.3.9/ok pinned=5.3.9 ms=9 detail=5.3.9(1)-release
+11-29 12:26:02.166  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_perl=5.44.0/ok pinned=5.44.0-1 ms=17 detail=5.44.0 3
+11-29 12:26:02.166  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_ruby=4.0.9/ok pinned=4.0.9 ms=53 detail=4.0.9 /data/data/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/gems/4.0.0
+11-29 12:26:02.166  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tool_rg=15.2.0/ok pinned=15.2.0 ms=9 detail=ripgrep 15.2.0
+11-29 12:26:02.166  4698  4715 I TestRunner: finished: a_theToolsAreTheirPinnedVersions(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:02.168  4698  4715 I TestRunner: started: b_theEnvironmentIsTheRuntimesOwnAndNothingElse(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_environment_names=ANDROID_DATA,ANDROID_ROOT,GEM_HOME,GIT_EXEC_PATH,GIT_TEMPLATE_DIR,HOME,LANG,LC_ALL,LD_LIBRARY_PATH,LD_PRELOAD,NODE_PATH,NPM_CONFIG_UPDATE_NOTIFIER,PATH,PERL5LIB,PREFIX,PWD,PYTHONHOME,RUBYLIB,SHELL,SSL_CERT_FILE,TERM,TERMUX_APP__DATA_DIR,TERMUX__PREFIX,TERMUX__ROOTFS,TMPDIR,XDG_CACHE_HOME,XDG_CONFIG_HOME,XDG_DATA_HOME,XDG_STATE_HOME
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_pythonhome=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_gem_home=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/gems/4.0.0
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_node_path=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/node_modules
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_git_exec_path=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/libexec/git-core
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_git_template_dir=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/share/git-core/templates
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_rubylib=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/4.0.0:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/ruby/4.0.0/x86_64-linux-android
+11-29 12:26:02.183  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_perl5lib=/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0/x86_64-android:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/site_perl/5.44.0:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/5.44.0/x86_64-android:/data/user/0/dev.codeforge.app/files/runtime-gate/commands/rootfs/data/data/com.termux/files/usr/lib/perl5/5.44.0
+11-29 12:26:02.183  4698  4715 I TestRunner: finished: b_theEnvironmentIsTheRuntimesOwnAndNothingElse(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:02.185  4698  4715 I TestRunner: started: c_aScriptWithTermuxsOfficialShebangRunsThroughThePreload(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:02.473  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_npm_version=12.2.2 exit=0 failure=null ms=286
+11-29 12:26:02.473  4698  4715 I TestRunner: finished: c_aScriptWithTermuxsOfficialShebangRunsThroughThePreload(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:02.474  4698  4715 I TestRunner: started: d_resultsAreTyped(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:02.503  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_cap=kept=1024 bytes=300000 truncated=true
+11-29 12:26:03.020  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_timeout=failure=timed_out ms=505 ended=1
+11-29 12:26:03.020  4698  4715 I TestRunner: finished: d_resultsAreTyped(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:03.022  4698  4715 I TestRunner: started: e_endingASessionLeavesNoChild(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:03.085  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_tree=sleeps=5 with_marker=6 group=9131 in_group=5 setsid=true
+11-29 12:26:03.188  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_end=failure=ended ended=5 remaining=0 ms=100 left=0 in_group=0 processes_before=1 processes_after=1
+11-29 12:26:03.188  4698  4715 I TestRunner: finished: e_endingASessionLeavesNoChild(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:03.190  4698  4715 I TestRunner: started: f_aTimeLimitAndAnExitEndTheirTreesToo(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:04.210  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_timeout_tree=ended=3 left=0
+11-29 12:26:04.210  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_exit_tree=exit=0 ended=1 left=0
+11-29 12:26:04.210  4698  4715 I TestRunner: finished: f_aTimeLimitAndAnExitEndTheirTreesToo(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:04.212  4698  4715 I TestRunner: started: g_whetherNodeLoadsAnAddonFromTheAppsStorage(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:04.364  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_addon_from_storage=loaded
+11-29 12:26:04.364  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_addon_from_storage_expected=loaded
+11-29 12:26:04.364  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE commands_addon_from_storage_detail=exit=0 sdk=26 ms=150 loaded Module did not self-register: '/data/user/0/dev.codeforge.app/files/runtime-gate/commands/home/cf-addon-probe.node'.
+11-29 12:26:04.364  4698  4715 I TestRunner: finished: g_whetherNodeLoadsAnAddonFromTheAppsStorage(dev.codeforge.app.runtime.RuntimeCommandsTest)
+11-29 12:26:04.371  4698  4715 I TestRunner: started: a_pyrightPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:09.727  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_servers=pyright@1.1.414,typescript@6.0.3,typescript-language-server@6.1.0
+11-29 12:26:09.727  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_device_sdk=26
+11-29 12:26:09.727  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_abi=x86_64
+11-29 12:26:10.305  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_install=reused=false files=5423 ms=577
+11-29 12:26:10.798  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_initialize_ms=492
+11-29 12:26:10.799  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_server=unnamed
+11-29 12:26:10.799  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_sync=2
+11-29 12:26:11.605  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_first_diagnostics_ms=806
+11-29 12:26:11.606  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_diagnostics=count=1 errors=1 error="undefined_thing" is not defined
+11-29 12:26:11.606  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_import_pip=resolved
+11-29 12:26:13.616  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_memory_idle=pss_kib=119329 rss_kib=123288 processes=2
+11-29 12:26:13.650  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_cold=ms=33 items=25 member=true
+11-29 12:26:13.762  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_repeat_us=n=50 p50=1677 p95=6238 max=7981
+11-29 12:26:14.548  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_edit_us=n=50 p50=12714 p95=27229 max=57982
+11-29 12:26:14.549  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_completion_edit_p95_under_budget=1
+11-29 12:26:14.558  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_memory_after=pss_kib=173229 rss_kib=176884 processes=2
+11-29 12:26:14.561  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_definition=ok=true ms=2 targets=1
+11-29 12:26:14.567  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_rename=files=2 ms=3 prepare_ms=2
+11-29 12:26:14.849  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_cleared_ms=280
+11-29 12:26:14.863  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_shutdown=end=exited exit=0 ms=13 messages=121 sent=162 largest_message=6341 log_messages=11
+11-29 12:26:14.864  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_left=group_found=true processes=0
+11-29 12:26:14.865  4698  4715 I TestRunner: finished: a_pyrightPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:14.867  4698  4715 I TestRunner: started: b_typescriptPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:15.323  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_install=reused=false files=145 ms=455
+11-29 12:26:16.110  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_initialize_ms=786
+11-29 12:26:16.111  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_server=unnamed
+11-29 12:26:16.111  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_sync=2
+11-29 12:26:17.828  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_first_diagnostics_ms=1716
+11-29 12:26:17.828  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_diagnostics=count=1 errors=1 error=Type 'string' is not assignable to type 'number'.
+11-29 12:26:19.844  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_memory_idle=pss_kib=201036 rss_kib=240296 processes=3
+11-29 12:26:19.900  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_cold=ms=55 items=2 member=true
+11-29 12:26:20.008  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_repeat_us=n=50 p50=1953 p95=4219 max=4540
+11-29 12:26:20.408  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_edit_us=n=50 p50=6019 p95=19468 max=33892
+11-29 12:26:20.409  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_completion_edit_p95_under_budget=1
+11-29 12:26:20.424  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_memory_after=pss_kib=242560 rss_kib=282036 processes=3
+11-29 12:26:20.440  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_definition=ok=true ms=15 targets=2
+11-29 12:26:20.455  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_rename=files=2 ms=3 prepare_ms=10
+11-29 12:26:20.820  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_cleared_ms=364
+11-29 12:26:20.829  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_shutdown=end=exited exit=0 ms=9 messages=115 sent=162 largest_message=1613 log_messages=1
+11-29 12:26:20.831  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_left=group_found=true processes=0
+11-29 12:26:20.831  4698  4715 I TestRunner: finished: b_typescriptPassesTheSmokeSuite(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:20.832  4698  4715 I TestRunner: started: c_pyrightOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:20.834  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_install=reused=true files=5423 ms=0
+11-29 12:26:20.837  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_files=202
+11-29 12:26:21.331  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_initialize_ms=488
+11-29 12:26:21.332  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_server=unnamed
+11-29 12:26:21.332  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_sync=2
+11-29 12:26:22.303  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_first_diagnostics_ms=971
+11-29 12:26:22.304  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_diagnostics=count=1 errors=1 error="not_defined_anywhere" is not defined
+11-29 12:26:24.313  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_memory_idle=pss_kib=156649 rss_kib=160480 processes=2
+11-29 12:26:24.349  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_cold=ms=34 items=26 member=true
+11-29 12:26:24.429  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_repeat_us=n=50 p50=1277 p95=2606 max=5561
+11-29 12:26:25.545  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_edit_us=n=50 p50=16622 p95=54728 max=61041
+11-29 12:26:25.545  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_completion_edit_p95_under_budget=1
+11-29 12:26:25.555  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_memory_after=pss_kib=209813 rss_kib=213672 processes=2
+11-29 12:26:25.572  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_shutdown=end=exited exit=0 ms=17 messages=117 sent=158 largest_message=6931 log_messages=11
+11-29 12:26:25.573  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_project_left=group_found=true processes=0
+11-29 12:26:25.574  4698  4715 I TestRunner: finished: c_pyrightOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:25.576  4698  4715 I TestRunner: started: d_typescriptOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:25.578  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_install=reused=true files=145 ms=0
+11-29 12:26:25.580  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_files=202
+11-29 12:26:25.925  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_initialize_ms=337
+11-29 12:26:25.925  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_server=unnamed
+11-29 12:26:25.925  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_sync=2
+11-29 12:26:27.770  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_first_diagnostics_ms=1845
+11-29 12:26:27.771  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_diagnostics=count=199 errors=1 error=Type 'string' is not assignable to type 'number'.
+11-29 12:26:29.784  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_memory_idle=pss_kib=216297 rss_kib=256120 processes=3
+11-29 12:26:29.830  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_cold=ms=45 items=3 member=true
+11-29 12:26:29.926  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_repeat_us=n=50 p50=1677 p95=3298 max=4220
+11-29 12:26:30.586  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_edit_us=n=50 p50=9712 p95=29394 max=37908
+11-29 12:26:30.586  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_completion_edit_p95_under_budget=1
+11-29 12:26:30.608  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_memory_after=pss_kib=258969 rss_kib=302440 processes=3
+11-29 12:26:30.628  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_shutdown=end=exited exit=0 ms=20 messages=111 sent=158 largest_message=37986 log_messages=1
+11-29 12:26:30.630  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_typescript_project_left=group_found=true processes=0
+11-29 12:26:30.630  4698  4715 I TestRunner: finished: d_typescriptOnAGeneratedProject(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:30.632  4698  4715 I TestRunner: started: e_aServerKilledWithSigkillIsReportedAndItsTreeIsGone(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:31.103  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_second_pyright=already_running running=true
+11-29 12:26:31.108  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_crash=signaled:9
+11-29 12:26:31.108  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_crash_detail=ms=5 stderr_bytes=0 leftovers=0 remaining=0
+11-29 12:26:31.109  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_crash_left=0
+11-29 12:26:31.109  4698  4715 I TestRunner: finished: e_aServerKilledWithSigkillIsReportedAndItsTreeIsGone(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:31.111  4698  4715 I TestRunner: started: f_pyrightsCompletionStagesWithAndWithoutTheHeapCap(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:31.113  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_pyright_install=reused=true files=5423 ms=0
+11-29 12:26:31.170  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_node_options=--max-old-space-size=256
+11-29 12:26:33.155  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_edit_us=n=50 p50=13585 p95=32938 max=61845
+11-29 12:26:33.156  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_queue_us=n=50 p50=65 p95=176 max=196
+11-29 12:26:33.156  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_server_us=n=50 p50=12801 p95=31178 max=58604
+11-29 12:26:33.156  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_delivery_us=n=50 p50=158 p95=972 max=3004
+11-29 12:26:33.165  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped1_memory_after=pss_kib=166871 rss_kib=170776 processes=2
+11-29 12:26:33.236  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_node_options=none
+11-29 12:26:34.991  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_edit_us=n=50 p50=10374 p95=22224 max=95679
+11-29 12:26:34.991  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_queue_us=n=50 p50=44 p95=109 max=117
+11-29 12:26:34.991  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_server_us=n=50 p50=9726 p95=21831 max=95275
+11-29 12:26:34.991  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_delivery_us=n=50 p50=77 p95=137 max=3297
+11-29 12:26:35.003  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped1_memory_after=pss_kib=172489 rss_kib=176392 processes=2
+11-29 12:26:35.075  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_node_options=--max-old-space-size=256
+11-29 12:26:36.962  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_edit_us=n=50 p50=9840 p95=41301 max=66263
+11-29 12:26:36.962  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_queue_us=n=50 p50=43 p95=99 max=721
+11-29 12:26:36.962  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_server_us=n=50 p50=9466 p95=29736 max=65562
+11-29 12:26:36.962  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_delivery_us=n=50 p50=80 p95=201 max=27287
+11-29 12:26:36.973  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_capped2_memory_after=pss_kib=167975 rss_kib=171596 processes=2
+11-29 12:26:37.042  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_node_options=none
+11-29 12:26:38.803  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_edit_us=n=50 p50=11661 p95=21625 max=26389
+11-29 12:26:38.803  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_queue_us=n=50 p50=47 p95=178 max=272
+11-29 12:26:38.803  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_server_us=n=50 p50=11142 p95=21051 max=25554
+11-29 12:26:38.803  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_delivery_us=n=50 p50=90 p95=239 max=2895
+11-29 12:26:38.813  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE lsp_stages_uncapped2_memory_after=pss_kib=166541 rss_kib=170512 processes=2
+11-29 12:26:38.829  4698  4715 I TestRunner: finished: f_pyrightsCompletionStagesWithAndWithoutTheHeapCap(dev.codeforge.app.runtime.LanguageServerTest)
+11-29 12:26:39.412  4698  4715 I TestRunner: started: a_theApkCarriesThePayloadAndThePreload(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:39.413  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE abi=x86_64
+11-29 12:26:39.414  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE payload=3dc2163786c5abef
+11-29 12:26:39.414  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE apk_bytes=216815827
+11-29 12:26:39.415  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE exec_manifest_entries=535
+11-29 12:26:39.415  4698  4715 I TestRunner: finished: a_theApkCarriesThePayloadAndThePreload(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:39.417  4698  4715 I TestRunner: started: b_aFirstInstallVerifiesEveryFileAndAuditsClean(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:44.597  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_ms=5179
+11-29 12:26:44.597  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_files=13894
+11-29 12:26:44.597  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_verified=13894
+11-29 12:26:44.597  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_bytes=274844694
+11-29 12:26:44.597  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_executables=535
+11-29 12:26:44.597  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE first_install_links=1169
+11-29 12:26:44.929  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE audit_outside_apk=0
+11-29 12:26:44.929  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE audit_outside_scripts=24
+11-29 12:26:44.929  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE audit_shipped=535
+11-29 12:26:44.929  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE audit_scanned=7611
+11-29 12:26:44.929  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE audit_truncated=false
+11-29 12:26:44.929  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE audit_ms=331
+11-29 12:26:45.352  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE prefix_bytes=274844694
+11-29 12:26:45.352  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE prefix_files=13894
+11-29 12:26:45.352  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE native_library_bytes=139995440
+11-29 12:26:45.352  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE installed_total_bytes=631655961
+11-29 12:26:45.352  4698  4715 I TestRunner: finished: b_aFirstInstallVerifiesEveryFileAndAuditsClean(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:45.354  4698  4715 I TestRunner: started: c_aWarmStartSkipsTheExtraction(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:45.451  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE warm_start_ms_samples=21,19,19,18,18
+11-29 12:26:45.451  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE warm_start_ms_median=19
+11-29 12:26:45.451  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE warm_start_budget_ms=100
+11-29 12:26:45.775  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE warm_audit_outside_apk=0
+11-29 12:26:45.775  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE warm_audit_ms=323
+11-29 12:26:45.775  4698  4715 I TestRunner: finished: c_aWarmStartSkipsTheExtraction(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:45.777  4698  4715 I TestRunner: started: d_aLinkThatPointsElsewhereIsRepointed(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:45.800  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE relinked_after_move=1
+11-29 12:26:45.800  4698  4715 I TestRunner: finished: d_aLinkThatPointsElsewhereIsRepointed(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:45.801  4698  4715 I TestRunner: started: e_aFlippedByteFailsTypedAndIsNeverMarkedInstalled(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:47.979  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE flipped_byte_offset=33554432
+11-29 12:26:47.979  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE flipped_byte_problem=corrupt
+11-29 12:26:47.980  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE flipped_byte_detail=the payload archive is damaged: invalid entry size (expected 5822696 but got 5822723 bytes)
+11-29 12:26:48.033  4698  4715 I TestRunner: finished: e_aFlippedByteFailsTypedAndIsNeverMarkedInstalled(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:48.034  4698  4715 I TestRunner: started: f_aFileThatDiffersFromItsManifestFailsTyped(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:53.136  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE digest_problem=corrupt
+11-29 12:26:53.136  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE digest_detail=digest differs: bin/am
+11-29 12:26:53.534  4698  4715 I TestRunner: finished: f_aFileThatDiffersFromItsManifestFailsTyped(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:53.535  4698  4715 I TestRunner: started: g_theKernelReadsAManifestStreamOnEveryApiLevel(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:53.536  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE kernel_manifest_stream=read 1 sdk=26
+11-29 12:26:53.536  4698  4715 I TestRunner: finished: g_theKernelReadsAManifestStreamOnEveryApiLevel(dev.codeforge.app.runtime.RuntimeInstallTest)
+11-29 12:26:53.538  4698  4715 I TestRunner: started: a_bashEchoesAndAnswersInAnXtermTerminal(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:26:58.979  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_first_answer_ms=15
+11-29 12:26:58.995  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_bash=ok
+11-29 12:26:59.116  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_bash_exit=3
+11-29 12:26:59.117  4698  4715 I TestRunner: finished: a_bashEchoesAndAnswersInAnXtermTerminal(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:26:59.119  4698  4715 I TestRunner: started: b_sttySizeFollowsAResize(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:26:59.159  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_stty=24x80,40x120
+11-29 12:26:59.265  4698  4715 I TestRunner: finished: b_sttySizeFollowsAResize(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:26:59.267  4698  4715 I TestRunner: started: c_nodesReplAnswers(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:26:59.443  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_node_prompt_ms=175
+11-29 12:26:59.516  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_node_repl=ok exit=0
+11-29 12:26:59.516  4698  4715 I TestRunner: finished: c_nodesReplAnswers(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:26:59.518  4698  4715 I TestRunner: started: d_aKeystrokesEchoIsWellInsideTheBudget(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:02.058  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_echo_us=p50=335 p95=828 max=1059 n=50
+11-29 12:27:02.058  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_echo_p95_under_budget=1
+11-29 12:27:02.161  4698  4715 I TestRunner: finished: d_aKeystrokesEchoIsWellInsideTheBudget(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:02.162  4698  4715 I TestRunner: started: e_aFloodArrivesWholeWithTheMemoryBounded(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:02.855  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_flood=bytes=10485760 batches=41 ms=692 high_water=262144 window=262144 buffer=1048576 heap_growth_kib=-7 native_growth_kib=10
+11-29 12:27:02.856  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_flood_whole=1
+11-29 12:27:02.856  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_flood_within_window=1
+11-29 12:27:02.857  4698  4715 I TestRunner: finished: e_aFloodArrivesWholeWithTheMemoryBounded(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:02.859  4698  4715 I TestRunner: started: f_theNinthSessionIsRefused(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:02.973  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_ninth=too_many
+11-29 12:27:03.085  4698  4715 I TestRunner: finished: f_theNinthSessionIsRefused(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:03.086  4698  4715 I TestRunner: started: g_endAllLeavesNoProcess(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:03.157  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all_tree=sleeps=5 with_marker=7
+11-29 12:27:03.264  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all=left=0 ms=106 shell=ended/4 script=ended/3 remaining=0 processes_before=1 processes_after=1
+11-29 12:27:03.264  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all_left=0
+11-29 12:27:03.264  4698  4715 I CodeForgeRuntimeGate: RUNTIME_GATE terminal_end_all_processes_left=0
+11-29 12:27:03.265  4698  4715 I TestRunner: finished: g_endAllLeavesNoProcess(dev.codeforge.app.runtime.TerminalSessionTest)
+11-29 12:27:03.266  4698  4715 I TestRunner: run finished: 58 tests, 1 failed, 0 ignored
