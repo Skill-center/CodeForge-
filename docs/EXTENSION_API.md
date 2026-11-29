@@ -90,7 +90,7 @@ Unknown fields are refused, not ignored, at every level: the manifest, `engines`
 
 ### 4.1 Tier 0
 
-**The files are as built in W3** (`android/…/extensions/ExtensionTheme.kt`, `Tier0Content.kt`; `lib/core/extensions/extension_theme.dart`, `extension_tier0.dart`). Applying them live — a theme repainting, snippets appearing, icons changing, without a restart — is the rest of W3.
+**The files are as built in W3** (`android/…/extensions/ExtensionTheme.kt`, `Tier0Content.kt`; `lib/core/extensions/extension_theme.dart`, `extension_tier0.dart`), and **a theme is live**: it paints the app and the editor page the moment it is chosen, with no restart (`design_system/theme/extension_palette.dart`, `application/extension_contributions_controller.dart`). Snippets, keymaps and icons taking effect the same way is the rest of W3.
 
 | Contribution | What it becomes | Refused at install when |
 |---|---|---|
@@ -125,6 +125,8 @@ Tier 0 needs no host process: enabling, disabling and uninstalling take effect a
 Two rules are **stricter than the app's own test**, on purpose. A surface must be opaque, because a package cannot know what would be behind a see-through one and the measured ratio would be a guess. And a translucent foreground is measured composited over the surface, which is what the eye gets: `#FFFFFF20` on a near-black editor scores 1.3:1, not 19:1.
 
 The fixture the installer's own tests install is CodeForge's dark palette. If a change to our colours would fail this gate, those tests go red beside `contrast_test.dart` — there is no second, kinder threshold for the app's own themes.
+
+**How it reaches the screen.** The theme becomes a `CfColors`, the object every surface, every piece of text and the editor page already take their colours from, and the root widget rebuilds: there is no second path and nothing to reload. A contributed theme is offered in Settings → Appearance, under *From an extension*; it fixes the app to its own brightness, and choosing Dark, Light or System is choosing CodeForge's own colours again. The chosen theme is remembered as `<extension id>/<theme id>`; if the extension is switched off or removed, the app paints with its own and keeps the choice for when it comes back.
 
 #### Snippets
 

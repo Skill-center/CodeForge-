@@ -4,6 +4,10 @@ All notable changes to CodeForge. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+- **A contributed theme paints the app, and the editor, the moment it is tapped** — no restart, no reload. It becomes a `CfColors`, which is what every surface, every piece of text and the editor page already read, so there is one path and the whole app changes together; the widget test taps the theme in Settings and then reads the editor page's own configure payload to prove the page followed.
+- **It fixes the app to its own brightness**, and Dark, Light and System go back to CodeForge's colours: a theme is written for one brightness, and three buttons that did nothing would be worse than three buttons that say what they mean.
+- **CodeForge's own palette is a theme an extension could ship** — the same twenty-three colours, written out and read back, colour for colour, as a test.
+
 ### Added — Phase 8 W3, the Tier 0 files and the gate that reads them at install ([EXTENSION_API.md](EXTENSION_API.md) §4.1)
 - **A contributed theme is held to the standard the app holds itself to.** It sets the same 23 colours `CfColors` holds, and every one of the 36 text-on-surface pairs CI measures on CodeForge's own palette must reach 4.5:1. A theme that fails is refused with the pair and the ratio named — "textSecondary on surfaceBase is 1.84:1" is something an author can fix. The fixture the installer's tests install is our own dark palette, so a change that would refuse our colours goes red here as well as in `contrast_test.dart`.
 - **Two rules are stricter than our own test, deliberately:** a surface must be opaque, because a package cannot know what would be behind a see-through one, and a translucent foreground is measured composited over the surface — white at 12 % over a near-black editor reads 1.3:1, not 19:1, and the eye agrees with the gate.
