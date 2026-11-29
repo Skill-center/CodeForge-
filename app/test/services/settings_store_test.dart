@@ -20,6 +20,7 @@ void main() {
         saveBeforeRun: false,
         pythonServer: false,
         typescriptServer: false,
+        themeExtension: 'acme.midnight/midnight',
       );
       final decoded = decodeSettings(encodeSettings(settings));
       expect(decoded, settings);
@@ -80,6 +81,18 @@ void main() {
       expect(decodeSettings(long).toolbarKeys, '');
       const fine = '{"schemaVersion":1,"data":{"toolbarKeys":"; =>"}}';
       expect(decodeSettings(fine).toolbarKeys, '; =>');
+    });
+
+    test('a contributed theme is remembered, and a silly one dropped', () {
+      expect(const AppSettings().themeExtension, '');
+      const chosen =
+          '{"schemaVersion":1,"data":{"themeExtension":"a.b/dark"}}';
+      expect(decodeSettings(chosen).themeExtension, 'a.b/dark');
+      const number = '{"schemaVersion":1,"data":{"themeExtension":7}}';
+      expect(decodeSettings(number).themeExtension, '');
+      final long =
+          '{"schemaVersion":1,"data":{"themeExtension":"${'x' * 161}"}}';
+      expect(decodeSettings(long).themeExtension, '');
     });
 
     test('font size is clamped to the supported range', () {

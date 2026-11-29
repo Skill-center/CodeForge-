@@ -16,11 +16,14 @@ import 'dart:async';
 import 'package:codeforge/app.dart';
 import 'package:codeforge/application/bench/editor_bench_providers.dart';
 import 'package:codeforge/application/editor/editor_host.dart';
+import 'package:codeforge/application/extension_contributions_controller.dart';
 import 'package:codeforge/application/keyboard_state.dart';
 import 'package:codeforge/application/providers.dart';
 import 'package:codeforge/core/editor/journal.dart';
+import 'package:codeforge/core/extensions/extension_state.dart';
 import 'package:codeforge/design_system/theme/theme.dart';
 import 'package:codeforge/services/contracts.dart';
+import 'package:codeforge/services/extensions/contribution_loader.dart';
 import 'package:codeforge/services/fakes.dart';
 import 'package:codeforge/services/lsp/library_files.dart';
 import 'package:codeforge/services/settings/settings_model.dart';
@@ -63,6 +66,8 @@ final class TestHarness {
     LspService? lsp,
     LibraryFiles? libraryFiles,
     GitService? git,
+    this.extensions = const <InstalledExtension>[],
+    this.extensionFiles = const <String, String>{},
   }) : settingsStore = InMemorySettingsStore(
          settings ?? const AppSettings(welcomeSeen: true),
        ),
@@ -135,6 +140,14 @@ final class TestHarness {
   /// shows no branch chip, unless a test passes a scripted repository.
   final GitService git;
 
+  /// The extensions installed on this device (Phase 8 W3): none unless a
+  /// test says so.
+  final List<InstalledExtension> extensions;
+
+  /// Their Tier 0 files, by absolute path — `<root>/<path inside the
+  /// package>` — so a test contributes a theme without touching a disk.
+  final Map<String, String> extensionFiles;
+
   /// Every scripted terminal page created through this harness, newest last.
   final List<FakeTerminalSurface> terminalSurfaces = [];
 
@@ -174,6 +187,12 @@ final class TestHarness {
     lspServiceProvider.overrideWithValue(lsp),
     gitServiceProvider.overrideWithValue(git),
     libraryFilesProvider.overrideWithValue(libraryFiles),
+    installedExtensionsProvider.overrideWith(
+      () => InstalledExtensions(extensions),
+    ),
+    contributionLoaderProvider.overrideWithValue(
+      ContributionLoader(read: (path) => extensionFiles[path]),
+    ),
     // Where a device keeps the app's files: terminal links name files by
     // their absolute paths (Phase 5 W4).
     appFilesPathProvider.overrideWithValue(() async => filesPath),

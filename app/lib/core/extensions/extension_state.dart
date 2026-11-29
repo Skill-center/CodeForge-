@@ -133,6 +133,7 @@ final class InstalledExtension {
   const InstalledExtension({
     required this.manifest,
     required this.entry,
+    this.root = '',
     this.files = 0,
     this.bytes = 0,
     this.installedAt,
@@ -140,6 +141,12 @@ final class InstalledExtension {
 
   final ExtensionManifest manifest;
   final ExtensionEntry entry;
+
+  /// The folder the installer unpacked it into, absolute, with no trailing
+  /// separator — the place its themes, snippets, keymaps, icons and
+  /// languages are read from (Phase 8 W3). Empty where the app has no
+  /// installer under it (`flutter test`), and then nothing of it is read.
+  final String root;
 
   /// What the package unpacked to.
   final int files;

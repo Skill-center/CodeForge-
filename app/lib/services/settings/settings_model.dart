@@ -11,6 +11,10 @@ enum ToolbarPreset { standard, compact, none }
 /// Longest stored [AppSettings.toolbarKeys]; anything longer is corrupt.
 const int maxToolbarKeysLength = 400;
 
+/// Longest stored [AppSettings.themeExtension]: an extension id is at most
+/// 64 characters and a theme id is short, so anything longer is corrupt.
+const int maxThemeKeyLength = 160;
+
 @immutable
 final class AppSettings {
   const AppSettings({
@@ -24,6 +28,7 @@ final class AppSettings {
     this.saveBeforeRun = true,
     this.pythonServer = true,
     this.typescriptServer = true,
+    this.themeExtension = '',
   });
 
   final ThemeMode themeMode;
@@ -47,6 +52,14 @@ final class AppSettings {
   /// JavaScript's and TypeScript's language server runs (Phase 6 W5).
   final bool typescriptServer;
 
+  /// The contributed theme the app paints with, as
+  /// `<extension id>/<theme id>` (Phase 8 W3); empty for CodeForge's own.
+  /// A key naming a theme that is not installed, or whose extension is
+  /// switched off, is simply not found: the app paints with its own and
+  /// keeps the choice, so removing an extension by mistake and putting it
+  /// back does not lose it.
+  final String themeExtension;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     double? editorFontSize,
@@ -58,6 +71,7 @@ final class AppSettings {
     bool? saveBeforeRun,
     bool? pythonServer,
     bool? typescriptServer,
+    String? themeExtension,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -70,6 +84,7 @@ final class AppSettings {
       saveBeforeRun: saveBeforeRun ?? this.saveBeforeRun,
       pythonServer: pythonServer ?? this.pythonServer,
       typescriptServer: typescriptServer ?? this.typescriptServer,
+      themeExtension: themeExtension ?? this.themeExtension,
     );
   }
 
@@ -84,6 +99,7 @@ final class AppSettings {
     'saveBeforeRun': saveBeforeRun,
     'pythonServer': pythonServer,
     'typescriptServer': typescriptServer,
+    'themeExtension': themeExtension,
   };
 
   /// Tolerant decode: unknown/invalid values fall back to defaults instead
@@ -100,6 +116,7 @@ final class AppSettings {
         .where((p) => p.name == presetName)
         .firstOrNull;
     final keys = json['toolbarKeys'];
+    final chosen = json['themeExtension'];
     return AppSettings(
       themeMode: themeMode ?? defaults.themeMode,
       editorFontSize: fontSize is num
@@ -127,6 +144,9 @@ final class AppSettings {
       typescriptServer: json['typescriptServer'] is bool
           ? json['typescriptServer']! as bool
           : defaults.typescriptServer,
+      themeExtension: chosen is String && chosen.length <= maxThemeKeyLength
+          ? chosen
+          : defaults.themeExtension,
     );
   }
 
@@ -142,7 +162,8 @@ final class AppSettings {
       other.showHiddenFiles == showHiddenFiles &&
       other.saveBeforeRun == saveBeforeRun &&
       other.pythonServer == pythonServer &&
-      other.typescriptServer == typescriptServer;
+      other.typescriptServer == typescriptServer &&
+      other.themeExtension == themeExtension;
 
   @override
   int get hashCode => Object.hash(
@@ -156,5 +177,6 @@ final class AppSettings {
     saveBeforeRun,
     pythonServer,
     typescriptServer,
+    themeExtension,
   );
 }

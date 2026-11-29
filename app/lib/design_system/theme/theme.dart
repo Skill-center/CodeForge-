@@ -13,6 +13,13 @@ abstract final class CfTheme {
 
   static ThemeData light() => _build(CfColors.light, Brightness.light);
 
+  /// The same theme from another colour set — a theme an extension
+  /// contributes (Phase 8 W3). There is one builder, so a contributed
+  /// palette reaches every widget and the editor page by the same path the
+  /// app's own does; nothing here knows where the colours came from.
+  static ThemeData from(CfColors colors, Brightness brightness) =>
+      _build(colors, brightness);
+
   static ThemeData _build(CfColors colors, Brightness brightness) {
     final textTheme = CfTypography.textTheme(colors);
     final colorScheme = ColorScheme(

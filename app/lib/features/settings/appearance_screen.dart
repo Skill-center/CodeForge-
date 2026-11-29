@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../application/extension_contributions_controller.dart';
 import '../../application/settings_controller.dart';
 import '../../design_system/components/buttons.dart';
 import '../../design_system/components/dialogs.dart';
@@ -23,6 +24,12 @@ class AppearanceScreen extends ConsumerWidget {
     final settings = ref.watch(settingsControllerProvider);
     final notifier = ref.read(settingsControllerProvider.notifier);
     final colors = CfColors.of(context);
+    // The themes the installed extensions contribute (Phase 8 W3). The
+    // section is not there at all when nothing contributes one.
+    final contributed = ref.watch(extensionContributionsProvider).themes;
+    final active = contributed
+        .where((theme) => theme.key == settings.themeExtension)
+        .firstOrNull;
     return Scaffold(
       appBar: AppBar(
         leading: CfIconButton(
@@ -59,10 +66,57 @@ class AppearanceScreen extends ConsumerWidget {
                   ),
                 ],
                 selected: {settings.themeMode},
-                onSelectionChanged: (selection) =>
-                    notifier.setThemeMode(selection.first),
+                // Choosing a mode is choosing CodeForge's own colours: a
+                // contributed theme has one brightness, so leaving it on
+                // would make these three buttons do nothing.
+                onSelectionChanged: (selection) async {
+                  await notifier.setThemeMode(selection.first);
+                  await notifier.setThemeExtension('');
+                },
               ),
             ),
+            if (active != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  CfSpacing.lg,
+                  CfSpacing.sm,
+                  CfSpacing.lg,
+                  0,
+                ),
+                child: Text(
+                  '${active.label}, from ${active.extensionId}, is painting '
+                  'the app. Choose a mode above to go back to '
+                  "CodeForge's own.",
+                  key: const ValueKey('theme_extension_active'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            if (contributed.isNotEmpty) ...[
+              const CfSectionHeader('From an extension'),
+              CfSettingsTile(
+                key: const ValueKey('theme_extension_none'),
+                leading: const Icon(CfIcons.palette),
+                title: 'CodeForge',
+                subtitle: 'The colours the app ships with',
+                trailing: settings.themeExtension.isEmpty
+                    ? Icon(CfIcons.check, size: 18, color: colors.accentEmber)
+                    : null,
+                onTap: () => notifier.setThemeExtension(''),
+              ),
+              for (final theme in contributed)
+                CfSettingsTile(
+                  key: ValueKey('theme_extension_${theme.key}'),
+                  leading: Icon(
+                    theme.dark ? CfIcons.darkMode : CfIcons.lightMode,
+                  ),
+                  title: theme.label,
+                  subtitle: theme.extensionId,
+                  trailing: settings.themeExtension == theme.key
+                      ? Icon(CfIcons.check, size: 18, color: colors.accentEmber)
+                      : null,
+                  onTap: () => notifier.setThemeExtension(theme.key),
+                ),
+            ],
             const CfSectionHeader('Editor font size'),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: CfSpacing.lg),

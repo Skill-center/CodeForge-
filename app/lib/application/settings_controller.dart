@@ -36,6 +36,16 @@ final class SettingsController extends Notifier<AppSettings> {
   Future<void> setThemeMode(ThemeMode mode) =>
       _persist(state.copyWith(themeMode: mode));
 
+  /// Paints with a theme an extension contributes (Phase 8 W3), keyed
+  /// `<extension id>/<theme id>`; empty goes back to CodeForge's own.
+  /// Nothing is validated here: a key that names nothing installed simply
+  /// finds nothing, and the app paints with its own.
+  Future<void> setThemeExtension(String key) => _persist(
+    state.copyWith(
+      themeExtension: key.length <= maxThemeKeyLength ? key : '',
+    ),
+  );
+
   Future<void> setEditorFontSize(double size) => _persist(
     state.copyWith(editorFontSize: size.clamp(10.0, 24.0).toDouble()),
   );

@@ -8,11 +8,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'application/documents/document_controller.dart';
 import 'application/explorer_view_controller.dart';
+import 'application/extension_contributions_controller.dart';
 import 'application/router.dart';
 import 'application/settings_controller.dart';
 import 'application/shell_controller.dart';
 import 'application/terminal/terminal_controller.dart';
-import 'design_system/theme/theme.dart';
 import 'features/git/credential_prompts.dart';
 
 class CodeForgeApp extends ConsumerStatefulWidget {
@@ -84,12 +84,16 @@ class _CodeForgeAppState extends ConsumerState<CodeForgeApp>
     final settings = ref.watch(settingsControllerProvider);
     final router = ref.watch(routerProvider);
     final reducedMotion = settings.reducedMotion;
+    // The app's own colours, or a theme an extension contributes (Phase 8
+    // W3). One palette reaches every widget and the editor page, so a
+    // theme switched on in Settings repaints both in the same frame.
+    final theme = ref.watch(appThemeProvider);
     return MaterialApp.router(
       title: 'CodeForge',
       debugShowCheckedModeBanner: false,
-      theme: CfTheme.light(),
-      darkTheme: CfTheme.dark(),
-      themeMode: settings.themeMode,
+      theme: theme.light,
+      darkTheme: theme.dark,
+      themeMode: theme.mode,
       routerConfig: router,
       builder: (context, child) {
         final media = MediaQuery.of(context);
