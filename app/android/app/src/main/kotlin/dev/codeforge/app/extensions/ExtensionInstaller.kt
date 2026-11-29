@@ -34,6 +34,12 @@ import java.io.IOException
  * Nothing here runs an extension, grants it anything, or decides whether the
  * user wants it. Installing is not enabling (W4), and a package that asks for
  * permissions is installed with none of them granted.
+ *
+ * What it does do, between unpacking and the marker, is read every Tier 0
+ * file the manifest names ([Tier0.check], W3). An extension that is on the
+ * disk is therefore one whose themes, snippets, keymaps, icons and languages
+ * this build has already parsed — the user never turns one on and watches it
+ * fail.
  */
 class ExtensionInstaller(
     /** The runtime's root (RuntimeEnvironment.root), whose codeforge/ folder holds our state. */
@@ -86,6 +92,12 @@ class ExtensionInstaller(
         try {
             prepare(staging, inspection.bytes)
             val files = ExtensionPackage.extract(file, inspection, staging)
+            // Every Tier 0 file is read here, while the extension is still
+            // in staging and "no" costs nothing: a theme that fails 4.5:1, a
+            // keymap on a key the system owns or a snippet for a language
+            // nobody has refuses the install instead of surfacing the day
+            // the user switches it on (Phase 8 W3).
+            Tier0.check(staging, manifest)
             val millis = millisSince(started)
             try {
                 SealedRuntime.write(

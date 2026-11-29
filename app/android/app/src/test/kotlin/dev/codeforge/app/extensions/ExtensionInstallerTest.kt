@@ -71,7 +71,7 @@ class ExtensionInstallerTest {
     ): File {
         val forge = ZipForge()
             .add("extension.json", manifest(version, theme))
-            .add(theme, "{\"name\":\"Midnight $version\"}")
+            .add(theme, Tier0Fixtures.theme(name = "Midnight $version"))
         if (extra != null) forge.add(extra, "{}")
         return forge.writeTo(File(temp.root, name))
     }
@@ -90,9 +90,8 @@ class ExtensionInstallerTest {
         assertEquals(2, outcome.installed.files)
         assertEquals(place, outcome.installed.directory)
         assertTrue(File(place, "extension.json").isFile)
-        assertEquals(
-            "{\"name\":\"Midnight 1.2.0\"}",
-            File(place, "themes/midnight.json").readText(),
+        assertTrue(
+            File(place, "themes/midnight.json").readText().contains("\"name\": \"Midnight 1.2.0\""),
         )
         assertNull("a theme needs no host", outcome.installed.main)
         assertNothingLeftBehind()
@@ -158,9 +157,8 @@ class ExtensionInstallerTest {
         assertEquals("1.2.0", outcome.replaced)
         assertEquals("2.0.0", outcome.installed.manifest.version)
         assertFalse("a file of the old version survived", File(place, "gone.json").exists())
-        assertEquals(
-            "{\"name\":\"Midnight 2.0.0\"}",
-            File(place, "themes/midnight.json").readText(),
+        assertTrue(
+            File(place, "themes/midnight.json").readText().contains("\"name\": \"Midnight 2.0.0\""),
         )
         assertEquals(1, installer.installed().size)
         assertNothingLeftBehind()
@@ -180,9 +178,8 @@ class ExtensionInstallerTest {
 
         val installed = installer.installed().single()
         assertEquals("1.2.0", installed.manifest.version)
-        assertEquals(
-            "{\"name\":\"Midnight 1.2.0\"}",
-            File(place, "themes/midnight.json").readText(),
+        assertTrue(
+            File(place, "themes/midnight.json").readText().contains("\"name\": \"Midnight 1.2.0\""),
         )
         assertNothingLeftBehind()
     }
@@ -257,7 +254,7 @@ class ExtensionInstallerTest {
                 "extension.json",
                 manifest().replace("forge.midnight", "forge.daylight").replace("Midnight", "Daylight"),
             )
-            .add("themes/midnight.json", "{}")
+            .add("themes/midnight.json", Tier0Fixtures.theme(name = "Daylight"))
             .writeTo(File(temp.root, "other.cfext"))
         installer.install(other)
 
@@ -297,6 +294,127 @@ class ExtensionInstallerTest {
         assertEquals(File(File(extensions, "forge.runner"), "out/extension.js"), installed.main)
         assertTrue(installed.main!!.isFile)
         assertEquals(listOf("workspace.read"), installed.manifest.permissions)
+    }
+
+    /** A manifest for forge.midnight that contributes exactly [contributes]. */
+    private fun manifestWith(contributes: String, version: String = "1.2.0"): String = """
+        {
+          "id": "forge.midnight",
+          "version": "$version",
+          "api": "1",
+          "displayName": "Midnight",
+          "description": "A dark theme.",
+          "publisher": "forge",
+          "engines": { "codeforge": ">=0.1" },
+          "contributes": { $contributes }
+        }
+    """.trimIndent()
+
+    @Test
+    fun aThemeThatFailsContrastRefusesTheWholeInstall() {
+        val unreadable = ZipForge()
+            .add("extension.json", manifest())
+            .add("themes/midnight.json", Tier0Fixtures.theme(changed = mapOf("textSecondary" to "#3A3F4A")))
+            .writeTo(File(temp.root, "dim.cfext"))
+
+        val failure = refusal(unreadable)
+        assertEquals(ExtensionProblem.MALFORMED, failure.problem)
+        val said = failure.message.orEmpty()
+        assertTrue(said, said.contains("textSecondary on surfaceBase is"))
+        assertTrue(said, said.contains("4.5:1"))
+        assertFalse("a theme nobody can read was installed", place.exists())
+        assertEquals(emptyList<String>(), folders())
+    }
+
+    @Test
+    fun anUpgradeWhoseThemeFailsLeavesTheWorkingVersionWorking() {
+        val installer = newInstaller()
+        installer.install(cfext(version = "1.2.0"))
+
+        val dim = ZipForge()
+            .add("extension.json", manifest(version = "2.0.0"))
+            .add(
+                "themes/midnight.json",
+                Tier0Fixtures.theme(name = "Midnight 2.0.0", changed = mapOf("info" to "#1B2436")),
+            )
+            .writeTo(File(temp.root, "dim2.cfext"))
+        val failure = refusal(dim, installer)
+        assertTrue(failure.message.orEmpty().contains("info on"))
+
+        assertEquals("1.2.0", installer.installed().single().manifest.version)
+        assertNothingLeftBehind()
+    }
+
+    @Test
+    fun aThemeThatContradictsItsManifestRefusesTheInstall() {
+        val lying = ZipForge()
+            .add("extension.json", manifest())
+            .add("themes/midnight.json", Tier0Fixtures.theme(dark = false))
+            .writeTo(File(temp.root, "lying.cfext"))
+
+        val failure = refusal(lying)
+        assertTrue(failure.message.orEmpty().contains("the manifest calls"))
+        assertFalse(place.exists())
+    }
+
+    @Test
+    fun aKeymapOnAKeyTheSystemOwnsRefusesTheInstall() {
+        val stealing = ZipForge()
+            .add(
+                "extension.json",
+                manifestWith(""" "keymaps": [{ "id": "vim", "label": "Vim", "path": "keymaps/vim.json" }] """),
+            )
+            .add("keymaps/vim.json", Tier0Fixtures.keymap(key = "Escape"))
+            .writeTo(File(temp.root, "vim.cfext"))
+
+        val failure = refusal(stealing)
+        assertTrue(failure.message.orEmpty().contains("the system owns"))
+        assertFalse(place.exists())
+    }
+
+    @Test
+    fun snippetsForALanguageNobodyHasRefuseTheInstall() {
+        val orphan = ZipForge()
+            .add(
+                "extension.json",
+                manifestWith(""" "snippets": [{ "language": "cobol", "path": "snippets/cobol.json" }] """),
+            )
+            .add("snippets/cobol.json", Tier0Fixtures.snippets())
+            .writeTo(File(temp.root, "cobol.cfext"))
+
+        val failure = refusal(orphan)
+        assertTrue(failure.message.orEmpty().contains("cobol"))
+        assertFalse(place.exists())
+    }
+
+    @Test
+    fun anIconAssetTheManifestNeverNamedIsStillChecked() {
+        val contributes = """ "fileIcons": [{ "id": "vue", "label": "Vue", "path": "icons/set.json" }] """
+
+        // The asset is not carried at all: the manifest never named it, so
+        // only this gate can find it missing.
+        val missing = ZipForge()
+            .add("extension.json", manifestWith(contributes))
+            .add("icons/set.json", Tier0Fixtures.icons(asset = "icons/vue.png"))
+            .writeTo(File(temp.root, "icons1.cfext"))
+        assertTrue(refusal(missing).message.orEmpty().contains("does not carry"))
+
+        // And one that is carried, but is not a PNG.
+        val notAPng = ZipForge()
+            .add("extension.json", manifestWith(contributes))
+            .add("icons/set.json", Tier0Fixtures.icons(asset = "icons/vue.png"))
+            .add("icons/vue.png", "<svg/>")
+            .writeTo(File(temp.root, "icons2.cfext"))
+        assertTrue(refusal(notAPng).message.orEmpty().contains("is not a PNG"))
+
+        // A real one installs, and the gate reads it.
+        val good = ZipForge()
+            .add("extension.json", manifestWith(contributes))
+            .add("icons/set.json", Tier0Fixtures.icons(asset = "icons/vue.png"))
+            .add(ZipForge.Member(name = "icons/vue.png", bytes = Tier0Fixtures.PNG))
+            .writeTo(File(temp.root, "icons3.cfext"))
+        assertEquals("forge.midnight", newInstaller().install(good).installed.id)
+        assertNothingLeftBehind()
     }
 
     private companion object {
