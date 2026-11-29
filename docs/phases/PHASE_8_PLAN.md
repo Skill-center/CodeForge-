@@ -1,0 +1,195 @@
+# Phase 8 Plan — Extensions
+
+**Status:** **Proposed on 2026-11-29,** the day Phase 7 was accepted, on the owner's "next" · **Spec reference:** §6.8 (extensions), §7 (security: an extension is not an OS sandbox), §9 (performance: measure, never assume) · **Architecture:** [EXTENSION_API.md](../EXTENSION_API.md) (the Phase 0 seed, rewritten here as v1), [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md) §1 and §5, [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md) (the tokens a theme would replace), [EDITOR_ARCHITECTURE.md](../EDITOR_ARCHITECTURE.md) (protocol v1), [LSP_ARCHITECTURE.md](../LSP_ARCHITECTURE.md) (the host pattern a code extension would reuse), [ADR-0005](../adr/0005-sealed-runtime.md), [ADR-0010](../adr/0010-distribution.md), [ADR-0011](../adr/0011-license.md) · **Builds on:** Phase 7 ([report](PHASE_7_REPORT.md)), Phase 6's server host, and the sealed runtime since Phase 4
+
+---
+
+## 0. Carried in from Phase 7 and the owner
+
+**From Phase 7** (PHASE_7_REPORT §9.2, §10):
+- **Open with the owner, non-blocking:** the phone sessions (Phase 3 to 7 checklists, on Phase 7's exit-gate APK); the first release (the keys and the licence review); Play's account, testers, forms and special-use declaration; what runs the arm64 tests after Test Lab's shutdown on 2027-09-30.
+- **Carried faults:** the commit box under ten thousand changes (147.8 s to reach), and the `git` group's one unexplained 30-minute hang, now with a logcat kept for the next time.
+- **What the app is made of now:** five real services behind their contracts (files, runtime, terminal, LSP, Git), each with an honest fake; a Kotlin host per boundary; two WebView pages; the sealed runtime with node 26.13.1, python, git 2.56.1 and the rest.
+
+**The ground Phase 8 stands on, verified in the repository while planning (2026-11-29):**
+- **The command registry already exists and was built for this.** `core/commands/command_registry.dart`: `CfCommand {id, title, category, onExecute}`, fuzzy search, and a comment from Phase 1 — "later phases contribute commands through the same registry — the palette never hardcodes entries". Eight commands are registered today in `application/commands.dart`.
+- **The editor page is already themed from the app's tokens.** `features/workbench/panels/editor_appearance.dart` turns `CfColors` into the page's `Palette` (background, gutter, selection, 7 syntax roles, the diff colours) on every theme change. A theme extension is a new `CfColors`, not a new code path.
+- **The page can already do snippets and simple languages without a new dependency:** `@codemirror/autocomplete` 6.20.4 (`snippetCompletion`) and `@codemirror/language` 6.13.1 (`StreamLanguage`) are in the bundle. The ten language ids are a frozen list in `protocol/types.ts`.
+- **Icons and glyphs are named, not drawn:** `CfIcons` and `CfFileGlyphs.forName` (20 glyphs, by whole name and by extension).
+- **The launcher runs long-lived processes on pipes** with stdin open since Phase 6 (`LspHost`), each its own session and process group, ended with its whole tree, under the limits SECURITY §2.2 measured. An extension host process is one more of those.
+- **The WebView pages share one renderer process.** Every phone and emulator run since Phase 5 reports `renderers=1` with the editor and the terminal both open. **A third page would not be crash-isolated from the editor** — W1 measures this rather than assuming it, because ROADMAP's MVP for this phase says *crash-isolated*.
+- **The placeholder is the last one.** `panels/placeholder_panels.dart` holds `ExtensionsPanel` alone — "Language packs and tools from a curated, Play-compliant catalog. No arbitrary code downloads. Arrives in Phase 8" — pinned by `later_phases_test.dart`.
+- **Room:** the base module is 158.7 MB of Play's 200 MB (79.3 %), leaving 41.3 MB. The editor page is 319.7 KiB gzipped of its 1.5 MiB.
+- **What SECURITY already promises** (§1 and §5): an extension runs as the app's own UID, so the permission system is **a policy layer, not an OS sandbox**, and the documents must keep saying so. Declared permissions, an install-time grant, bridged APIs only, and "an extension crash is not an IDE crash".
+- **What EXTENSION_API's Phase 0 seed proposed** (to be confirmed or changed with numbers): Tier 0 declarative (themes, icons, snippets, languages, keymaps) and Tier 1 scoped code (commands, decorations, views) in an interpreter — QuickJS named as a *candidate, to be evaluated in this phase*; a `.cfext` zip or a curated index in this repository; no silent updates.
+
+**The owner's standing rules:**
+- **Test Lab:** a change goes through plain CI first; only then a separate `[testlab]` commit. Five physical-device tests a day, counted from midnight Pacific.
+- **No nightly CI** (2026-11-11): the emulator suite and the runtime gates run in the phase gate, once per work package.
+- **CI and the phase gate are one workflow;** a `[phase-gate]` push gives one run.
+- **t1's code may be changed,** as recorded patches in `native/patches/`.
+- **No public binary before the licence review** (2026-11-18).
+- **Owner decisions** (licence, minSdk, distribution keys, and anything that changes what the app may download) are asked, never assumed.
+
+## 1. Objectives
+
+1. **Extensibility that cannot hurt the user.** What an extension may do is declared, granted once by the user, checked at the boundary on every call, and revocable. Nothing arrives behind the user's back.
+2. **Tier 0 is worth having on its own:** a theme, a file-icon set, snippets, a keymap and a simple language, all declarative, installed and removed cleanly — useful even if no code ever runs.
+3. **Tier 1 code is isolated as well as this app can isolate it,** and honestly described: a process of its own if the measurements allow it, with a memory cap, a call timeout and a crash that disables the extension and never the IDE.
+4. **Install is the user's act.** Sideload a package the user already has; whatever catalogue exists is explicit, reviewed and hash-pinned — never a silent download, and never "arbitrary remote code" (Play's rule on downloaded executable code, PHASE_5_PLAN §9).
+5. **Measured, like everything else:** activation time, memory per extension, the app's frames while extensions work, and the install's time — on an emulator matrix and a real arm64 phone.
+
+## 2. MVP 8 definition (ROADMAP)
+
+ROADMAP's row: *manifest + permissions; themes/snippets/commands install/remove/disable; invalid rejected; crash-isolated. Key gates: EXTENSION_API.md v1; interpreter choice.*
+
+**In scope:**
+- the host spike and ADR-0017 (where an extension's code runs), with EXTENSION_API v1 written from it;
+- the package format, the manifest and its validation, install, enable, disable, uninstall, and what survives each;
+- Tier 0: themes (the app's and the editor's), file icons, snippets, keymaps, and a simple language definition;
+- the Extensions screen: install from a file, the permission grant, the list, each extension's state, errors and logs;
+- Tier 1: the extension host, the API surface, activation events, quotas, and failure containment;
+- the extension gate on real targets, and the budgets on a phone.
+
+**Out of scope:**
+- **VS Code Marketplace compatibility** (spec §6.8 says so explicitly);
+- an online marketplace inside the app, ratings, payments or updates in the background;
+- extensions that contribute language servers, debuggers or runtimes (Phase 9 and later);
+- native code in an extension, under any circumstances;
+- extensions on the *terminal's* page, and extension-defined panels beyond the one view Tier 1 may draw.
+
+## 3. Technical implementation (work packages)
+
+### W1 — Where an extension's code runs (1 session) 🔑 first → G1
+
+Everything after this depends on the answer, and ROADMAP's "crash-isolated" cannot be claimed without numbers.
+
+- **Three candidates, measured on every runtime leg (API 26 to 36) and on Test Lab's Pixel 8a,** in an instrumented test (`ExtensionHostTest`), with no app code built on them yet:
+  1. **A node process under the sealed runtime,** as the language servers run (`LspHost`'s pattern, pipes, process group, tree kill): start to first answer, memory at rest and after a load, round-trip of a small call, and what a `kill -9` of it does to the app.
+  2. **A hidden WebView page,** as the editor and terminal pages run (`PagePorts`, CSP denying everything): the same four figures, **and the renderer count** — if a third page joins the one renderer the app already has, a crash there takes the editor with it, and the candidate fails ROADMAP's criterion.
+  3. **QuickJS in the app's process,** built for the four ABIs as a native library: the same four figures, the APK's growth, and what a runaway script does to the UI thread with an interrupt handler set.
+- **A fourth question, cheap to answer:** how much a *Tier-0-only* extension costs — nothing but JSON and assets read at install.
+- **The outcome:** ADR-0017 (`adr/0017-extension-host.md`, written in W1) records the choice with the numbers, and **EXTENSION_API.md v1** is rewritten from the Phase 0 seed to match what was chosen. W1's report brings the owner §10's items 2 and 4 with a recommendation.
+
+### W2 — The package, the manifest and installation (2 sessions) → G2
+
+- **The package:** a `.cfext` zip — `extension.json`, assets, and for Tier 1 one bundled JavaScript file. No symbolic links, no absolute or `..` paths, no executable bits, a cap on the entry count, the uncompressed size and the compression ratio (a zip bomb is refused by arithmetic, not by trying).
+- **The manifest** (`extension.json`): `id` (reverse-DNS, checked), `version` (SemVer), `api` (the one version this phase speaks), `displayName`, `description`, `publisher`, `engines.codeforge`, `contributes`, `permissions`, `activationEvents`. Validated against a schema in Dart and in Kotlin where each needs it; **unknown fields are refused, not ignored**, so a package built for a later API cannot half-install.
+- **Installation** (Kotlin `extensions/Extensions.kt`, the language servers' installer as the model): extract into `<filesDir>/extensions/<id>/<version>/`, every entry checked before it is written, a manifest digest recorded, the whole thing atomic — a staging folder renamed into place, so a stopped install leaves nothing. Uninstall removes the folder, the grants and the state; disable keeps them.
+- **The register** (Dart, `services/extensions/`): what is installed, its state (`enabled`, `disabled`, `failed`, `incompatible`), its grants and its last error, in the app's own store, written once per change.
+- **The service contract** (`ExtensionService` in `services/contracts.dart`) with an honest fake, as every other service has.
+
+### W3 — Tier 0: themes, icons, snippets, keymaps, simple languages (2 sessions) → G3
+
+- **A theme** contributes a full colour set. It becomes a `CfColors` and, through `editor_appearance.dart`, the editor page's palette — one path, so the whole app changes together. **The contrast gate runs at install:** a theme whose text fails 4.5:1 on its own surfaces is refused, with the failing pair named, exactly as CI refuses one of ours (UI_DESIGN_SYSTEM §8).
+- **A file-icon set** maps whole names and extensions onto the glyph set, or onto an asset the package carries, within a size cap.
+- **Snippets** become `@codemirror/autocomplete` snippet completions for a language id, with their prefixes and placeholders, listed beside the language server's items and never above them.
+- **A keymap** binds the existing `APP_SHORTCUTS` and `EDITOR_COMMANDS` to other keys. It may not bind what the system owns, and a conflict is shown rather than silently won.
+- **A simple language** is a JSON token specification — keywords, string and comment rules, brackets, the indent unit — compiled in the page into a `StreamLanguage`. No grammar code ships, so nothing is executed. Whether this lands in W3 or is dropped to a later phase is decided by its cost in the page; a dropped one is written down as a limitation.
+- **Reload without a restart:** enabling, disabling or uninstalling a Tier-0 extension changes the app at once (a theme repaints, snippets appear, icons change), and survives a restart.
+
+### W4 — The Extensions screen, grants and the capability model (1–2 sessions) → G4
+
+- **The panel** replaces the last placeholder: what is installed, each with its name, version, publisher, what it contributes, its state, and *Disable*, *Enable*, *Uninstall*; the failed ones first, with the reason and a *Details* sheet holding its log.
+- **Install from a file** through Android's picker (no storage permission; Phase 3's broker), with the manifest shown before anything is written: what it contributes, what it asks for, and what the app cannot promise ("it runs with CodeForge's own access to your files").
+- **The grant dialog** names each permission in plain words, and nothing is granted by default beyond what the contribution needs to exist. Grants are listed and revocable in Settings → Extensions; revoking one disables what needs it, and says so.
+- **Accessibility and goldens** as every other panel has (labels, 48 dp targets, 1.3× text).
+- **Honest copy everywhere:** SECURITY §1's sentence, in the user's words, on the grant dialog and in Settings.
+
+### W5 — Tier 1: the extension host and the API (2 sessions) → G5
+
+- **The host** (whatever W1 chose), one for all enabled extensions or one per extension, as the measurements decide: started on the first activation event, not with the app; stopped when the last extension that needs it is disabled or idle.
+- **The protocol:** a versioned, typed message pair as the editor's and the LSP's are, with fixtures run on both sides; every call names its extension, and the host refuses a call an extension has no grant for — **the check is in the app, never in the extension's own process**.
+- **The API surface for v1:** `commands.register/execute` (into the real command registry, so an extension's command is in the palette), `ui.notify/quickPick/statusBar`, `workspace.readFile/list/onChange` (within the open project, within the grant), `editor.insert/selection/decorate`, `storage.get/set` (the extension's own small key-value store). Anything not on the list does not exist; `terminal.spawn` and `network` are §10's question.
+- **Activation events:** `onCommand:`, `onLanguage:`, `onStartupFinished` — lazy, so an installed extension that is never needed costs nothing but its manifest.
+- **Quotas and failure:** a memory cap, a timeout per call, a cap on how often an extension may be restarted, and a crash that disables the extension with its reason on the panel while the IDE goes on. A wedged extension is ended with its whole tree.
+
+### W6 — The extension gate on real targets (1–2 sessions) → G6
+
+- **The emulator gate's new `ext` group,** in the real app: a Tier-0 package installed from a file, the theme applied, snippets offered, icons changed, the whole thing disabled, enabled and uninstalled with nothing left behind; a Tier-1 package installed, its command run from the palette, its view drawn, its permission refused when revoked; a deliberately bad package corpus refused one by one (a zip bomb, a `..` path, a symlink, an unknown field, a bad `api`, a broken digest, a theme that fails contrast); and an extension that crashes, loops and allocates — each contained, with the app still drawing.
+- **Test Lab's Pixel 8a** runs `phone_ext_test.dart`, judged on the budgets §10 item 4 settles.
+- **For the owner's phone** (W7's checklist): installing a real package by hand, the grant dialog on a phone screen, a theme on a real display, and an extension that misbehaves.
+
+### W7 — Docs and the phase exit (1 session) → G7
+
+- **The docs:** EXTENSION_API v1 (rewritten), ADR-0017, SECURITY §5 as built (with its threat table, as §2.3 and §2.4 have), ARCHITECTURE, UI_DESIGN_SYSTEM, PERFORMANCE, TESTING, BUILD_AND_RELEASE, REPOSITORY_STRUCTURE, TECH_STACK, `docs/store` (what extensions mean for Play's answers), ROADMAP, README, CHANGELOG, AGENTS' documentation map.
+- **The exit:** PHASE_8_REPORT, PHASE_8_PHONE_CHECKLIST and the exit gate.
+
+## 4. Deliverables
+
+- `ExtensionHostTest` and its numbers; ADR-0017; EXTENSION_API.md v1.
+- The `.cfext` format, the manifest schema, the installer, the register and `ExtensionService` with its fake.
+- Tier 0: themes, file icons, snippets, keymaps, and a simple language if it fits.
+- The Extensions panel, install from a file, the grant dialog, Settings → Extensions.
+- Tier 1: the host, the protocol, the API surface, activation, quotas and containment.
+- The `ext` gate group, `phone_ext_test.dart`, and the bad-package corpus.
+- SECURITY §5 as built, PHASE_8_REPORT and PHASE_8_PHONE_CHECKLIST.
+
+## 5. Acceptance criteria (measurable gates)
+
+| Gate | Criterion | Evidence |
+|---|---|---|
+| **G1 Host** | The three candidates measured on API 26 to 36 and the arm64 phone: start, memory, round-trip, and what a crash takes with it (the renderer count for the WebView candidate). ADR-0017 records the choice with the numbers, and EXTENSION_API v1 is written from it | the runtime legs, Test Lab, ADR-0017 |
+| **G2 Package** | Every bad package in the corpus is refused with its reason and leaves nothing behind; a good one installs atomically, is listed, and survives a restart; uninstall leaves no file, grant or state | CI (JVM and Dart), the phase gate |
+| **G3 Tier 0** | A theme, icons, snippets and a keymap take effect without a restart and go cleanly; a theme failing 4.5:1 is refused with the pair named; goldens for both themes | CI, goldens, the phase gate's `ext` group |
+| **G4 Screen and grants** | In the real app: installed from a file, granted, listed, disabled, enabled, uninstalled; a revoked grant disables what needed it and says so; labels and 48 dp targets at 1.3× text | the phase gate's `ext` group, widget tests, goldens |
+| **G5 Tier 1** | An extension's command appears in the palette and runs; the API answers only what is granted; an extension that crashes, loops or allocates is contained and the IDE goes on; nothing of it is left running | the phase gate's `ext` group, CI |
+| **G6 Budgets** | On the arm64 phone: the budgets as decided (§10, item 4). On the emulator: the same figures recorded | Test Lab, the phase gate |
+| **G7 Docs** | EXTENSION_API v1, ADR-0017, SECURITY §5 as built with its threats, the docs synced, PHASE_8_REPORT and the phone checklist written | the documents |
+
+Each work package ends as Phase 7's did: CI green, the phase gate, a `[testlab]` run in its own commit when the phone is involved, the docs updated, a report in chat, then the owner's "next".
+
+## 6. Tests
+
+| New suite | Where |
+|---|---|
+| JVM: the package reader (the bad corpus), the installer's atomicity, the host's process handling | CI's quality job |
+| Instrumented: `ExtensionHostTest` (W1), then the installer against the real filesystem | the runtime legs, Test Lab |
+| Dart: the manifest schema, the register, the grants, the contribution points, the panel, the dialogs; goldens | CI |
+| vitest: snippets, the simple-language compiler, and any new protocol types | CI's editor job |
+| Integration: `ext_test.dart` | the phase gate |
+| `phone_ext_test.dart` | Test Lab |
+
+## 7. Documentation
+
+EXTENSION_API (rewritten as v1), ADR-0017 (new), SECURITY §1 and §5, ARCHITECTURE, UI_DESIGN_SYSTEM (themes from a package), EDITOR_ARCHITECTURE (snippets, simple languages), PERFORMANCE (the extension budgets), TESTING, BUILD_AND_RELEASE, REPOSITORY_STRUCTURE, TECH_STACK, THIRD_PARTY_NOTICES (written by CI, if W1 adds a dependency), AGENTS' documentation map, docs/store (the listing and the data safety form, if extensions change an answer), ROADMAP, README, CHANGELOG, PHASE_8_REPORT, PHASE_8_PHONE_CHECKLIST.
+
+## 8. Known limitations (planned) and out of scope
+
+- **An extension is not sandboxed from the user's own data** (SECURITY §1). Whatever runs it shares the app's UID. The permission system is a policy layer with quotas and a bridged API, and every document and dialog says exactly that.
+- **No Marketplace compatibility,** and no VS Code API. A manifest subset mapping is a later phase's choice, if ever.
+- **No background extensions:** nothing runs while the app is not running, and nothing starts with the app.
+- **One view at most** from a Tier 1 extension, in the panel it declares; no new editors, no new activity bars.
+- **No native code, no new runtime packages** from an extension, in any tier.
+- **Updates are explicit:** the user installs a new version, and the old one's grants are re-asked when it asks for more.
+- **What ships with the app:** CodeForge's own themes stay built in. Extensions add; they do not replace what is there.
+
+## 9. Risks & mitigations
+
+| Risk | Mitigation |
+|---|---|
+| "Crash-isolated" cannot be met in the app's process, or the WebView's shared renderer | W1 measures all three candidates before anything is built; ADR-0017 records what is true, and the claim in the docs matches it |
+| Play's rule on downloaded executable code (PHASE_5_PLAN §9, the open queue item) | v1 installs from a file the user already has. Any catalogue is reviewed, hash-pinned and explicit, and the owner decides it (§10, item 3) before it is built |
+| A malicious or careless package damages the install | Every entry checked before it is written, atomic staging, no links, no executable bits, caps on size and count; the bad corpus is a gate |
+| A theme makes text unreadable | The contrast gate runs at install, as it runs in CI for ours |
+| An extension's memory or loop freezes the app | Quotas and a timeout per call; a wedged extension ended with its tree; the frames measured on the phone while extensions work |
+| The API surface grows past what can be reviewed | v1's list is closed in W5 and written in EXTENSION_API; anything else needs an ADR |
+| The editor page grows past its budget | Snippets and the simple language use packages already in the bundle; the size is recorded at every build |
+| Test Lab's five daily tests, and its end on 2027-09-30 | One phone run per gate, as before; ROADMAP's queue holds the successor |
+
+## 10. Owner actions and decisions, in order
+
+1. **Phase 7 accepted on 2026-11-29** (the owner's "next", after the exit gate passed). Its phone checklist and the earlier ones are still open, and non-blocking.
+2. **Where an extension's code runs** (ADR-0017), after W1's numbers:
+   - **(a) A node process under the sealed runtime** — a real OS process, ended with its tree, with the limits Phase 6 measured; costs a process's memory and a start-up.
+   - **(b) A hidden WebView page** — no new dependency, but it joins the renderer the editor already uses, so a crash there is probably the editor's crash too (W1 measures it).
+   - **(c) QuickJS in the app's process** — the smallest and fastest, with an instruction budget; new native code in the APK, and no isolation at all.
+   - **The agent expects to recommend (a)** on today's evidence, and will bring W1's numbers with the recommendation.
+3. **Distribution and trust** (EXTENSION_API §5), by W2:
+   - **(a) Sideload only** in Phase 8: a `.cfext` the user already has, through Android's picker.
+   - **(b)** (a), plus a curated index in this repository — PR-reviewed, hashes pinned, downloaded only when the user asks.
+   - **The agent recommends (a) for Phase 8,** with (b) designed but not built, because it touches Play's rule on downloaded executable code and the licence review.
+4. **The extension budgets,** proposed at W1's end from its numbers: activation to a command being ready, memory per extension, the app's frames while an extension works, and the install's time — which are judged and which are only recorded.
+5. **The permissions a v1 extension may ask for:** whether `terminal.spawn` and `network` are grantable at all in Phase 8, or whether v1 stops at the workspace, the editor, the UI and its own storage. The agent recommends stopping there, and adding the other two when there is a reason the user can see.
+6. **Non-blocking, carried from Phase 7:** the phone sessions; the first release (the keys and the licence review); Play's account, testers, forms and declarations; what runs the arm64 tests after Test Lab.
+7. **Left to the agent,** unless the owner wants them: the package format's details, the manifest's field names, the API's exact shapes, the panel's layout, the quotas' numbers, and how a failed extension is shown.

@@ -1,6 +1,6 @@
 # Phase 7 Report — Git & Source Control
 
-**Status:** **Complete on 2026-11-28, awaiting the owner's acceptance.** All seven gates are met (§4). The phone session (§8) and the owner's release and Play actions (§10) are still open, and non-blocking · **Date:** 2026-11-28 · **Branch:** `arena/f57c33ee-codeforge`
+**Status:** **Accepted by the owner on 2026-11-29** (the owner's "next", on the exit gate's green run). All seven gates are met (§4). The phone session (§8) and the owner's release and Play actions (§10) are still open, and non-blocking · **Date:** 2026-11-28 · **Branch:** `arena/f57c33ee-codeforge`
 **Plan:** [PHASE_7_PLAN.md](PHASE_7_PLAN.md) · **Spec:** §8 Phase 7 (Git and source control), §7 (security), §9 (performance: measure, never assume) · **Rule:** every claim below cites a CI run, a phase gate or an evidence commit. Where something was not measured or not met, this report says so.
 
 ---
@@ -240,7 +240,7 @@ Phase 6's exit gate: 1,185 ms. Phase 7: W1 1,365 ms; W2 1,300 ms; W6 1,247 ms (S
 - the panel, the explorer and the status strip now have three real contributors (files, languages, Git), which is the pattern an extension point has to fit.
 
 **For the owner:**
-1. **Accept Phase 7,** or ask for changes.
+1. ~~**Accept Phase 7,** or ask for changes.~~ **Accepted on 2026-11-29:** the owner's "next", after the exit gate passed (§4).
 2. **The phone session:** [PHASE_7_PHONE_CHECKLIST.md](PHASE_7_PHONE_CHECKLIST.md) (about 25 minutes), with the Phase 3, 4, 5 and 6 checklists, on the exit gate's APK (§6). It is the only place an SSH clone against a real host, a real network and a real keyboard are proven.
 3. **The first release** (BUILD_AND_RELEASE §5):
    - the upload key and the release key, as eight repository secrets;
@@ -253,4 +253,4 @@ Phase 6's exit gate: 1,185 ms. Phase 7: W1 1,365 ms; W2 1,300 ms; W6 1,247 ms (S
    - the special-use declaration, drafted in [listing.md](../store/listing.md), whose description now has a SOURCE CONTROL block.
 5. **Later:** what runs the arm64 tests after Test Lab, before 2027-09-30; the commit box under ten thousand changes (§9.2); hunk staging, stash and a history graph, each a phase's choice.
 
-Phase 8's plan is written when the owner says so.
+Phase 8's plan: [PHASE_8_PLAN.md](PHASE_8_PLAN.md), written on 2026-11-29.

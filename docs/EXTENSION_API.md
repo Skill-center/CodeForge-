@@ -1,6 +1,6 @@
 # Extension API
 
-**Status:** Phase 0 design seed · Implementation Phase 8 · Full API spec + interpreter decision finalized at Phase 8 start
+**Status:** Phase 0 design seed · **Phase 8 is planned ([PHASE_8_PLAN.md](phases/PHASE_8_PLAN.md), 2026-11-29)** and rewrites this document as v1 in its W7, from W1's measurements and ADR-0017 (where an extension's code runs). Until then every line below is a seed, not a promise: the host, the permission list and the distribution route are W1's, W5's and the owner's (PHASE_8_PLAN §10)
 
 ---
 
