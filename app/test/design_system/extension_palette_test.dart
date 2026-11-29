@@ -4,6 +4,7 @@ library;
 
 import 'dart:convert';
 
+import 'package:codeforge/core/errors/failure.dart';
 import 'package:codeforge/core/extensions/extension_theme.dart';
 import 'package:codeforge/design_system/theme/extension_palette.dart';
 import 'package:codeforge/design_system/tokens/colors.dart';

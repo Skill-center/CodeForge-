@@ -144,8 +144,9 @@ final class TestHarness {
   /// test says so.
   final List<InstalledExtension> extensions;
 
-  /// Their Tier 0 files, by absolute path — `<root>/<path inside the
-  /// package>` — so a test contributes a theme without touching a disk.
+  /// Their Tier 0 files, by absolute path: an extension's `root`, then the
+  /// path inside its package — so a test contributes a theme without
+  /// touching a disk.
   final Map<String, String> extensionFiles;
 
   /// Every scripted terminal page created through this harness, newest last.

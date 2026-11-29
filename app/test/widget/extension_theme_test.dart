@@ -10,11 +10,11 @@ library;
 
 import 'dart:convert';
 
+import 'package:codeforge/application/settings_controller.dart';
 import 'package:codeforge/core/extensions/extension_manifest.dart';
 import 'package:codeforge/core/extensions/extension_state.dart';
 import 'package:codeforge/design_system/theme/extension_palette.dart';
 import 'package:codeforge/design_system/tokens/colors.dart';
-import 'package:codeforge/application/settings_controller.dart';
 import 'package:codeforge/features/settings/appearance_screen.dart';
 import 'package:codeforge/features/workbench/panels/editor_appearance.dart';
 import 'package:codeforge/features/workbench/workbench_screen.dart';
@@ -45,8 +45,8 @@ String _themeFile(CfColors colors, {required bool dark}) => jsonEncode({
 });
 
 InstalledExtension _extension() {
-  return InstalledExtension(
-    manifest: const ExtensionManifest(
+  return const InstalledExtension(
+    manifest: ExtensionManifest(
       id: 'acme.midnight',
       version: '1.0.0',
       api: '1',
@@ -68,7 +68,7 @@ InstalledExtension _extension() {
       permissions: <String>[],
       activationEvents: <String>[],
     ),
-    entry: const ExtensionEntry(
+    entry: ExtensionEntry(
       id: 'acme.midnight',
       version: '1.0.0',
       state: ExtensionState.enabled,
@@ -78,7 +78,7 @@ InstalledExtension _extension() {
 }
 
 TestHarness _harness() => TestHarness(
-  shell: ShellState(lastRoute: '/settings/appearance'),
+  shell: const ShellState(lastRoute: '/settings/appearance'),
   extensions: [_extension()],
   extensionFiles: {
     '$_root/themes/midnight.json': _themeFile(_midnight, dark: true),
@@ -113,7 +113,7 @@ void main() {
     );
 
     // The user picks the theme in Settings; the page is not told separately.
-    ProviderScope.containerOf(
+    await ProviderScope.containerOf(
       tester.element(find.byType(WorkbenchScreen)),
       listen: false,
     ).read(settingsControllerProvider.notifier).setThemeExtension(_key);
@@ -197,7 +197,9 @@ void main() {
   testWidgets('nothing installed leaves Appearance as it was', (tester) async {
     setSurface(tester, 412, 915);
     await tester.pumpWidget(
-      TestHarness(shell: ShellState(lastRoute: '/settings/appearance')).app(),
+      TestHarness(
+        shell: const ShellState(lastRoute: '/settings/appearance'),
+      ).app(),
     );
     await tester.pumpAndSettle();
     expect(find.text('From an extension'), findsNothing);

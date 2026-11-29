@@ -16,6 +16,7 @@ library;
 
 import 'dart:io';
 
+import '../../core/errors/failure.dart';
 import '../../core/extensions/extension_state.dart';
 import '../../core/extensions/extension_theme.dart';
 import '../../core/logging/logger.dart';
