@@ -85,9 +85,10 @@ void main() {
 
   group('the loader reads what is switched on', () {
     test('an enabled extension contributes its theme', () {
-      final loaded = _loaderOver({
+      final loader = _loaderOver({
         '/ext/themes/midnight.json': _themeFile(midnight, dark: true),
-      }).load([
+      });
+      final loaded = loader.load([
         _installed(_manifest('tests.midnight', themes: [_midnight])),
       ]);
       expect(loaded.problems, isEmpty);
@@ -102,9 +103,10 @@ void main() {
     });
 
     test('a disabled extension contributes nothing', () {
-      final loaded = _loaderOver({
+      final loader = _loaderOver({
         '/ext/themes/midnight.json': _themeFile(midnight, dark: true),
-      }).load([
+      });
+      final loaded = loader.load([
         _installed(
           _manifest('tests.midnight', themes: [_midnight]),
           state: ExtensionState.disabled,
@@ -139,10 +141,11 @@ void main() {
 
     test('a theme this build refuses names the pair, and the rest load', () {
       final dim = midnight.copyWith(textSecondary: const Color(0xFF2A2F38));
-      final loaded = _loaderOver({
+      final loader = _loaderOver({
         '/ext/themes/midnight.json': _themeFile(midnight, dark: true),
         '/ext/themes/dim.json': _themeFile(dim, dark: true, name: 'Dim'),
-      }).load([
+      });
+      final loaded = loader.load([
         _installed(
           _manifest(
             'tests.midnight',
@@ -165,9 +168,10 @@ void main() {
     });
 
     test('a file that disagrees with the manifest about dark is refused', () {
-      final loaded = _loaderOver({
+      final loader = _loaderOver({
         '/ext/themes/midnight.json': _themeFile(midnight, dark: false),
-      }).load([
+      });
+      final loaded = loader.load([
         _installed(_manifest('tests.midnight', themes: [_midnight])),
       ]);
       expect(loaded.themes, isEmpty);
@@ -175,10 +179,11 @@ void main() {
     });
 
     test('two extensions keep their own keys', () {
-      final loaded = _loaderOver({
+      final loader = _loaderOver({
         '/one/themes/midnight.json': _themeFile(midnight, dark: true),
         '/two/themes/midnight.json': _themeFile(midnight, dark: true),
-      }).load([
+      });
+      final loaded = loader.load([
         _installed(_manifest('tests.one', themes: [_midnight]), root: '/one'),
         _installed(_manifest('tests.two', themes: [_midnight]), root: '/two'),
       ]);
@@ -218,12 +223,10 @@ void main() {
 
     test('choosing a contributed theme repaints, with no restart', () async {
       container = build(
-        installed: [_installed(_manifest('tests.midnight', themes: [
-          _midnight,
-        ]))],
-        files: {
-          '/ext/themes/midnight.json': _themeFile(midnight, dark: true),
-        },
+        installed: [
+          _installed(_manifest('tests.midnight', themes: [_midnight])),
+        ],
+        files: {'/ext/themes/midnight.json': _themeFile(midnight, dark: true)},
       );
       expect(container.read(appThemeProvider).isContributed, isFalse);
 
@@ -248,18 +251,16 @@ void main() {
       final extension = _manifest('tests.midnight', themes: [_midnight]);
       container = build(
         installed: [_installed(extension)],
-        files: {
-          '/ext/themes/midnight.json': _themeFile(midnight, dark: true),
-        },
+        files: {'/ext/themes/midnight.json': _themeFile(midnight, dark: true)},
       );
       await container
           .read(settingsControllerProvider.notifier)
           .setThemeExtension('tests.midnight/midnight');
       expect(container.read(appThemeProvider).isContributed, isTrue);
 
-      container
-          .read(installedExtensionsProvider.notifier)
-          .replace([_installed(extension, state: ExtensionState.disabled)]);
+      container.read(installedExtensionsProvider.notifier).replace([
+        _installed(extension, state: ExtensionState.disabled),
+      ]);
 
       final theme = container.read(appThemeProvider);
       expect(theme.isContributed, isFalse);
@@ -269,9 +270,7 @@ void main() {
     });
 
     test('a light theme fixes the mode to light', () async {
-      final day = CfColors.light.copyWith(
-        surfaceBase: const Color(0xFFFFFDF7),
-      );
+      final day = CfColors.light.copyWith(surfaceBase: const Color(0xFFFFFDF7));
       container = build(
         installed: [
           _installed(
@@ -301,14 +300,16 @@ void main() {
       );
     });
 
-    test('a key naming nothing installed is kept and simply not found',
-        () async {
-      container = build();
-      await container
-          .read(settingsControllerProvider.notifier)
-          .setThemeExtension('tests.gone/midnight');
-      expect(container.read(appThemeProvider).isContributed, isFalse);
-      expect(store.load().themeExtension, 'tests.gone/midnight');
-    });
+    test(
+      'a key naming nothing installed is kept and simply not found',
+      () async {
+        container = build();
+        await container
+            .read(settingsControllerProvider.notifier)
+            .setThemeExtension('tests.gone/midnight');
+        expect(container.read(appThemeProvider).isContributed, isFalse);
+        expect(store.load().themeExtension, 'tests.gone/midnight');
+      },
+    );
   });
 }

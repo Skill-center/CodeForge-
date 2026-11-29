@@ -25,7 +25,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'test_harness.dart';
 
-const String _root = '/data/user/0/dev.codeforge.app/files/codeforge/'
+const String _root =
+    '/data/user/0/dev.codeforge.app/files/codeforge/'
     'extensions/acme.midnight';
 
 /// How the settings name this theme: the extension's id, then the theme's.

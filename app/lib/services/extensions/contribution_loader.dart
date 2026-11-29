@@ -124,8 +124,7 @@ final class ContributionLoader {
     final themes = <ContributedTheme>[];
     final problems = <ContributionProblem>[];
     for (final extension in installed) {
-      if (extension.state != ExtensionState.enabled ||
-          extension.root.isEmpty) {
+      if (extension.state != ExtensionState.enabled || extension.root.isEmpty) {
         continue;
       }
       for (final contribution in extension.manifest.contributes.themes) {

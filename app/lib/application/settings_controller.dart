@@ -41,9 +41,7 @@ final class SettingsController extends Notifier<AppSettings> {
   /// Nothing is validated here: a key that names nothing installed simply
   /// finds nothing, and the app paints with its own.
   Future<void> setThemeExtension(String key) => _persist(
-    state.copyWith(
-      themeExtension: key.length <= maxThemeKeyLength ? key : '',
-    ),
+    state.copyWith(themeExtension: key.length <= maxThemeKeyLength ? key : ''),
   );
 
   Future<void> setEditorFontSize(double size) => _persist(

@@ -85,8 +85,7 @@ void main() {
 
     test('a contributed theme is remembered, and a silly one dropped', () {
       expect(const AppSettings().themeExtension, '');
-      const chosen =
-          '{"schemaVersion":1,"data":{"themeExtension":"a.b/dark"}}';
+      const chosen = '{"schemaVersion":1,"data":{"themeExtension":"a.b/dark"}}';
       expect(decodeSettings(chosen).themeExtension, 'a.b/dark');
       const number = '{"schemaVersion":1,"data":{"themeExtension":7}}';
       expect(decodeSettings(number).themeExtension, '');
