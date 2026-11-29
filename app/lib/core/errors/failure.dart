@@ -503,11 +503,7 @@ enum ExtensionProblem {
 /// W2). [problem] is why; [message] names the offending field or path and
 /// is what the user is shown.
 final class ExtensionFailure extends Failure {
-  const ExtensionFailure(
-    super.message, {
-    required this.problem,
-    super.cause,
-  });
+  const ExtensionFailure(super.message, {required this.problem, super.cause});
 
   final ExtensionProblem problem;
 

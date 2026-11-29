@@ -1,6 +1,6 @@
 # Extension API
 
-**Status:** **v1, written in Phase 8 W1 (2026-11-29)** from the spike's measurements and [ADR-0017](adr/0017-extension-host.md), which chose where an extension's code runs. This replaces the Phase 0 seed. The parts still open are marked **open (W…)** or **owner (§10)**, and each names where it is settled: [PHASE_8_PLAN.md](phases/PHASE_8_PLAN.md). Nothing described here is built yet — W2 begins the package and the installer.
+**Status:** **v1, written in Phase 8 W1 (2026-11-29); §2, §3 and §8 are as built in W2** from the spike's measurements and [ADR-0017](adr/0017-extension-host.md), which chose where an extension's code runs. This replaces the Phase 0 seed. The parts still open are marked **open (W…)** or **owner (§10)**, and each names where it is settled: [PHASE_8_PLAN.md](phases/PHASE_8_PLAN.md). The package, the manifest, the installer and the register are built (W2); the contributions themselves begin in W3.
 
 **Read with:** [SECURITY.md](SECURITY.md) §1 and §5 (what is isolated and what is not), [ARCHITECTURE.md](ARCHITECTURE.md), [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) (the tokens a theme replaces), [EDITOR_ARCHITECTURE.md](EDITOR_ARCHITECTURE.md) (the page a snippet or a language reaches), [ADR-0015](adr/0015-language-servers.md) (the host pattern this reuses).
 
@@ -17,14 +17,34 @@ Extensions are **declarative-first, code-second**.
 
 ## 2. The package
 
-A `.cfext` file is a zip holding `extension.json`, the assets it contributes and, for Tier 1, one bundled JavaScript file. The installer refuses, with the reason named, a package that:
+A `.cfext` file is a zip holding `extension.json`, the assets it contributes and, for Tier 1, one bundled JavaScript file. **Built in W2** (`android/…/extensions/ExtensionPackage.kt`, `ExtensionInstaller.kt`).
 
-- has no valid `extension.json`, or one with an unknown field (a package built for a later API must not half-install);
-- holds an absolute path, a `..` segment, a symbolic link, or an executable bit;
-- passes the caps on entry count, uncompressed size or compression ratio (a zip bomb is refused by arithmetic, before anything is written);
-- declares an `api` this app does not speak, or `engines.codeforge` this build does not satisfy.
+A package arrives from a file picker — from the web, from a chat app, from anywhere. It is not signed and not reviewed, so it is judged **from the zip's central directory, before a byte is inflated**, and the reader parses that directory itself: `java.util.zip` does not expose an entry's unix mode, and the unix mode is where a symlink and an executable bit live.
 
-Exact caps and the schema: **open (W2)**.
+| Refused | Code |
+|---|---|
+| not a zip, truncated, Zip64, split, encrypted, a method other than store or deflate | `unreadable` |
+| an absolute path, a `..` or `.` or empty segment, a backslash, a control character, a name that is not UTF-8, the same name twice (in any case) | `unsafe` |
+| a symbolic link, or any executable bit — an extension's code is JavaScript the host runs, never a file the system executes | `unsafe` |
+| a body that disagrees with the directory: an entry listed and not carried, carried and not listed, or not the size the directory claims | `unsafe`, `too_large`, `unreadable` |
+| past a cap (below) | `too_large` |
+| no `extension.json`, a field this version does not know, a path the manifest names and the package does not carry | `malformed` |
+| another `api`, or an `engines.codeforge` this build does not satisfy | `incompatible` |
+| no room on the device | `storage` |
+
+| Cap | Value | Why |
+|---|---|---|
+| the `.cfext` file | 16 MiB | a theme pack is kilobytes; a bundled Tier 1 extension, tens of them |
+| entries | 2,000 | Pyright is 5,423 files; an extension is not a toolchain |
+| one file, unpacked | 8 MiB | the largest honest asset is an icon set |
+| everything, unpacked | 32 MiB | and it is enforced **while writing**, so a lying directory buys nothing |
+| `extension.json` | 64 KiB | |
+| a path | 180 characters, 12 deep | |
+| expansion of one entry | 500:1 past 1 MiB | the cheap refusal that happens before inflating; the size caps are what actually bound a bomb |
+
+**Install is atomic.** Files are written into `codeforge/extensions/.staging-<id>-<ms>/`, the marker is written last, and the folder is renamed into place; an upgrade moves the old copy to `.old-…` and deletes it only after the rename. So after any call an extension is **whole at its place or not there at all**, a failed upgrade leaves the working version working, and `sweep()` removes what an interrupted install left. Uninstall renames the folder aside and then deletes it, so it disappears at once.
+
+**Installing is not enabling.** A package arrives `disabled` with no permissions granted, whatever its manifest asks for (§9).
 
 ## 3. The manifest
 
@@ -36,7 +56,8 @@ Exact caps and the schema: **open (W2)**.
   "displayName": "Python Snippets",
   "description": "Snippets for Python, and a command to run the open file.",
   "publisher": "forge",
-  "engines": { "codeforge": ">=0.8" },
+  "engines": { "codeforge": ">=0.1" },
+  "main": "extension.js",
   "contributes": {
     "themes": [],
     "snippets": [{ "language": "python", "path": "snippets.json" }],
@@ -48,7 +69,22 @@ Exact caps and the schema: **open (W2)**.
 }
 ```
 
-`id` is reverse-DNS and checked; `version` is SemVer; `api` is the one version this phase speaks. Unknown fields are refused, not ignored. Validation runs in Dart and in Kotlin, each where it needs it.
+| Field | Rule |
+|---|---|
+| `id` | reverse-DNS, lower case, at most 64 characters, and it **begins with `publisher.`** |
+| `version` | SemVer, a pre-release tail allowed (`1.0.0-beta.1`) |
+| `api` | exactly `"1"`; anything else is `incompatible`, not malformed |
+| `displayName`, `description` | present, 60 and 200 characters, no control characters |
+| `publisher` | lower case, as in the id |
+| `engines.codeforge` | `>=x.y[.z]`, compared **by number** (`>=0.9` is satisfied by `0.10.0`) |
+| `main` | a plain relative path, and only when something contributed runs code |
+| `contributes` | at least one of the seven groups, at most 64 entries each, every `path` plain and relative and carried by the package |
+| `permissions` | a subset of `workspace.read`, `workspace.write`, `editor.write`; each asked for once |
+| `activationEvents` | `onStartupFinished`, `onCommand:<an id this package contributes>`, `onLanguage:<id>` — and a package that runs code must name at least one, or it could never start |
+
+Unknown fields are refused, not ignored, at every level: the manifest, `engines`, `contributes` and each contribution. A package built for a later API does not half-install.
+
+**Validation runs twice, on purpose.** Kotlin (`extensions/ExtensionManifest.kt`) decides whether a `.cfext` may be unpacked at all; Dart (`core/extensions/extension_manifest.dart`) decides what an installed extension may contribute to the app it is now part of — the folder on disk could have been left in any state by an interrupted upgrade or an inquisitive user. `test/core/extension_manifest_test.dart` reads the Kotlin source and holds the two vocabularies equal: the API version, the permissions, the problem codes and the manifest's fields.
 
 ## 4. What an extension may contribute
 
@@ -105,6 +141,8 @@ Measured on API 26 to 36 (phase gate `46265775352`): start 138 to 557 ms; ~50 Mi
 Install (a `.cfext` the user picks through Android's own picker) → validate (§2) → grant (§9) → activate lazily on `onCommand:`, `onLanguage:` or `onStartupFinished` → deactivate on disable, keeping its storage and grants → uninstall, which removes its files, its grants and its state.
 
 **Updates are explicit.** The user installs a new version; nothing updates itself, and a version that asks for more is granted again or not at all.
+
+**What the app remembers** (W2, `services/extensions/extension_register.dart`): per extension, its version, its state (`enabled`, `disabled`, `failed`, `incompatible`), the permissions granted and the last error — behind a versioned envelope beside the settings, written once per change. A register this build cannot read degrades to an empty one: every extension is then simply off, which is the safe end of the mistake, and no file is deleted. A grant for a permission that does not exist is dropped when the register is read; a state this build does not know reads as `disabled`, never as `enabled`.
 
 ## 9. Permissions and the grant
 

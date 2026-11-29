@@ -504,11 +504,12 @@ final class ExtensionManifest {
 
     final languages = <LanguageContribution>[];
     for (final language in _objects(contributes, 'languages')) {
-      _unknown(
-        language,
-        const <String>{'id', 'label', 'path', 'extensions'},
-        'a language',
-      );
+      _unknown(language, const <String>{
+        'id',
+        'label',
+        'path',
+        'extensions',
+      }, 'a language');
       final suffixes = <String>[];
       for (final suffix in _strings(language, 'extensions')) {
         if (!_fileExtension.hasMatch(suffix)) {

@@ -176,7 +176,7 @@ ROADMAP's gate for Phase 3. Written before the storage broker's code, and kept a
 
 **Limits.** Android caps how many grants an app keeps. Since W3 the app gives a grant back when its folder leaves the recents (*Remove from recents*), when a reconnect points the entry at another folder (the old place's grant), and when a folder picked for a reconnect is turned down. The broker logs how many grants it keeps after each take and release (`workspace_switch_test` and `home_launcher_test` check the releases). Providers other than the device's shared storage are best effort: the rules above apply to them, and the gate tests the device's own.
 
-## 5. Extension security model (Phase 8 W1 decided the host; the rest is being built)
+## 5. Extension security model (Phase 8: W1 decided the host, W2 built the package and the installer)
 
 Manifest-declared permissions (`workspace.read`, `workspace.write`, `editor.write` in v1; `terminal.spawn` and `network` are the owner's decision and are **not** in v1), an install-time grant dialog that names each in plain words, and grants listed and revocable in Settings.
 
@@ -186,6 +186,8 @@ Manifest-declared permissions (`workspace.read`, `workspace.write`, `editor.writ
 - **A hidden WebView page was measured and rejected:** two pages share one renderer, and ending it took both pages with it (API 34, 36) — an extension page's crash would be the editor's crash.
 - **An in-process interpreter was rejected for the same reason in a worse form:** a runaway thread survived `interrupt()` on every target.
 - **What the quotas do not cover yet:** memory outside V8's heap. `--max-old-space-size=64` lowered V8's reported limit to 160 MiB (from 1,076–1,083 MiB), but a `Buffer` is allocated where that limit cannot see it. A real memory quota is Phase 8 W5's.
+
+**What reaches the disk is decided before anything is written (W2, [EXTENSION_API.md](EXTENSION_API.md) §2).** A `.cfext` arrives from a file picker — unsigned, unreviewed — so it is read from the zip's central directory, which the installer parses itself because `java.util.zip` will not show an entry's unix mode, and a symlink and an executable bit are exactly what a sandbox must refuse. Refused with the reason named: an absolute path, a `..`, a backslash, a name that is not UTF-8 or appears twice, a symbolic link, any executable bit, an encrypted or unreadable entry, a body that disagrees with its own directory, a manifest field this version does not know, an `api` or an `engines.codeforge` this build does not speak. A bomb is refused by arithmetic (2,000 entries, 8 MiB a file, 32 MiB unpacked, 16 MiB a package, 500:1 of expansion), and the unpacked ceiling is enforced while writing as well. The install itself is atomic — staging, then a rename — so a stopped install leaves nothing and a failed upgrade leaves the working copy working. **Installing grants nothing:** a package arrives disabled with no permissions, and a grant for a permission that does not exist in v1 is dropped when the register is read.
 
 **Still not an OS sandbox** (§1): the host runs as the app's own user id. A crash is contained from the IDE, and not from other extensions in the same host. Themes, icons, snippets, keymaps and language definitions are declarative and run no code at all. Full spec: [EXTENSION_API.md](EXTENSION_API.md) v1.
 

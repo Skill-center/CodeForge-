@@ -93,7 +93,7 @@ Set<String> _quoted(String kotlin, String pattern) {
   final match = RegExp(pattern).firstMatch(kotlin);
   expect(match, isNotNull, reason: 'the Kotlin side no longer has $pattern');
   final quoted = <String>{};
-  for (final entry in RegExp('\"([^\"]+)\"').allMatches(match!.group(1)!)) {
+  for (final entry in RegExp('"([^"]+)"').allMatches(match!.group(1)!)) {
     quoted.add(entry.group(1)!);
   }
   return quoted;
