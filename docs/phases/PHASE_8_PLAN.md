@@ -1,6 +1,6 @@
 # Phase 8 Plan — Extensions
 
-**Status:** **Proposed on 2026-11-29,** the day Phase 7 was accepted, on the owner's "next" · **Spec reference:** §6.8 (extensions), §7 (security: an extension is not an OS sandbox), §9 (performance: measure, never assume) · **Architecture:** [EXTENSION_API.md](../EXTENSION_API.md) (the Phase 0 seed, rewritten here as v1), [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md) §1 and §5, [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md) (the tokens a theme would replace), [EDITOR_ARCHITECTURE.md](../EDITOR_ARCHITECTURE.md) (protocol v1), [LSP_ARCHITECTURE.md](../LSP_ARCHITECTURE.md) (the host pattern a code extension would reuse), [ADR-0005](../adr/0005-sealed-runtime.md), [ADR-0010](../adr/0010-distribution.md), [ADR-0011](../adr/0011-license.md) · **Builds on:** Phase 7 ([report](PHASE_7_REPORT.md)), Phase 6's server host, and the sealed runtime since Phase 4
+**Status:** **W1 in progress since 2026-11-29**, the day Phase 7 was accepted and this plan was proposed, on the owner's "next" · **Spec reference:** §6.8 (extensions), §7 (security: an extension is not an OS sandbox), §9 (performance: measure, never assume) · **Architecture:** [EXTENSION_API.md](../EXTENSION_API.md) (the Phase 0 seed, rewritten here as v1), [ARCHITECTURE.md](../ARCHITECTURE.md), [SECURITY.md](../SECURITY.md) §1 and §5, [UI_DESIGN_SYSTEM.md](../UI_DESIGN_SYSTEM.md) (the tokens a theme would replace), [EDITOR_ARCHITECTURE.md](../EDITOR_ARCHITECTURE.md) (protocol v1), [LSP_ARCHITECTURE.md](../LSP_ARCHITECTURE.md) (the host pattern a code extension would reuse), [ADR-0005](../adr/0005-sealed-runtime.md), [ADR-0010](../adr/0010-distribution.md), [ADR-0011](../adr/0011-license.md) · **Builds on:** Phase 7 ([report](PHASE_7_REPORT.md)), Phase 6's server host, and the sealed runtime since Phase 4
 
 ---
 
@@ -60,7 +60,9 @@ ROADMAP's row: *manifest + permissions; themes/snippets/commands install/remove/
 
 ## 3. Technical implementation (work packages)
 
-### W1 — Where an extension's code runs (1 session) 🔑 first → G1
+### W1 — Where an extension's code runs (1 session) 🔑 first → G1 · **running**
+
+**As built (W1):** the spike is `app/android/app/src/androidTest/kotlin/dev/codeforge/app/extensions/ExtensionHostTest.kt`, four tests, in the runtime legs (API 26, 27, 28, 34, 36) and in Test Lab's phone run; its figures land in `ci-results/runtime-gates/api-*/extension-host-report.txt` as `ext_*`, and three of them are required (`ext_node_beyond_cap_group_left`, `ext_node_killed_group_left`, `ext_node_runaway_group_left`, each 0: nothing left behind). Candidate (c) is measured honestly as a *floor* — the same message encoded, dispatched and decoded with no process boundary — because no engine is built yet, and no engine can beat its own floor.
 
 Everything after this depends on the answer, and ROADMAP's "crash-isolated" cannot be claimed without numbers.
 
