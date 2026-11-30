@@ -20,12 +20,8 @@ import 'package:flutter_test/flutter_test.dart';
 const String _controller = '../editor/src/editor/controller.ts';
 const String _lsp = '../editor/src/editor/lsp.ts';
 
-KeymapEntry _entry(
-  String source,
-  String label,
-  String key,
-  String command,
-) => KeymapEntry(source: source, label: label, key: key, command: command);
+KeymapEntry _entry(String source, String label, String key, String command) =>
+    KeymapEntry(source: source, label: label, key: key, command: command);
 
 void main() {
   group('a chord is one chord however it is written', () {

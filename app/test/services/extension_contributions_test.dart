@@ -498,7 +498,9 @@ void main() {
 
     test('no icon set chosen leaves the app\'s own glyphs alone', () {
       container = build(
-        installed: [_installed(_manifest('tests.kit', fileIcons: [_icons]))],
+        installed: [
+          _installed(_manifest('tests.kit', fileIcons: [_icons])),
+        ],
         files: {'/ext/icons/icons.json': _iconFile()},
       );
       expect(container.read(fileIconResolverProvider), isNull);
@@ -506,7 +508,9 @@ void main() {
 
     test('the chosen set answers only for the names it knows', () async {
       container = build(
-        installed: [_installed(_manifest('tests.kit', fileIcons: [_icons]))],
+        installed: [
+          _installed(_manifest('tests.kit', fileIcons: [_icons])),
+        ],
         files: {'/ext/icons/icons.json': _iconFile()},
       );
       await container

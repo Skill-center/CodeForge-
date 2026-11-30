@@ -23,8 +23,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'test_harness.dart';
 
-const String _root =
-    '${TestHarness.filesPath}/codeforge/extensions/acme.icons';
+const String _root = '${TestHarness.filesPath}/codeforge/extensions/acme.icons';
 
 const String _key = 'acme.icons/round';
 

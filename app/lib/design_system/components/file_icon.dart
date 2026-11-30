@@ -55,9 +55,8 @@ class CfFileIconScope extends InheritedWidget {
   final CfFileIconResolver resolve;
 
   /// The resolver in scope, or null when nothing contributes icons.
-  static CfFileIconResolver? of(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<CfFileIconScope>()
-      ?.resolve;
+  static CfFileIconResolver? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CfFileIconScope>()?.resolve;
 
   @override
   bool updateShouldNotify(CfFileIconScope oldWidget) =>

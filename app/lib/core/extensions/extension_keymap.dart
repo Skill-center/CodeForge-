@@ -217,8 +217,7 @@ ResolvedKeymap resolveKeymap(Iterable<KeymapEntry> entries) {
     // refused at install), but two keymaps may agree, and agreement is
     // not a disagreement.
     if (list.any(
-      (claim) =>
-          claim.command == entry.command && claim.source == entry.source,
+      (claim) => claim.command == entry.command && claim.source == entry.source,
     )) {
       continue;
     }
