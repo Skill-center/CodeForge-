@@ -795,6 +795,62 @@ data class ExportResultMessage (
     return "ExportResultMessage(exported=$exported, failures=$failures)"
   }
 }
+
+/**
+ * One file the user picked (Phase 8 W4): copied into the app's own cache
+ * first, so what is read cannot change under the reader, and so the rest
+ * of the app sees a plain path rather than a content URI.
+ *
+ * Generated class from Pigeon that represents data sent in messages.
+ */
+data class PickedFileMessage (
+  /**
+   * The copy, inside the app's cache folder; the caller deletes it when
+   * it is done, and the next pick clears whatever is left.
+   */
+  val path: String,
+  /** The file's name as its provider shows it ('' when it does not say). */
+  val name: String,
+  val bytes: Long
+)
+ {
+  companion object {
+    fun fromList(pigeonVar_list: List<Any?>): PickedFileMessage {
+      val path = pigeonVar_list[0] as String
+      val name = pigeonVar_list[1] as String
+      val bytes = pigeonVar_list[2] as Long
+      return PickedFileMessage(path, name, bytes)
+    }
+  }
+  fun toList(): List<Any?> {
+    return listOf(
+      path,
+      name,
+      bytes,
+    )
+  }
+  override fun equals(other: Any?): Boolean {
+    if (other == null || other.javaClass != javaClass) {
+      return false
+    }
+    if (this === other) {
+      return true
+    }
+    val other = other as PickedFileMessage
+    return StorageApiPigeonUtils.deepEquals(this.path, other.path) && StorageApiPigeonUtils.deepEquals(this.name, other.name) && StorageApiPigeonUtils.deepEquals(this.bytes, other.bytes)
+  }
+
+  override fun hashCode(): Int {
+    var result = javaClass.hashCode()
+    result = 31 * result + StorageApiPigeonUtils.deepHash(this.path)
+    result = 31 * result + StorageApiPigeonUtils.deepHash(this.name)
+    result = 31 * result + StorageApiPigeonUtils.deepHash(this.bytes)
+    return result
+  }
+  override fun toString(): String {
+    return "PickedFileMessage(path=$path, name=$name, bytes=$bytes)"
+  }
+}
 private open class StorageApiPigeonCodec : StandardMessageCodec() {
   override fun readValueOfType(type: Byte, buffer: ByteBuffer): Any? {
     return when (type) {
@@ -848,6 +904,11 @@ private open class StorageApiPigeonCodec : StandardMessageCodec() {
           ExportResultMessage.fromList(it)
         }
       }
+      139.toByte() -> {
+        (readValue(buffer) as? List<Any?>)?.let {
+          PickedFileMessage.fromList(it)
+        }
+      }
       else -> super.readValueOfType(type, buffer)
     }
   }
@@ -891,6 +952,10 @@ private open class StorageApiPigeonCodec : StandardMessageCodec() {
       }
       is ExportResultMessage -> {
         stream.write(138)
+        writeValue(stream, value.toList())
+      }
+      is PickedFileMessage -> {
+        stream.write(139)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -950,6 +1015,17 @@ interface StorageApi {
    * does not say), or null when the user backs out.
    */
   fun saveDocument(suggestedName: String, mimeType: String, bytes: ByteArray, initialUri: String?, callback: (Result<String?>) -> Unit)
+  /**
+   * Shows Android's open-document picker for one file (Phase 8 W4:
+   * Settings → Extensions → Install from a file), offering [mimeType]
+   * and, when [suffix] is not empty, refusing a name that does not end
+   * in it. The file is copied into the app's cache, which is what
+   * [PickedFileMessage.path] names; a file holding more than [maxBytes]
+   * is refused before it is copied. No grant is kept, and nothing
+   * outside the app is read again afterwards. Null when the user backs
+   * out.
+   */
+  fun pickDocument(mimeType: String, suffix: String, maxBytes: Long, callback: (Result<PickedFileMessage?>) -> Unit)
   /**
    * Starts change notices for the folder at [path] (Phase 3 W5): its
    * children query stays open, and the provider says when the rows behind
@@ -1284,6 +1360,28 @@ interface StorageApi {
             val bytesArg = args[2] as ByteArray
             val initialUriArg = args[3] as String?
             api.saveDocument(suggestedNameArg, mimeTypeArg, bytesArg, initialUriArg) { result: Result<String?> ->
+              val error = result.exceptionOrNull()
+              if (error != null) {
+                reply.reply(StorageApiPigeonUtils.wrapError(error))
+              } else {
+                val data = result.getOrNull()
+                reply.reply(StorageApiPigeonUtils.wrapResult(data))
+              }
+            }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.codeforge.StorageApi.pickDocument$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val mimeTypeArg = args[0] as String
+            val suffixArg = args[1] as String
+            val maxBytesArg = args[2] as Long
+            api.pickDocument(mimeTypeArg, suffixArg, maxBytesArg) { result: Result<PickedFileMessage?> ->
               val error = result.exceptionOrNull()
               if (error != null) {
                 reply.reply(StorageApiPigeonUtils.wrapError(error))

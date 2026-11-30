@@ -8,7 +8,6 @@
 library;
 
 import 'package:codeforge/core/errors/failure.dart';
-import 'package:codeforge/core/extensions/extension_manifest.dart';
 import 'package:codeforge/core/extensions/extension_state.dart';
 import 'package:codeforge/services/contracts.dart';
 import 'package:codeforge/services/extensions/extension_register.dart';
@@ -224,16 +223,9 @@ void main() {
 
     test('one built for a newer CodeForge is listed, not hidden', () async {
       final host = _FakeInstaller([
-        _package(
-          'acme.midnight',
-          '1.2.0',
-          _themeManifest(engines: '>=99.0'),
-        ),
+        _package('acme.midnight', '1.2.0', _themeManifest(engines: '>=99.0')),
       ]);
-      final service = HostExtensionService(
-        host,
-        InMemoryExtensionRegister(),
-      );
+      final service = HostExtensionService(host, InMemoryExtensionRegister());
 
       final listed = await service.installed();
       final extension = listed.valueOrNull!.single;
@@ -247,10 +239,7 @@ void main() {
         _package('acme.broken', '1.0.0', '{"id": "acme.broken"'),
         _package('acme.midnight', '1.2.0', _themeManifest()),
       ]);
-      final service = HostExtensionService(
-        host,
-        InMemoryExtensionRegister(),
-      );
+      final service = HostExtensionService(host, InMemoryExtensionRegister());
 
       final listed = await service.installed();
 
@@ -284,10 +273,7 @@ void main() {
         'The app could not read its own folder.',
         problem: ExtensionProblem.storage,
       );
-      final service = HostExtensionService(
-        host,
-        InMemoryExtensionRegister(),
-      );
+      final service = HostExtensionService(host, InMemoryExtensionRegister());
 
       final listed = await service.installed();
 
@@ -387,10 +373,7 @@ void main() {
   group('inspecting', () {
     test('reads the manifest without installing anything', () async {
       final host = _FakeInstaller()..inspects = _themeManifest();
-      final service = HostExtensionService(
-        host,
-        InMemoryExtensionRegister(),
-      );
+      final service = HostExtensionService(host, InMemoryExtensionRegister());
 
       final read = await service.inspect('/cache/picked/theme.cfext');
 
@@ -401,10 +384,7 @@ void main() {
     test('a package for a newer CodeForge is refused here', () async {
       final host = _FakeInstaller()
         ..inspects = _themeManifest(engines: '>=99.0');
-      final service = HostExtensionService(
-        host,
-        InMemoryExtensionRegister(),
-      );
+      final service = HostExtensionService(host, InMemoryExtensionRegister());
 
       final read = await service.inspect('/cache/picked/theme.cfext');
 

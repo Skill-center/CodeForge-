@@ -801,6 +801,66 @@ class ExportResultMessage {
   }
 }
 
+/// One file the user picked (Phase 8 W4): copied into the app's own cache
+/// first, so what is read cannot change under the reader, and so the rest
+/// of the app sees a plain path rather than a content URI.
+class PickedFileMessage {
+  PickedFileMessage({
+    required this.path,
+    required this.name,
+    required this.bytes,
+  });
+
+  /// The copy, inside the app's cache folder; the caller deletes it when
+  /// it is done, and the next pick clears whatever is left.
+  String path;
+
+  /// The file's name as its provider shows it ('' when it does not say).
+  String name;
+
+  int bytes;
+
+  List<Object?> _toList() {
+    return <Object?>[path, name, bytes];
+  }
+
+  Object encode() {
+    return _toList();
+  }
+
+  static PickedFileMessage decode(Object result) {
+    result as List<Object?>;
+    return PickedFileMessage(
+      path: result[0]! as String,
+      name: result[1]! as String,
+      bytes: result[2]! as int,
+    );
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  bool operator ==(Object other) {
+    if (other is! PickedFileMessage || other.runtimeType != runtimeType) {
+      return false;
+    }
+    if (identical(this, other)) {
+      return true;
+    }
+    return _deepEquals(path, other.path) &&
+        _deepEquals(name, other.name) &&
+        _deepEquals(bytes, other.bytes);
+  }
+
+  @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
+  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
+
+  @override
+  String toString() {
+    return 'PickedFileMessage(path: $path, name: $name, bytes: $bytes)';
+  }
+}
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -838,6 +898,9 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ExportResultMessage) {
       buffer.putUint8(138);
       writeValue(buffer, value.encode());
+    } else if (value is PickedFileMessage) {
+      buffer.putUint8(139);
+      writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
     }
@@ -866,6 +929,8 @@ class _PigeonCodec extends StandardMessageCodec {
         return ExportFailureMessage.decode(readValue(buffer)!);
       case 138:
         return ExportResultMessage.decode(readValue(buffer)!);
+      case 139:
+        return PickedFileMessage.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -1210,6 +1275,38 @@ class StorageApi {
       isNullValid: true,
     );
     return pigeonVar_replyValue as String?;
+  }
+
+  /// Shows Android's open-document picker for one file (Phase 8 W4:
+  /// Settings → Extensions → Install from a file), offering [mimeType]
+  /// and, when [suffix] is not empty, refusing a name that does not end
+  /// in it. The file is copied into the app's cache, which is what
+  /// [PickedFileMessage.path] names; a file holding more than [maxBytes]
+  /// is refused before it is copied. No grant is kept, and nothing
+  /// outside the app is read again afterwards. Null when the user backs
+  /// out.
+  Future<PickedFileMessage?> pickDocument(
+    String mimeType,
+    String suffix,
+    int maxBytes,
+  ) async {
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.codeforge.StorageApi.pickDocument$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
+      <Object?>[mimeType, suffix, maxBytes],
+    );
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
+    return pigeonVar_replyValue as PickedFileMessage?;
   }
 
   /// Starts change notices for the folder at [path] (Phase 3 W5): its

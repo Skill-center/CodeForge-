@@ -351,11 +351,7 @@ abstract class StorageApi {
   /// outside the app is read again afterwards. Null when the user backs
   /// out.
   @asyncCallback
-  PickedFileMessage? pickDocument(
-    String mimeType,
-    String suffix,
-    int maxBytes,
-  );
+  PickedFileMessage? pickDocument(String mimeType, String suffix, int maxBytes);
 
   /// Starts change notices for the folder at [path] (Phase 3 W5): its
   /// children query stays open, and the provider says when the rows behind

@@ -55,11 +55,8 @@ final class PigeonExtensionInstaller implements ExtensionInstallerHost {
       _call('inspect', _read, () => _api.inspect(path));
 
   @override
-  Future<Result<InstalledPackage>> install(String path) => _call(
-    'install',
-    _write,
-    () async => _package(await _api.install(path)),
-  );
+  Future<Result<InstalledPackage>> install(String path) =>
+      _call('install', _write, () async => _package(await _api.install(path)));
 
   @override
   Future<Result<void>> remove(String id) =>

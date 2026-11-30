@@ -219,14 +219,14 @@ Failure _pickRefused(Failure failure) {
   if (failure is! FileFailure) {
     return failure;
   }
-  final megabytes = maxExtensionPackageBytes ~/ (1024 * 1024);
+  const megabytes = maxExtensionPackageBytes ~/ (1024 * 1024);
   return switch (failure.problem) {
     FileProblem.wrongType => const ExtensionFailure(
       'That file is not a CodeForge extension: its name does not end '
       'in $extensionPackageSuffix.',
       problem: ExtensionProblem.malformed,
     ),
-    FileProblem.tooLarge => ExtensionFailure(
+    FileProblem.tooLarge => const ExtensionFailure(
       'That file is larger than $megabytes MB, which is more than an '
       'extension may be.',
       problem: ExtensionProblem.tooLarge,

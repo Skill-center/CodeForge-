@@ -12,7 +12,7 @@ void main() {
     });
 
     test('extensions report unavailable, and install nothing', () async {
-      final extensions = FakeExtensionService();
+      const extensions = FakeExtensionService();
       expect(extensions.available, isFalse);
       final installed = await extensions.installed();
       expect(installed.valueOrNull, isEmpty);
