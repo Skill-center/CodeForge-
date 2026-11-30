@@ -155,10 +155,18 @@ void main() {
     await tester.pumpWidget(harness.app());
     await tester.pumpAndSettle();
 
-    expect(find.text('File icons'), findsOneWidget);
+    // Appearance is a lazy list: on a phone the icon section is below
+    // what it has built, so scroll it into the viewport first.
     final row = find.byKey(const ValueKey('icon_extension_$_key'));
+    await tester.scrollUntilVisible(
+      row,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(row);
     await tester.pumpAndSettle();
+
+    expect(find.text('File icons'), findsOneWidget);
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(harness.settingsStore.load().iconExtension, _key);
@@ -180,6 +188,14 @@ void main() {
       TestHarness(
         shell: const ShellState(lastRoute: '/settings/appearance'),
       ).app(),
+    );
+    await tester.pumpAndSettle();
+    // Scroll the whole page, so this says the section is absent rather
+    // than merely below the fold.
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('toolbar_keys_tile')),
+      200,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
     expect(find.text('File icons'), findsNothing);

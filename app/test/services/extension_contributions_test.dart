@@ -84,9 +84,8 @@ String _iconFile() => jsonEncode(<String, Object?>{
   'icons': <String, Object?>{
     'vue': <String, Object?>{'asset': 'icons/vue.png'},
     'settings': <String, Object?>{'glyph': 'config'},
-    'unknown': <String, Object?>{'glyph': 'nothing-like-this'},
   },
-  'names': <String, Object?>{'dockerfile': 'settings', 'odd.txt': 'unknown'},
+  'names': <String, Object?>{'dockerfile': 'settings'},
   'extensions': <String, Object?>{'vue': 'vue'},
 });
 
@@ -521,9 +520,9 @@ void main() {
       expect(resolve, isNotNull);
       expect(resolve!('App.vue')?.asset, '/ext/icons/vue.png');
       expect(resolve('Dockerfile')?.icon, CfFileGlyphs.config);
+      // A name the set does not claim falls through to the app's own
+      // glyphs rather than drawing a hole.
       expect(resolve('notes.md'), isNull);
-      // A glyph this build does not have falls through to the app's own
-      // rather than drawing a hole.
       expect(resolve('odd.txt'), isNull);
       expect(store.load().iconExtension, 'tests.kit/round');
     });

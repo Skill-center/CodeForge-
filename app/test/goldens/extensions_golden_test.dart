@@ -56,7 +56,9 @@ final CfColors _daylight = CfColors.light.copyWith(
   accentEmberSoft: const Color(0x331B63D8),
   syntaxKeyword: const Color(0xFF1B4FBF),
   syntaxString: const Color(0xFF0F6B4F),
-  syntaxComment: const Color(0xFF66748A),
+  // 4.77:1 on this theme's sunken surface; #66748A reads 4.18:1, which
+  // the reader refuses, as it should.
+  syntaxComment: const Color(0xFF5F6B7D),
 );
 
 /// The file an extension would carry, as JSON, read back the way the app
