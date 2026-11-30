@@ -18,6 +18,7 @@ import '../features/settings/developer/editor_benchmark_screen.dart';
 import '../features/settings/developer/frame_timing_screen.dart';
 import '../features/settings/developer/log_viewer_screen.dart';
 import '../features/settings/editor_settings_screen.dart';
+import '../features/settings/extensions_screen.dart';
 import '../features/settings/runtime_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/settings/source_control_settings_screen.dart';
@@ -64,6 +65,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: 'editor',
             pageBuilder: (context, state) =>
                 _page(state, const EditorSettingsScreen()),
+          ),
+          // Phase 8 W4: what is installed, what it may do, and off again.
+          GoRoute(
+            path: 'extensions',
+            pageBuilder: (context, state) =>
+                _page(state, const ExtensionsScreen()),
           ),
           // Phase 7 W2: the identity commits are made with.
           GoRoute(

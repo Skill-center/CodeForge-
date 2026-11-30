@@ -9,8 +9,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/editor/journal.dart';
+import '../core/errors/failure.dart';
 import '../core/files/workspace_location.dart';
 import '../services/contracts.dart';
+import '../services/fakes.dart';
 import '../services/files/local_file_service.dart';
 import '../services/files/native/pigeon_storage_broker.dart';
 import '../services/files/project_storage.dart';
@@ -155,6 +157,26 @@ final lspServiceProvider = Provider<LspService>((ref) {
   ref.onDispose(() => unawaited(service.dispose()));
   return service;
 });
+
+/// Extensions on this device (Phase 8 W2–W4): what is installed, its
+/// state and its grants, over the Kotlin installer
+/// (android/…/extensions/ExtensionInstaller.kt). The host's channel is not
+/// wired yet, so this build answers honestly that nothing can be installed
+/// here; the panel says so rather than offering a button that cannot work.
+/// Tests override this with a scripted service.
+final extensionServiceProvider = Provider<ExtensionService>((ref) {
+  ref.keepAlive();
+  return const FakeExtensionService();
+});
+
+/// Android's document picker for a `.cfext`, for Settings → Extensions.
+/// Null where there is none — `flutter test`, and this build, until the
+/// installer's host is wired — and then the screen does not offer Install.
+typedef ExtensionFilePicker = Future<Result<String?>> Function();
+
+final extensionFilePickerProvider = Provider<ExtensionFilePicker?>(
+  (ref) => null,
+);
 
 /// The language servers' own files (Phase 6 W5): a definition in Python's
 /// stubs or TypeScript's `lib.d.ts` opens read-only. Tests override this.

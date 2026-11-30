@@ -12,6 +12,7 @@ import 'package:codeforge/application/documents/document_controller.dart';
 import 'package:codeforge/application/editor/find_controller.dart';
 import 'package:codeforge/application/git/git_panel_controller.dart';
 import 'package:codeforge/core/editor/large_files.dart';
+import 'package:codeforge/core/errors/failure.dart';
 import 'package:codeforge/core/files/workspace_location.dart';
 import 'package:codeforge/core/git/git_models.dart';
 import 'package:codeforge/design_system/components/dialogs.dart';
@@ -21,6 +22,7 @@ import 'package:codeforge/design_system/tokens/geometry.dart';
 import 'package:codeforge/features/settings/about_screen.dart';
 import 'package:codeforge/features/settings/appearance_screen.dart';
 import 'package:codeforge/features/settings/developer/log_viewer_screen.dart';
+import 'package:codeforge/features/settings/extensions_screen.dart';
 import 'package:codeforge/features/settings/source_control_settings_screen.dart';
 import 'package:codeforge/features/workbench/panels/editor_pane.dart';
 import 'package:codeforge/services/settings/settings_model.dart';
@@ -30,9 +32,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/extension_samples.dart';
 import '../support/fake_storage_broker.dart';
 import '../support/memory_file_service.dart';
 import '../support/memory_project_storage.dart';
+import '../support/scripted_extension_service.dart';
 import '../support/scripted_git_service.dart';
 import 'test_harness.dart';
 import 'workbench_dialogs.dart';
@@ -235,7 +239,37 @@ const List<_SettingsPage> _settingsPages = [
   (title: 'Source control', screen: SourceControlSettingsScreen),
   // Settings → Developer (Phase 3 W6).
   (title: 'Log viewer', screen: LogViewerScreen),
+  // Settings → Extensions (Phase 8 W4), with nothing installed.
+  (title: 'Extensions', screen: ExtensionsScreen),
 ];
+
+/// Settings → Extensions over a device with one of every state (Phase 8
+/// W4): a failed one, one for another version, one waiting for an answer
+/// and two that work, with grants that can be taken back and an installer
+/// that offers its button.
+Future<void> _pumpExtensions(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pumpWidget(
+    TestHarness(
+      shell: const ShellState(lastRoute: '/settings'),
+      extensions: sampleExtensions,
+      extensionService: ScriptedExtensionService(installed: sampleExtensions),
+      extensionFilePicker: () async => const Ok<String?>(pickedPath),
+    ).app(),
+  );
+  await tester.pumpAndSettle();
+  final tile = find.byKey(const ValueKey('settings_extensions'));
+  await tester.scrollUntilVisible(
+    tile,
+    120,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.ensureVisible(tile);
+  await tester.pumpAndSettle();
+  await tester.tap(tile);
+  await tester.pumpAndSettle();
+  expect(find.byType(ExtensionsScreen), findsOneWidget);
+}
 
 /// Settings scrolled to its Privacy section (Phase 3 W1): the backup row.
 Future<void> _pumpPrivacy(WidgetTester tester) async {
@@ -472,6 +506,23 @@ void main() {
       }
       await _flush(tester);
     });
+
+    testWidgets('extensions, one row in every state: no overflow', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      for (final (width, height) in _gateSizes) {
+        setSurface(tester, width, height);
+        await _pumpExtensions(tester);
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: 'extensions at ${width.toInt()}x${height.toInt()}',
+        );
+      }
+      await _flush(tester);
+    });
   });
 
   group('G7 labels and 48 dp targets', () {
@@ -666,6 +717,27 @@ void main() {
         await _openSettingsPage(tester, page);
         await _expectAccessibleTargets(tester);
       }
+      await _flush(tester);
+      semantics.dispose();
+    });
+
+    testWidgets('settings: extensions, and what one may do (Phase 8 W4)', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      setSurface(tester, 412, 915);
+      await _pumpExtensions(tester);
+      await _expectAccessibleTargets(tester);
+
+      // The dialog that asks for a permission is part of the screen: it
+      // is where the only irreversible answer on it is given.
+      await tester.tap(find.byKey(const ValueKey('extensions_install')));
+      await tester.pumpAndSettle();
+      final dialog = find.byKey(const ValueKey('extension_grant_dialog'));
+      expect(dialog, findsOneWidget);
+      await _expectAccessibleTargets(tester);
+      Navigator.of(tester.element(dialog)).pop();
+      await tester.pumpAndSettle();
       await _flush(tester);
       semantics.dispose();
     });

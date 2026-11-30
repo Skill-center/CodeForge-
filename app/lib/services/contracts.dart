@@ -11,6 +11,7 @@ library;
 import 'dart:typed_data';
 
 import '../core/errors/failure.dart';
+import '../core/extensions/extension_manifest.dart';
 import '../core/extensions/extension_state.dart';
 import '../core/files/file_stamp.dart';
 import '../core/files/text_codec.dart';
@@ -603,6 +604,12 @@ abstract interface class ExtensionService {
 
   /// What is installed, by id, with its state and grants.
   Future<Result<List<InstalledExtension>>> installed();
+
+  /// Reads the manifest of the `.cfext` at [path] without writing
+  /// anything: what the user is shown before they decide (W4's review
+  /// dialog). A package that would be refused is refused here too, with
+  /// the same reason.
+  Future<Result<ExtensionManifest>> inspect(String path);
 
   /// Installs the `.cfext` at [path] (a file the user picked), replacing
   /// any copy of the same extension. It arrives disabled and ungranted.

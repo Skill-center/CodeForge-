@@ -9,17 +9,31 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../application/bench/large_test_files.dart';
+import '../../application/extension_contributions_controller.dart';
 import '../../application/runtime_controller.dart';
 import '../../application/settings_controller.dart';
 import '../../application/shell_controller.dart';
 import '../../core/editor/large_samples.dart';
 import '../../core/errors/failure.dart';
+import '../../core/extensions/extension_state.dart';
 import '../../design_system/components/buttons.dart';
 import '../../design_system/components/settings_tiles.dart';
 import '../../design_system/tokens/geometry.dart';
 import '../../design_system/tokens/icons.dart';
 import 'privacy_section.dart';
 import 'runtime_screen.dart';
+
+/// What Settings says under Extensions: how many are on, of how many.
+String extensionsSettingsLine(List<InstalledExtension> installed) {
+  if (installed.isEmpty) {
+    return 'None installed — they come from a file, not a store';
+  }
+  final on = installed
+      .where((extension) => extension.state == ExtensionState.enabled)
+      .length;
+  final count = installed.length;
+  return count == 1 ? '1 installed, $on on' : '$count installed, $on on';
+}
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -56,6 +70,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final settings = ref.watch(settingsControllerProvider);
     final largeFiles = ref.watch(largeTestFilesProvider);
     final runtime = ref.watch(runtimeControllerProvider);
+    final extensions = ref.watch(installedExtensionsProvider);
     // Nothing beneath a go()-reached top-level route: system back returns
     // home, matching the app-bar back button (G2).
     return PopScope<Object?>(
@@ -143,13 +158,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     .read(settingsControllerProvider.notifier)
                     .setSaveBeforeRun(!settings.saveBeforeRun),
               ),
-              // ROADMAP's phases. Folders, Phase 3's, open from Home.
-              const CfSectionHeader('Coming in later phases'),
-              const CfSettingsTile(
-                leading: Icon(CfIcons.extension),
+              // Extensions (Phase 8 W4): installed from a file, never a
+              // catalogue; the panel says what each one may do.
+              const CfSectionHeader('Extensions'),
+              CfSettingsTile(
+                key: const ValueKey('settings_extensions'),
+                leading: const Icon(CfIcons.extension),
                 title: 'Extensions',
-                subtitle: 'Phase 8 — curated catalog',
-                onTap: null,
+                subtitle: extensionsSettingsLine(extensions),
+                trailing: const Icon(CfIcons.chevronRight, size: 18),
+                onTap: () => context.go('/settings/extensions'),
               ),
               const CfSectionHeader('About'),
               CfSettingsTile(

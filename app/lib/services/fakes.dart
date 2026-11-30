@@ -13,6 +13,7 @@ library;
 import 'dart:typed_data';
 
 import '../core/errors/failure.dart';
+import '../core/extensions/extension_manifest.dart';
 import '../core/extensions/extension_state.dart';
 import '../core/git/git_models.dart';
 import '../core/lsp/lsp_models.dart';
@@ -325,6 +326,10 @@ final class FakeExtensionService implements ExtensionService {
   @override
   Future<Result<List<InstalledExtension>>> installed() async =>
       const Ok<List<InstalledExtension>>(<InstalledExtension>[]);
+
+  @override
+  Future<Result<ExtensionManifest>> inspect(String path) async =>
+      const Err<ExtensionManifest>(_unavailable);
 
   @override
   Future<Result<InstalledExtension>> install(String path) async =>

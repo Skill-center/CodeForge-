@@ -1,11 +1,17 @@
-/// Goldens of a contributed theme and a contributed icon set (Phase 8 W3,
-/// gate G3: "goldens for both themes").
+/// Goldens of a contributed theme, a contributed icon set and the
+/// Extensions screen (Phase 8 W3 gate G3: "goldens for both themes";
+/// Phase 8 W4 gate G4).
 ///
 /// Both brightnesses, drawn through the whole path a device uses: a theme
 /// file an extension carries, read by `ExtensionTheme.parse`, turned into
 /// `CfColors` and handed to `CfTheme.from`. Nothing here builds a palette
 /// by hand, so a change to the reader, to the colour roles or to the
 /// components shows up as a changed picture.
+///
+/// The screen is drawn over a device with one extension in every state
+/// (test/support/extension_samples.dart), because the states are the
+/// screen: what failed, what is not for this version, what is waiting
+/// for an answer, and what is simply on.
 ///
 /// Baselines are generated on the CI Linux runner via the [bootstrap]
 /// flow and committed, like the other golden suites.
@@ -24,9 +30,14 @@ import 'package:codeforge/design_system/tokens/colors.dart';
 import 'package:codeforge/design_system/tokens/file_glyphs.dart';
 import 'package:codeforge/design_system/tokens/geometry.dart';
 import 'package:codeforge/features/settings/dev_gallery_screen.dart';
+import 'package:codeforge/features/settings/extensions_screen.dart';
+import 'package:codeforge/services/settings/settings_model.dart';
+import 'package:codeforge/services/shell/shell_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../support/extension_samples.dart';
+import '../support/scripted_extension_service.dart';
 import '../widget/test_harness.dart';
 
 /// A dark theme an extension might ship: blues where CodeForge is warm.
@@ -115,6 +126,41 @@ Widget _tree() {
 /// The page colour painted behind the gallery, and what the picture is of.
 const Key _backdrop = ValueKey('gallery_backdrop');
 
+const AppSettings _lightSettings = AppSettings(
+  welcomeSeen: true,
+  themeMode: ThemeMode.light,
+);
+
+/// Settings → Extensions over the sample device, opened the way a user
+/// opens it: through the settings row, so the page's own chrome is in
+/// the picture.
+Future<void> _openExtensions(
+  WidgetTester tester, {
+  required bool dark,
+}) async {
+  await tester.pumpWidget(
+    TestHarness(
+      settings: dark ? null : _lightSettings,
+      shell: const ShellState(lastRoute: '/settings'),
+      extensions: sampleExtensions,
+      extensionService: ScriptedExtensionService(installed: sampleExtensions),
+      extensionFilePicker: () async => const Ok<String?>(pickedPath),
+    ).app(),
+  );
+  await tester.pumpAndSettle();
+  final tile = find.byKey(const ValueKey('settings_extensions'));
+  await tester.scrollUntilVisible(
+    tile,
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(tile);
+  await tester.pumpAndSettle();
+  expect(find.byType(ExtensionsScreen), findsOneWidget);
+  expect(tester.takeException(), isNull);
+}
+
 void main() {
   for (final dark in [true, false]) {
     final name = dark ? 'dark' : 'light';
@@ -173,6 +219,37 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('extensions/icon_set_$name.png'),
       );
+    });
+
+    testWidgets('the extensions screen, $name', (tester) async {
+      // Tall enough for every row: the states are the point of the
+      // picture, and a clipped one would hide the ones at the bottom.
+      setSurface(tester, 412, 1800);
+      await _openExtensions(tester, dark: dark);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('extensions/screen_$name.png'),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+    });
+
+    testWidgets('the dialog that asks for a permission, $name', (
+      tester,
+    ) async {
+      setSurface(tester, 412, 915);
+      await _openExtensions(tester, dark: dark);
+      await tester.tap(find.byKey(const ValueKey('extensions_install')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('extension_grant_dialog')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('extensions/grant_dialog_$name.png'),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
     });
   }
 }

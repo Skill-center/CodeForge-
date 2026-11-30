@@ -68,7 +68,10 @@ final class TestHarness {
     GitService? git,
     this.extensions = const <InstalledExtension>[],
     this.extensionFiles = const <String, String>{},
-  }) : settingsStore = InMemorySettingsStore(
+    ExtensionService? extensionService,
+    this.extensionFilePicker,
+  }) : extensionService = extensionService ?? const FakeExtensionService(),
+       settingsStore = InMemorySettingsStore(
          settings ?? const AppSettings(welcomeSeen: true),
        ),
        shellStore = InMemoryShellStateStore(shell),
@@ -149,6 +152,15 @@ final class TestHarness {
   /// touching a disk.
   final Map<String, String> extensionFiles;
 
+  /// The installer behind Settings → Extensions (Phase 8 W4): the honest
+  /// fake, which can install nothing, unless a test passes a scripted one
+  /// (test/support/scripted_extension_service.dart).
+  final ExtensionService extensionService;
+
+  /// The file picker an install starts with. Null — no picker — unless a
+  /// test hands back a path, and then the screen offers Install.
+  final ExtensionFilePicker? extensionFilePicker;
+
   /// Every scripted terminal page created through this harness, newest last.
   final List<FakeTerminalSurface> terminalSurfaces = [];
 
@@ -191,6 +203,8 @@ final class TestHarness {
     installedExtensionsProvider.overrideWith(
       () => InstalledExtensions(extensions),
     ),
+    extensionServiceProvider.overrideWithValue(extensionService),
+    extensionFilePickerProvider.overrideWithValue(extensionFilePicker),
     contributionLoaderProvider.overrideWithValue(
       ContributionLoader(read: (path) => extensionFiles[path]),
     ),
