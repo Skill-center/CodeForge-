@@ -140,7 +140,12 @@ Future<void> _openExtensions(WidgetTester tester, {required bool dark}) async {
       settings: dark ? null : _lightSettings,
       shell: const ShellState(lastRoute: '/settings'),
       extensions: sampleExtensions,
-      extensionService: ScriptedExtensionService(installed: sampleExtensions),
+      extensionService: ScriptedExtensionService(
+        installed: sampleExtensions,
+        // The picked file has to be one this service can read, or the
+        // review dialog never opens and there is nothing to picture.
+        packages: const {pickedPath: pickedManifest},
+      ),
       extensionFilePicker: () async => const Ok<String?>(pickedPath),
     ).app(),
   );
