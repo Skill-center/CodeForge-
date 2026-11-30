@@ -315,6 +315,8 @@ final class FakeGitService implements GitService {
 /// extensions panel shows why. The real one arrives with the host that
 /// unpacks a package (android/…/extensions/ExtensionInstaller.kt).
 final class FakeExtensionService implements ExtensionService {
+  const FakeExtensionService();
+
   static const ExtensionFailure _unavailable = ExtensionFailure(
     'Extensions are installed by the app on Android.',
     problem: ExtensionProblem.unavailable,

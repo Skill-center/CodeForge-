@@ -3,6 +3,8 @@ package dev.codeforge.app
 import android.app.backup.BackupManager
 import android.content.Intent
 import android.content.res.Configuration
+import dev.codeforge.app.extensions.ExtensionApi
+import dev.codeforge.app.extensions.ExtensionHost
 import dev.codeforge.app.git.GitApi
 import dev.codeforge.app.git.GitHost
 import dev.codeforge.app.lsp.LanguageServerHost
@@ -40,7 +42,9 @@ import io.flutter.plugin.common.MethodChannel
  * app's own, added here: it needs a plugin binding to reach the WebView. The
  * language servers (Phase 6 W3, lsp/LanguageServerHost.kt) are behind the
  * typed Pigeon API of pigeons/lsp_api.dart, and stop with the engine; so is
- * the runtime's git (Phase 7 W2, git/GitHost.kt, pigeons/git_api.dart).
+ * the runtime's git (Phase 7 W2, git/GitHost.kt, pigeons/git_api.dart), and
+ * the extension installer (Phase 8 W4, extensions/ExtensionHost.kt,
+ * pigeons/extension_api.dart).
  */
 class MainActivity : FlutterActivity() {
     private var keyboardChannel: MethodChannel? = null
@@ -50,6 +54,7 @@ class MainActivity : FlutterActivity() {
     private var terminal: TerminalHost? = null
     private var languageServers: LanguageServerHost? = null
     private var git: GitHost? = null
+    private var extensions: ExtensionHost? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -102,6 +107,7 @@ class MainActivity : FlutterActivity() {
         terminal = TerminalHost(this, messenger).also { TerminalApi.setUp(messenger, it) }
         languageServers = LanguageServerHost(this, messenger).also { LspApi.setUp(messenger, it) }
         git = GitHost(this, messenger).also { GitApi.setUp(messenger, it) }
+        extensions = ExtensionHost(this).also { ExtensionApi.setUp(messenger, it) }
         flutterEngine.plugins.add(PagePorts())
     }
 
@@ -127,6 +133,9 @@ class MainActivity : FlutterActivity() {
         GitApi.setUp(flutterEngine.dartExecutor.binaryMessenger, null)
         git?.close()
         git = null
+        ExtensionApi.setUp(flutterEngine.dartExecutor.binaryMessenger, null)
+        extensions?.close()
+        extensions = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

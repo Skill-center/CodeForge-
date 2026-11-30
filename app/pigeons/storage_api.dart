@@ -239,6 +239,26 @@ class ExportResultMessage {
   List<ExportFailureMessage> failures;
 }
 
+/// One file the user picked (Phase 8 W4): copied into the app's own cache
+/// first, so what is read cannot change under the reader, and so the rest
+/// of the app sees a plain path rather than a content URI.
+class PickedFileMessage {
+  PickedFileMessage({
+    required this.path,
+    required this.name,
+    required this.bytes,
+  });
+
+  /// The copy, inside the app's cache folder; the caller deletes it when
+  /// it is done, and the next pick clears whatever is left.
+  String path;
+
+  /// The file's name as its provider shows it ('' when it does not say).
+  String name;
+
+  int bytes;
+}
+
 /// The storage broker (StorageBroker.kt). Paths are relative to the
 /// granted folder ('' is the folder itself) and checked again on the
 /// Kotlin side, segment by segment.
@@ -320,6 +340,21 @@ abstract class StorageApi {
     String mimeType,
     Uint8List bytes,
     String? initialUri,
+  );
+
+  /// Shows Android's open-document picker for one file (Phase 8 W4:
+  /// Settings → Extensions → Install from a file), offering [mimeType]
+  /// and, when [suffix] is not empty, refusing a name that does not end
+  /// in it. The file is copied into the app's cache, which is what
+  /// [PickedFileMessage.path] names; a file holding more than [maxBytes]
+  /// is refused before it is copied. No grant is kept, and nothing
+  /// outside the app is read again afterwards. Null when the user backs
+  /// out.
+  @asyncCallback
+  PickedFileMessage? pickDocument(
+    String mimeType,
+    String suffix,
+    int maxBytes,
   );
 
   /// Starts change notices for the folder at [path] (Phase 3 W5): its

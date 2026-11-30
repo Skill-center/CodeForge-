@@ -18,6 +18,7 @@ import 'application/providers.dart';
 import 'core/logging/logger.dart';
 import 'services/editor/bench/bench_pages.dart';
 import 'services/editor/editor_page.dart';
+import 'services/extensions/extension_register.dart';
 import 'services/logging/file_log_sink.dart';
 import 'services/perf/frame_stats.dart';
 import 'services/runtime/language_server_licenses.dart';
@@ -70,6 +71,10 @@ Future<void> bootstrap() async {
       final prefs = await SharedPreferences.getInstance();
       final settingsStore = PrefsSettingsStore(prefs);
       final shellStore = PrefsShellStateStore(prefs);
+      // What the app remembers about its extensions (Phase 8 W2): beside
+      // the settings, read before the first frame so nothing of an
+      // extension is applied before the app knows whether it may be.
+      final extensionRegister = PrefsExtensionRegister(prefs);
       appLogger.info(
         'bootstrap',
         'stores_ready',
@@ -83,6 +88,7 @@ Future<void> bootstrap() async {
           overrides: [
             settingsStoreProvider.overrideWithValue(settingsStore),
             shellStateStoreProvider.overrideWithValue(shellStore),
+            extensionRegisterProvider.overrideWithValue(extensionRegister),
           ],
           child: const CodeForgeApp(),
         ),

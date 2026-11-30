@@ -10,9 +10,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/editor/journal.dart';
 import '../core/errors/failure.dart';
+import '../core/extensions/extension_manifest.dart';
 import '../core/files/workspace_location.dart';
+import '../core/logging/logger.dart';
 import '../services/contracts.dart';
-import '../services/fakes.dart';
+import '../services/extensions/extension_register.dart';
+import '../services/extensions/host_extension_service.dart';
+import '../services/extensions/native/pigeon_extension_installer.dart';
 import '../services/files/local_file_service.dart';
 import '../services/files/native/pigeon_storage_broker.dart';
 import '../services/files/project_storage.dart';
@@ -158,25 +162,87 @@ final lspServiceProvider = Provider<LspService>((ref) {
   return service;
 });
 
-/// Extensions on this device (Phase 8 W2–W4): what is installed, its
-/// state and its grants, over the Kotlin installer
-/// (android/…/extensions/ExtensionInstaller.kt). The host's channel is not
-/// wired yet, so this build answers honestly that nothing can be installed
-/// here; the panel says so rather than offering a button that cannot work.
-/// Tests override this with a scripted service.
+/// What the app remembers about its extensions: on or off, granted, and
+/// what failed last (Phase 8 W2). Bootstrap overrides it with the real
+/// prefs-backed register, beside the settings and the shell's state.
+///
+/// Unlike those two it does not throw when a scope forgets it — an
+/// integration test that builds the app by hand would lose the Extensions
+/// screen rather than its register. It falls back to one that remembers
+/// nothing until the app closes, and says so in the log: everything is
+/// then simply off, which is the safe end of the mistake.
+final extensionRegisterProvider = Provider<ExtensionRegister>((ref) {
+  appLogger.warn('extensions', 'register_not_wired');
+  return InMemoryExtensionRegister();
+});
+
+/// Extensions on this device (Phase 8 W2–W4): what is installed, over the
+/// Kotlin installer (android/…/extensions/ExtensionHost.kt), joined with
+/// the register above — the files say what is there, the register says
+/// what the user allowed. Without a host (`flutter test`) every call
+/// fails as unavailable and the screen says so; tests override this with
+/// a scripted service.
 final extensionServiceProvider = Provider<ExtensionService>((ref) {
   ref.keepAlive();
-  return const FakeExtensionService();
+  return HostExtensionService(
+    PigeonExtensionInstaller(),
+    ref.watch(extensionRegisterProvider),
+  );
 });
 
 /// Android's document picker for a `.cfext`, for Settings → Extensions.
-/// Null where there is none — `flutter test`, and this build, until the
-/// installer's host is wired — and then the screen does not offer Install.
+/// Null where there is none — `flutter test` — and then the screen does
+/// not offer Install. What comes back is the app's own copy of the file,
+/// inside its cache; the installer deletes it once it has read it.
 typedef ExtensionFilePicker = Future<Result<String?>> Function();
 
-final extensionFilePickerProvider = Provider<ExtensionFilePicker?>(
-  (ref) => null,
-);
+final extensionFilePickerProvider = Provider<ExtensionFilePicker?>((ref) {
+  final broker = ref.watch(storageBrokerProvider);
+  return () async {
+    final picked = await broker.pickDocument(
+      mimeType: extensionPackageMimeType,
+      suffix: extensionPackageSuffix,
+      maxBytes: maxExtensionPackageBytes,
+    );
+    return switch (picked) {
+      Ok<PickedFile?>(:final value) => Ok<String?>(value?.path),
+      Err<PickedFile?>(:final failure) => Err<String?>(_pickRefused(failure)),
+    };
+  };
+});
+
+/// The picker's refusal, in the words of the screen that asked. The broker
+/// speaks about files in a folder ("It is not the kind of item expected");
+/// here the user chose a file to install, and the two things it can be
+/// wrong about — the suffix and the size — are worth saying plainly.
+Failure _pickRefused(Failure failure) {
+  if (failure is! FileFailure) {
+    return failure;
+  }
+  final megabytes = maxExtensionPackageBytes ~/ (1024 * 1024);
+  return switch (failure.problem) {
+    FileProblem.wrongType => const ExtensionFailure(
+      'That file is not a CodeForge extension: its name does not end '
+      'in $extensionPackageSuffix.',
+      problem: ExtensionProblem.malformed,
+    ),
+    FileProblem.tooLarge => ExtensionFailure(
+      'That file is larger than $megabytes MB, which is more than an '
+      'extension may be.',
+      problem: ExtensionProblem.tooLarge,
+    ),
+    FileProblem.unsupported => ExtensionFailure(
+      failure.message,
+      problem: ExtensionProblem.unavailable,
+      cause: failure,
+    ),
+    _ => ExtensionFailure(
+      failure.message,
+      problem: ExtensionProblem.storage,
+      cause: failure,
+    ),
+  };
+}
 
 /// The language servers' own files (Phase 6 W5): a definition in Python's
 /// stubs or TypeScript's `lib.d.ts` opens read-only. Tests override this.

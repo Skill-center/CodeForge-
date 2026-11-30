@@ -90,9 +90,10 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
     private val copyLocks = ConcurrentHashMap<String, Any>()
     private var pendingPick: ((Result<TreeMessage?>) -> Unit)? = null
     private var pendingSave: PendingSave? = null
+    private var pendingOpen: PendingOpen? = null
 
     override fun pickTree(initialUri: String?, callback: (Result<TreeMessage?>) -> Unit) {
-        if (pendingPick != null || pendingSave != null) {
+        if (busyPicking()) {
             callback(Result.failure(FlutterError(StorageProblem.BUSY.code, "The folder picker is already open.", null)))
             return
         }
@@ -124,7 +125,7 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
         initialUri: String?,
         callback: (Result<String?>) -> Unit,
     ) {
-        if (pendingPick != null || pendingSave != null) {
+        if (busyPicking()) {
             callback(Result.failure(FlutterError(StorageProblem.BUSY.code, "A picker is already open.", null)))
             return
         }
@@ -146,10 +147,39 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
         }
     }
 
+    override fun pickDocument(
+        mimeType: String,
+        suffix: String,
+        maxBytes: Long,
+        callback: (Result<PickedFileMessage?>) -> Unit,
+    ) {
+        if (busyPicking()) {
+            callback(Result.failure(FlutterError(StorageProblem.BUSY.code, "A picker is already open.", null)))
+            return
+        }
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = mimeType
+            // Read it once, now: no grant is kept and nothing is read again.
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        pendingOpen = PendingOpen(suffix, maxBytes, callback)
+        try {
+            activity.startActivityForResult(intent, REQUEST_PICK_DOCUMENT)
+        } catch (error: ActivityNotFoundException) {
+            pendingOpen = null
+            callback(Result.failure(FlutterError(StorageProblem.UNSUPPORTED.code, "No file picker on this device.", null)))
+        }
+    }
+
     /** A picker's answer, from MainActivity; false when the request was not the broker's. */
     fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean {
         if (requestCode == REQUEST_SAVE_DOCUMENT) {
             onSaveResult(resultCode, data)
+            return true
+        }
+        if (requestCode == REQUEST_PICK_DOCUMENT) {
+            onOpenResult(resultCode, data)
             return true
         }
         if (requestCode != REQUEST_PICK_TREE) {
@@ -187,6 +217,98 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
             displayName(uri, call)
         }
     }
+
+    private fun onOpenResult(resultCode: Int, data: Intent?) {
+        // Null after a process death: the Dart side that asked is gone too.
+        val pending = pendingOpen ?: return
+        pendingOpen = null
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            pending.callback(Result.success(null))
+            return
+        }
+        submit("pickDocument", TRANSFER_MS, pending.callback) { call ->
+            call.check()
+            val (name, size) = openable(uri, call)
+            if (pending.suffix.isNotEmpty() && !name.endsWith(pending.suffix, ignoreCase = true)) {
+                throw StorageException(
+                    StorageProblem.WRONG_TYPE,
+                    "That file is not a ${pending.suffix} file.",
+                )
+            }
+            // What the provider says, before anything is copied; what it
+            // actually hands over is counted again while copying, because
+            // a provider may say anything.
+            if (size > pending.maxBytes) {
+                throw StorageException(StorageProblem.TOO_LARGE, tooLarge(pending.maxBytes))
+            }
+            copyIn(uri, name, pending.maxBytes, call)
+        }
+    }
+
+    /**
+     * Copies the picked document into the app's own cache, so what is read
+     * afterwards cannot change under the reader and no grant is needed
+     * again. The previous pick's copy goes first: one at a time, and
+     * nothing is kept once the app is done with it.
+     */
+    private fun copyIn(uri: Uri, name: String, maxBytes: Long, call: Call): PickedFileMessage {
+        val folder = File(activity.applicationContext.cacheDir, PICKED)
+        folder.deleteRecursively()
+        if (!folder.mkdirs() && !folder.isDirectory) {
+            throw StorageException(StorageProblem.IO, "The app could not make room for the file.")
+        }
+        val safe = name.substringAfterLast('/').ifEmpty { "picked" }
+        val copy = File(folder, safe)
+        var written = 0L
+        val stream = resolver.openInputStream(uri)
+            ?: throw StorageException(StorageProblem.NOT_FOUND, "That file could not be opened.")
+        try {
+            stream.use { input ->
+                copy.outputStream().use { output ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        call.check()
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        written += read
+                        if (written > maxBytes) {
+                            throw StorageException(StorageProblem.TOO_LARGE, tooLarge(maxBytes))
+                        }
+                        output.write(buffer, 0, read)
+                    }
+                }
+            }
+        } catch (failed: Throwable) {
+            folder.deleteRecursively()
+            throw failed
+        }
+        return PickedFileMessage(path = copy.path, name = name, bytes = written)
+    }
+
+    private fun tooLarge(maxBytes: Long): String =
+        "That file is larger than ${maxBytes / (1024 * 1024)} MB."
+
+    /**
+     * The name and the size a provider shows for [uri] — the two columns
+     * every openable document has. The size is -1 when it does not say.
+     */
+    private fun openable(uri: Uri, call: Call): Pair<String, Long> {
+        val columns = arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)
+        return resolver.query(uri, columns, null, null, null, call.signal)?.use { cursor ->
+            if (!cursor.moveToFirst()) {
+                null
+            } else {
+                val name = if (cursor.isNull(0)) "" else cursor.getString(0)
+                val size = if (cursor.isNull(1)) -1L else cursor.getLong(1)
+                name to size
+            }
+        } ?: ("" to -1L)
+    }
+
+    /** Whether a picker of any kind is already waiting for the user. */
+    private fun busyPicking(): Boolean =
+        pendingPick != null || pendingSave != null || pendingOpen != null
 
     /**
      * Opens [uri] to write it from the start. "wt" also truncates, in case
@@ -421,6 +543,7 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
     fun close() {
         pendingPick = null
         pendingSave = null
+        pendingOpen = null
         watches.close()
         pool.shutdownNow()
         timer.shutdownNow()
@@ -583,6 +706,13 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
     /** A save waiting for the create-document picker: what to write, and who asked. */
     private class PendingSave(val bytes: ByteArray, val callback: (Result<String?>) -> Unit)
 
+    /** A pick waiting for the open-document picker: what it will accept, and who asked. */
+    private class PendingOpen(
+        val suffix: String,
+        val maxBytes: Long,
+        val callback: (Result<PickedFileMessage?>) -> Unit,
+    )
+
     /** One call: its cancellation, and whether it has answered. */
     private class Call : Cancellation {
         val signal = CancellationSignal()
@@ -601,6 +731,7 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
         const val TAG = "CodeForgeStorage"
         const val REQUEST_PICK_TREE = 0x5AF0
         const val REQUEST_SAVE_DOCUMENT = 0x5AF1
+        const val REQUEST_PICK_DOCUMENT = 0x5AF2
         const val THREADS = 4
         const val QUEUE = 64
 
@@ -620,6 +751,9 @@ class StorageBroker(private val activity: Activity, private val events: StorageE
 
         /** Files a copy reads at once through its provider, as the search's scan does. */
         const val READERS = 4
+
+        /** In the app's cache: the one document the user last picked (Phase 8 W4). */
+        const val PICKED = "picked"
 
         /** Beside the copies, in the copies' folder: their manifests, and files on their way in. */
         const val MANIFESTS = ".manifests"

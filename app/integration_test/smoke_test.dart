@@ -5,6 +5,7 @@ library;
 import 'package:codeforge/app.dart';
 import 'package:codeforge/application/lsp/lsp_controller.dart';
 import 'package:codeforge/application/providers.dart';
+import 'package:codeforge/services/extensions/extension_register.dart';
 import 'package:codeforge/services/settings/settings_store.dart';
 import 'package:codeforge/services/shell/shell_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,6 +47,12 @@ Future<void> pumpRealApp(
       overrides: [
         settingsStoreProvider.overrideWithValue(PrefsSettingsStore(prefs)),
         shellStateStoreProvider.overrideWithValue(PrefsShellStateStore(prefs)),
+        // What the app remembers about its extensions, in the same prefs
+        // (Phase 8 W2): a gate group installs one and finds it again
+        // after a restart.
+        extensionRegisterProvider.overrideWithValue(
+          PrefsExtensionRegister(prefs),
+        ),
         languageServersEnabledProvider.overrideWithValue(languageServers),
         ...overrides,
       ],

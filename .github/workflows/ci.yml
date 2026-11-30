@@ -282,7 +282,8 @@ jobs:
               && dart run pigeon --input pigeons/search_api.dart \
               && dart run pigeon --input pigeons/terminal_api.dart \
               && dart run pigeon --input pigeons/lsp_api.dart \
-              && dart run pigeon --input pigeons/git_api.dart
+              && dart run pigeon --input pigeons/git_api.dart \
+              && dart run pigeon --input pigeons/extension_api.dart
           } > ci-results/codegen-bootstrap.txt 2>&1 || status=$?
           tail -40 ci-results/codegen-bootstrap.txt
           exit "$status"
@@ -379,6 +380,7 @@ jobs:
               && dart run pigeon --input pigeons/terminal_api.dart \
               && dart run pigeon --input pigeons/lsp_api.dart \
               && dart run pigeon --input pigeons/git_api.dart \
+              && dart run pigeon --input pigeons/extension_api.dart \
               && dart format $(find lib -name '*.g.dart' -o -name '*.steps.dart') \
                 test/drift/app/generated
           } > ci-results/codegen.txt 2>&1 || status=$?

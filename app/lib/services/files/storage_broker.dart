@@ -24,6 +24,23 @@ enum FolderStatus {
   accessLost,
 }
 
+/// A file the user picked, copied into the app's cache (Phase 8 W4).
+final class PickedFile {
+  const PickedFile({
+    required this.path,
+    required this.name,
+    required this.bytes,
+  });
+
+  /// The copy's absolute path, inside the app's cache folder.
+  final String path;
+
+  /// The name its provider showed ('' when it does not say).
+  final String name;
+
+  final int bytes;
+}
+
 /// A folder grant and its folder, as found now.
 final class FolderInfo {
   const FolderInfo({
@@ -306,6 +323,21 @@ abstract interface class StorageBroker {
   /// that can't be watched gives a [FileFailure] error. Cancelling stops
   /// the watch.
   Stream<void> watch(String treeUri, String path);
+
+  /// Shows Android's open-document picker for one file of [mimeType]
+  /// (Phase 8 W4, Settings → Extensions → Install from a file) and copies
+  /// what the user picks into the app's own cache, so that what is read
+  /// afterwards cannot change under the reader. A name not ending in
+  /// [suffix] is refused, and so is a file whose provider says it holds
+  /// more than [maxBytes] — and again, mid-copy, if it turns out to hold
+  /// more than it said. The app keeps no grant to the original. Null when
+  /// the user backs out; the caller deletes the copy when it is done with
+  /// it, and the next pick clears whatever is left.
+  Future<Result<PickedFile?>> pickDocument({
+    required String mimeType,
+    required String suffix,
+    required int maxBytes,
+  });
 
   /// Shows Android's create-document picker, suggesting [suggestedName] as
   /// a file of [mimeType] and starting at [initialUri] (a document URI)

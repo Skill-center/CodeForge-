@@ -588,6 +588,63 @@ abstract interface class GitService {
   Future<Result<bool>> deleteSshKey();
 }
 
+/// What the Kotlin installer does with an extension's files (Phase 8 W4;
+/// android/…/extensions/ExtensionHost.kt). It owns the folder and nothing
+/// else: it knows nothing of enabling, of grants, or of why an extension
+/// failed — those are the app's, and live in the register
+/// (services/extensions/extension_register.dart).
+///
+/// [InstalledPackage.manifest] crosses as the package's own
+/// `extension.json`, which this side parses with its own reader: one
+/// schema per language, and no third copy to drift (pigeons/
+/// extension_api.dart).
+abstract interface class ExtensionInstallerHost {
+  /// Whether an installer runs here: false under `flutter test`.
+  bool get available;
+
+  /// Every extension at its place. Leftovers from an interrupted install
+  /// are swept before the first answer.
+  Future<Result<List<InstalledPackage>>> installed();
+
+  /// The `extension.json` of the package at [path], read without writing
+  /// anything. A package that would be refused is refused here too.
+  Future<Result<String>> inspect(String path);
+
+  /// Unpacks the package at [path] (the picker's copy, which the host
+  /// deletes afterwards either way), replacing any copy of the same
+  /// extension.
+  Future<Result<InstalledPackage>> install(String path);
+
+  /// Deletes [id]'s folder.
+  Future<Result<void>> remove(String id);
+}
+
+/// One extension's files, as the installer measured them.
+final class InstalledPackage {
+  const InstalledPackage({
+    required this.id,
+    required this.version,
+    required this.manifest,
+    required this.root,
+    required this.files,
+    required this.bytes,
+    required this.installedAt,
+  });
+
+  final String id;
+  final String version;
+
+  /// The package's `extension.json`, exactly as it carries it.
+  final String manifest;
+
+  /// The folder it was unpacked into, absolute, no trailing separator.
+  final String root;
+
+  final int files;
+  final int bytes;
+  final DateTime installedAt;
+}
+
 /// Extensions for the app (Phase 8 W2, docs/EXTENSION_API.md §2, §8): the
 /// packages installed on this device, what they contribute, and the state
 /// and grants the app keeps for each ([ExtensionEntry]).
@@ -612,7 +669,10 @@ abstract interface class ExtensionService {
   Future<Result<ExtensionManifest>> inspect(String path);
 
   /// Installs the `.cfext` at [path] (a file the user picked), replacing
-  /// any copy of the same extension. It arrives disabled and ungranted.
+  /// any copy of the same extension. It arrives disabled; a copy it
+  /// replaces keeps its grants only when the new version asks for exactly
+  /// the same permissions, and the user is asked again otherwise
+  /// (docs/EXTENSION_API.md §9).
   Future<Result<InstalledExtension>> install(String path);
 
   /// Removes [id]: its files, its grants and its state.

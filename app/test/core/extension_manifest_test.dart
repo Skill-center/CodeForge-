@@ -18,6 +18,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// and a code from a build we do not know. The installer never says these.
 const Set<ExtensionProblem> _dartsOwn = <ExtensionProblem>{
   ExtensionProblem.unavailable,
+  // The register's rule, not the installer's (W4): an extension that is
+  // still waiting for a permission does not start.
+  ExtensionProblem.notGranted,
   ExtensionProblem.unknown,
 };
 

@@ -1,6 +1,6 @@
 # Extension API
 
-**Status:** **v1, written in Phase 8 W1 (2026-11-29); §2, §3 and §8 are as built in W2, §4.1 in W3** from the spike's measurements and [ADR-0017](adr/0017-extension-host.md), which chose where an extension's code runs. This replaces the Phase 0 seed. The parts still open are marked **open (W…)** or **owner (§10)**, and each names where it is settled: [PHASE_8_PLAN.md](phases/PHASE_8_PLAN.md). The package, the manifest, the installer and the register are built (W2); the Tier 0 files and the gate that reads them at install are built (W3), and applying them without a restart is the rest of W3.
+**Status:** **v1, written in Phase 8 W1 (2026-11-29); §2, §3 and §8 are as built in W2 and W4, §4.1 in W3** from the spike's measurements and [ADR-0017](adr/0017-extension-host.md), which chose where an extension's code runs. This replaces the Phase 0 seed. The parts still open are marked **open (W…)** or **owner (§10)**, and each names where it is settled: [PHASE_8_PLAN.md](phases/PHASE_8_PLAN.md). The package, the manifest, the installer and the register are built (W2); the Tier 0 files and the gate that reads them at install are built (W3), and they apply without a restart (W3). W4 adds the screen the user does all of it from and the boundary it runs over (§8.1).
 
 **Read with:** [SECURITY.md](SECURITY.md) §1 and §5 (what is isolated and what is not), [ARCHITECTURE.md](ARCHITECTURE.md), [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) (the tokens a theme replaces), [EDITOR_ARCHITECTURE.md](EDITOR_ARCHITECTURE.md) (the page a snippet or a language reaches), [ADR-0015](adr/0015-language-servers.md) (the host pattern this reuses).
 
@@ -231,6 +231,29 @@ Install (a `.cfext` the user picks through Android's own picker) → validate (�
 
 **What the app remembers** (W2, `services/extensions/extension_register.dart`): per extension, its version, its state (`enabled`, `disabled`, `failed`, `incompatible`), the permissions granted and the last error — behind a versioned envelope beside the settings, written once per change. A register this build cannot read degrades to an empty one: every extension is then simply off, which is the safe end of the mistake, and no file is deleted. A grant for a permission that does not exist is dropped when the register is read; a state this build does not know reads as `disabled`, never as `enabled`.
 
+### 8.1 Where each half lives (W4)
+
+Two owners, and the split is the point:
+
+| | Owns | Where |
+|---|---|---|
+| the **installer** | the files: unpack, measure, list, delete | Kotlin — `extensions/ExtensionHost.kt` over `ExtensionInstaller.kt` |
+| the **app** | the state: on or off, what was granted, what failed last | Dart — `services/extensions/extension_register.dart` |
+
+`ExtensionApi` (`pigeons/extension_api.dart`) carries exactly four calls — `installed`, `inspect`, `install`, `remove` — and **nothing about enabling or granting ever crosses it**. A package that merely lands on disk can therefore never be running code: the installer has no vocabulary for permission, and the register is written only by the app, in Dart, after the user has answered.
+
+A **manifest crosses as its own `extension.json` text**, not as a mirrored message. Each language already has a reader (§3) and a third copy of the schema could only drift from both; what the message adds is what the install measured — the folder, the file count, the bytes, the moment.
+
+`HostExtensionService` (`services/extensions/host_extension_service.dart`) joins the two, and where they disagree **the files win, because they are what is there**:
+
+- a register line with no package on disk is dropped;
+- a package with no line is **off**;
+- a version that changed under the app keeps its grants only when the new version asks for exactly the same permissions — otherwise the user is asked again (§9);
+- a line that says `enabled` while a permission is missing reads as **off**, so nothing runs on a permission it does not have;
+- an extension that needs a newer CodeForge is still **listed** — it has to be, or it could be neither seen nor removed — as `incompatible`, and an upgrade of the app brings it back **off**, not on.
+
+The file the user picks is copied into the app's cache first (`StorageBroker.pickDocument`, refusing a wrong suffix or an oversized file *before* copying), the installer reads that copy, and deletes it when it is done either way. **No grant to the user's storage is kept.**
+
 ## 9. Permissions and the grant
 
 `workspace.read`, `workspace.write`, `editor.write` — and nothing else in v1 (§5). The manifest declares them, the install dialog names each in plain words together with what the app cannot promise, and Settings → Extensions lists and revokes them. Revoking disables what needed it, and says so.
@@ -245,3 +268,4 @@ Install (a `.cfext` the user picks through Android's own picker) → validate (�
 - Every API call in §5 has a permission or a reason it needs none, and the check is on the app's side.
 - A bad package in the corpus (zip bomb, `..`, symlink, unknown field, wrong `api`, broken digest, a theme failing contrast) is refused with its reason and leaves nothing behind.
 - Uninstall leaves no file, no grant and no state; disable keeps both.
+- Nothing about enabling or granting crosses the installer's boundary (§8.1), and the file the user picked is gone from the cache afterwards.

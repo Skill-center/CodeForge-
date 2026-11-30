@@ -483,6 +483,11 @@ enum ExtensionProblem {
   /// client's own: the installer never says this.
   unavailable('unavailable'),
 
+  /// Asked to start an extension that is still waiting for a permission
+  /// (Phase 8 W4). The app's own rule, kept in the register beside the
+  /// files: the installer knows nothing about grants.
+  notGranted('not_granted'),
+
   unknown('unknown');
 
   const ExtensionProblem(this.code);

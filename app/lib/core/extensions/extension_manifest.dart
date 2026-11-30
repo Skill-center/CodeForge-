@@ -43,6 +43,20 @@ const Set<String> extensionPermissions = {
 /// The manifest's name inside a `.cfext` package.
 const String extensionManifestName = 'extension.json';
 
+/// A package's file suffix (ExtensionInstaller.SUFFIX). The picker checks
+/// it before anything is copied: a file named otherwise is not one of
+/// these, whatever its provider says its type is.
+const String extensionPackageSuffix = '.cfext';
+
+/// What the picker offers. A `.cfext` has no registered type on Android,
+/// so filtering by one would hide the very file the user came for; the
+/// suffix above is the filter, and it is checked on the way back.
+const String extensionPackageMimeType = '*/*';
+
+/// The most a package file may be (ExtensionPackage.MAX_PACKAGE_BYTES):
+/// a bigger one is refused before it is copied anywhere.
+const int maxExtensionPackageBytes = 16 * 1024 * 1024;
+
 const int _maxDisplayName = 60;
 const int _maxDescription = 200;
 const int _maxList = 64;

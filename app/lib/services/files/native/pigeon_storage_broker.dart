@@ -174,6 +174,26 @@ final class PigeonStorageBroker implements StorageBroker {
       _call('delete', _change, () => _api.delete(treeUri, path));
 
   @override
+  Future<Result<PickedFile?>> pickDocument({
+    required String mimeType,
+    required String suffix,
+    required int maxBytes,
+  }) {
+    // No limit: the user takes the time they need in the picker. Kotlin
+    // limits the copy itself.
+    return _call('pickDocument', null, () async {
+      final picked = await _api.pickDocument(mimeType, suffix, maxBytes);
+      return picked == null
+          ? null
+          : PickedFile(
+              path: picked.path,
+              name: picked.name,
+              bytes: picked.bytes,
+            );
+    });
+  }
+
+  @override
   Future<Result<String?>> saveDocument({
     required String suggestedName,
     required String mimeType,

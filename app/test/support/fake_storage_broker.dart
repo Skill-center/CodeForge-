@@ -117,6 +117,13 @@ final class FakeStorageBroker implements StorageBroker {
   /// Fails the next save with this, after the user picked a file.
   FileFailure? failNextSave;
 
+  /// What the open-document picker answers next (Phase 8 W4): the copy in
+  /// the app's cache, or null when the user backs out.
+  PickedFile? pickAnswer;
+
+  /// Fails the next pick with this, after the user picked a file.
+  FileFailure? failNextPick;
+
   /// Every file saved through the create-document picker, in order.
   final List<({String suggestedName, String mimeType, Uint8List bytes})> saved =
       [];
@@ -396,6 +403,21 @@ final class FakeStorageBroker implements StorageBroker {
     tree.files.removeWhere((p, _) => p == path || p.startsWith('$path/'));
     tree.folders.removeWhere((p) => p == path || p.startsWith('$path/'));
     return const Ok(null);
+  }
+
+  @override
+  Future<Result<PickedFile?>> pickDocument({
+    required String mimeType,
+    required String suffix,
+    required int maxBytes,
+  }) async {
+    calls.add('pickDocument $mimeType $suffix');
+    final failure = failNextPick;
+    if (failure != null) {
+      failNextPick = null;
+      return Err(failure);
+    }
+    return Ok(pickAnswer);
   }
 
   @override
