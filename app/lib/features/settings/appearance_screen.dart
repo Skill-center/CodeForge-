@@ -26,10 +26,14 @@ class AppearanceScreen extends ConsumerWidget {
     final colors = CfColors.of(context);
     // The themes the installed extensions contribute (Phase 8 W3). The
     // section is not there at all when nothing contributes one.
-    final contributed = ref.watch(extensionContributionsProvider).themes;
+    final contributions = ref.watch(extensionContributionsProvider);
+    final contributed = contributions.themes;
     final active = contributed
         .where((theme) => theme.key == settings.themeExtension)
         .firstOrNull;
+    // File icons work the same way, except that the sets do not stack:
+    // two sets both dressing `.vue` would fight, so the user picks one.
+    final iconSets = contributions.iconSets;
     return Scaffold(
       appBar: AppBar(
         leading: CfIconButton(
@@ -115,6 +119,30 @@ class AppearanceScreen extends ConsumerWidget {
                       ? Icon(CfIcons.check, size: 18, color: colors.accentEmber)
                       : null,
                   onTap: () => notifier.setThemeExtension(theme.key),
+                ),
+            ],
+            if (iconSets.isNotEmpty) ...[
+              const CfSectionHeader('File icons'),
+              CfSettingsTile(
+                key: const ValueKey('icon_extension_none'),
+                leading: const Icon(CfIcons.palette),
+                title: 'CodeForge',
+                subtitle: 'The glyphs the app ships with',
+                trailing: settings.iconExtension.isEmpty
+                    ? Icon(CfIcons.check, size: 18, color: colors.accentEmber)
+                    : null,
+                onTap: () => notifier.setIconExtension(''),
+              ),
+              for (final set in iconSets)
+                CfSettingsTile(
+                  key: ValueKey('icon_extension_${set.key}'),
+                  leading: const Icon(CfIcons.folder),
+                  title: set.label,
+                  subtitle: set.extensionId,
+                  trailing: settings.iconExtension == set.key
+                      ? Icon(CfIcons.check, size: 18, color: colors.accentEmber)
+                      : null,
+                  onTap: () => notifier.setIconExtension(set.key),
                 ),
             ],
             const CfSectionHeader('Editor font size'),

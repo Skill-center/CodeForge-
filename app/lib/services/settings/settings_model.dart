@@ -29,6 +29,7 @@ final class AppSettings {
     this.pythonServer = true,
     this.typescriptServer = true,
     this.themeExtension = '',
+    this.iconExtension = '',
   });
 
   final ThemeMode themeMode;
@@ -60,6 +61,12 @@ final class AppSettings {
   /// back does not lose it.
   final String themeExtension;
 
+  /// The contributed file-icon set the explorer dresses files with, as
+  /// `<extension id>/<set id>` (Phase 8 W3); empty for CodeForge's own
+  /// glyphs. Kept when it names nothing installed, for the same reason
+  /// [themeExtension] is.
+  final String iconExtension;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     double? editorFontSize,
@@ -72,6 +79,7 @@ final class AppSettings {
     bool? pythonServer,
     bool? typescriptServer,
     String? themeExtension,
+    String? iconExtension,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -85,6 +93,7 @@ final class AppSettings {
       pythonServer: pythonServer ?? this.pythonServer,
       typescriptServer: typescriptServer ?? this.typescriptServer,
       themeExtension: themeExtension ?? this.themeExtension,
+      iconExtension: iconExtension ?? this.iconExtension,
     );
   }
 
@@ -100,6 +109,7 @@ final class AppSettings {
     'pythonServer': pythonServer,
     'typescriptServer': typescriptServer,
     'themeExtension': themeExtension,
+    'iconExtension': iconExtension,
   };
 
   /// Tolerant decode: unknown/invalid values fall back to defaults instead
@@ -117,6 +127,7 @@ final class AppSettings {
         .firstOrNull;
     final keys = json['toolbarKeys'];
     final chosen = json['themeExtension'];
+    final icons = json['iconExtension'];
     return AppSettings(
       themeMode: themeMode ?? defaults.themeMode,
       editorFontSize: fontSize is num
@@ -147,6 +158,9 @@ final class AppSettings {
       themeExtension: chosen is String && chosen.length <= maxThemeKeyLength
           ? chosen
           : defaults.themeExtension,
+      iconExtension: icons is String && icons.length <= maxThemeKeyLength
+          ? icons
+          : defaults.iconExtension,
     );
   }
 
@@ -163,7 +177,8 @@ final class AppSettings {
       other.saveBeforeRun == saveBeforeRun &&
       other.pythonServer == pythonServer &&
       other.typescriptServer == typescriptServer &&
-      other.themeExtension == themeExtension;
+      other.themeExtension == themeExtension &&
+      other.iconExtension == iconExtension;
 
   @override
   int get hashCode => Object.hash(
@@ -178,5 +193,6 @@ final class AppSettings {
     pythonServer,
     typescriptServer,
     themeExtension,
+    iconExtension,
   );
 }

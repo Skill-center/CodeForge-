@@ -13,6 +13,7 @@ import 'application/router.dart';
 import 'application/settings_controller.dart';
 import 'application/shell_controller.dart';
 import 'application/terminal/terminal_controller.dart';
+import 'design_system/components/file_icon.dart';
 import 'features/git/credential_prompts.dart';
 
 class CodeForgeApp extends ConsumerStatefulWidget {
@@ -88,6 +89,10 @@ class _CodeForgeAppState extends ConsumerState<CodeForgeApp>
     // W3). One palette reaches every widget and the editor page, so a
     // theme switched on in Settings repaints both in the same frame.
     final theme = ref.watch(appThemeProvider);
+    // The file icons an extension contributes (Phase 8 W3). Installed
+    // above the router so the explorer, Go to File and anything else that
+    // draws a file name all ask the same resolver.
+    final icons = ref.watch(fileIconResolverProvider);
     return MaterialApp.router(
       title: 'CodeForge',
       debugShowCheckedModeBanner: false,
@@ -105,7 +110,12 @@ class _CodeForgeAppState extends ConsumerState<CodeForgeApp>
           // user is when one asks.
           child: GitCredentialPrompts(
             navigatorKey: router.routerDelegate.navigatorKey,
-            child: child ?? const SizedBox.shrink(),
+            child: icons == null
+                ? (child ?? const SizedBox.shrink())
+                : CfFileIconScope(
+                    resolve: icons,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
           ),
         );
       },

@@ -13,6 +13,12 @@
 ///    widget uses. A contributed theme replaces the slot of its own
 ///    brightness and fixes the mode to it: a theme that was written dark
 ///    is not shown in a light frame.
+///  * [fileIconResolverProvider] — the chosen icon set, as the one
+///    function the design system asks ([CfFileIconScope]).
+///  * [resolvedKeymapProvider] — the keys the enabled keymaps get, and
+///    the ones they could not have, to be shown rather than guessed at.
+///  * [editorContributionsProvider] — the snippets, the keymap and the
+///    languages the editor page is told about.
 ///
 /// Together they are what "without a restart" means: the user picks a
 /// theme, the setting changes, this rebuilds, `MaterialApp` repaints, and
@@ -23,9 +29,13 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/extensions/extension_keymap.dart';
 import '../core/extensions/extension_state.dart';
+import '../core/extensions/extension_tier0.dart';
+import '../design_system/components/file_icon.dart';
 import '../design_system/theme/extension_palette.dart';
 import '../design_system/theme/theme.dart';
+import '../design_system/tokens/file_glyphs.dart';
 import '../services/extensions/contribution_loader.dart';
 import 'settings_controller.dart';
 
@@ -113,5 +123,110 @@ final appThemeProvider = Provider<AppTheme>((ref) {
     dark: theme.dark ? built : CfTheme.dark(),
     mode: theme.dark ? ThemeMode.dark : ThemeMode.light,
     contributed: theme.key,
+  );
+});
+
+/// The icon set the explorer dresses files with, or null for CodeForge's
+/// own glyphs.
+///
+/// A set that names a glyph the app does not have, or a PNG that is no
+/// longer there, falls through to the app's own for that one file rather
+/// than leaving a hole: `CfFileIconView` draws the glyph when the image
+/// cannot be read, and this returns null when the name means nothing.
+final fileIconResolverProvider = Provider<CfFileIconResolver?>((ref) {
+  final chosen = ref.watch(settingsControllerProvider).iconExtension;
+  if (chosen.isEmpty) {
+    return null;
+  }
+  final set = ref.watch(extensionContributionsProvider).iconSetFor(chosen);
+  if (set == null) {
+    return null;
+  }
+  return (name) {
+    final icon = set.file.forName(name);
+    if (icon == null) {
+      return null;
+    }
+    final asset = icon.asset;
+    if (asset != null) {
+      return CfFileIcon.asset(set.pathOf(asset));
+    }
+    final glyph = CfFileGlyphs.all[icon.glyph];
+    return glyph == null ? null : CfFileIcon.glyph(glyph);
+  };
+});
+
+/// The keys the enabled keymaps actually get, with what had to be said
+/// about them (docs/EXTENSION_API.md §4.1).
+final resolvedKeymapProvider = Provider<ResolvedKeymap>((ref) {
+  final contributions = ref.watch(extensionContributionsProvider);
+  if (contributions.keymaps.isEmpty) {
+    return ResolvedKeymap.none;
+  }
+  return resolveKeymap([
+    for (final keymap in contributions.keymaps)
+      for (final binding in keymap.file.bindings)
+        KeymapEntry(
+          source: keymap.key,
+          label: keymap.label,
+          key: binding.key,
+          command: binding.command,
+        ),
+  ]);
+});
+
+/// What the editor page is told about the extensions: the snippets it
+/// should complete, the keys it should bind, and the languages it should
+/// colour.
+///
+/// One object, so the page is configured once per change rather than
+/// three times, and so a test can read exactly what it would be sent.
+@immutable
+final class EditorContributions {
+  const EditorContributions({
+    required this.snippets,
+    required this.keymap,
+    required this.languages,
+  });
+
+  static const EditorContributions none = EditorContributions(
+    snippets: <String, List<Snippet>>{},
+    keymap: <String, String>{},
+    languages: <ContributedLanguage>[],
+  );
+
+  /// Language id → the snippets every enabled extension adds to it.
+  final Map<String, List<Snippet>> snippets;
+
+  /// Key → command, already resolved: a contested key is not in here.
+  final Map<String, String> keymap;
+
+  /// The languages extensions contribute, with their file extensions.
+  final List<ContributedLanguage> languages;
+
+  bool get isEmpty => snippets.isEmpty && keymap.isEmpty && languages.isEmpty;
+}
+
+final editorContributionsProvider = Provider<EditorContributions>((ref) {
+  final contributions = ref.watch(extensionContributionsProvider);
+  final keymap = ref.watch(resolvedKeymapProvider);
+  if (contributions.snippets.isEmpty &&
+      contributions.languages.isEmpty &&
+      keymap.bindings.isEmpty) {
+    return EditorContributions.none;
+  }
+  final snippets = <String, List<Snippet>>{};
+  for (final contributed in contributions.snippets) {
+    snippets
+        .putIfAbsent(contributed.language, () => <Snippet>[])
+        .addAll(contributed.file.snippets);
+  }
+  return EditorContributions(
+    snippets: Map<String, List<Snippet>>.unmodifiable({
+      for (final entry in snippets.entries)
+        entry.key: List<Snippet>.unmodifiable(entry.value),
+    }),
+    keymap: keymap.bindings,
+    languages: contributions.languages,
   );
 });

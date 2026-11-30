@@ -21,6 +21,7 @@ void main() {
         pythonServer: false,
         typescriptServer: false,
         themeExtension: 'acme.midnight/midnight',
+        iconExtension: 'acme.icons/round',
       );
       final decoded = decodeSettings(encodeSettings(settings));
       expect(decoded, settings);
@@ -92,6 +93,20 @@ void main() {
       final long =
           '{"schemaVersion":1,"data":{"themeExtension":"${'x' * 161}"}}';
       expect(decodeSettings(long).themeExtension, '');
+    });
+
+    test('a contributed icon set is remembered the same way', () {
+      expect(const AppSettings().iconExtension, '');
+      const chosen = '{"schemaVersion":1,"data":{"iconExtension":"a.b/r"}}';
+      expect(decodeSettings(chosen).iconExtension, 'a.b/r');
+      const number = '{"schemaVersion":1,"data":{"iconExtension":7}}';
+      expect(decodeSettings(number).iconExtension, '');
+      final long =
+          '{"schemaVersion":1,"data":{"iconExtension":"${'x' * 161}"}}';
+      expect(decodeSettings(long).iconExtension, '');
+      // Settings stored before icon sets existed decode with none.
+      const before = '{"schemaVersion":1,"data":{"themeExtension":"a.b/d"}}';
+      expect(decodeSettings(before).iconExtension, '');
     });
 
     test('font size is clamped to the supported range', () {

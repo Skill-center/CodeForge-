@@ -7,10 +7,12 @@ import 'dart:convert';
 import 'package:codeforge/application/extension_contributions_controller.dart';
 import 'package:codeforge/application/providers.dart';
 import 'package:codeforge/application/settings_controller.dart';
+import 'package:codeforge/core/extensions/extension_keymap.dart';
 import 'package:codeforge/core/extensions/extension_manifest.dart';
 import 'package:codeforge/core/extensions/extension_state.dart';
 import 'package:codeforge/design_system/theme/extension_palette.dart';
 import 'package:codeforge/design_system/tokens/colors.dart';
+import 'package:codeforge/design_system/tokens/file_glyphs.dart';
 import 'package:codeforge/services/extensions/contribution_loader.dart';
 import 'package:codeforge/services/settings/settings_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,7 +31,11 @@ String _themeFile(CfColors colors, {required bool dark, String name = 'Mid'}) {
 
 ExtensionManifest _manifest(
   String id, {
-  required List<ThemeContribution> themes,
+  List<ThemeContribution> themes = const <ThemeContribution>[],
+  List<SnippetContribution> snippets = const <SnippetContribution>[],
+  List<KeymapContribution> keymaps = const <KeymapContribution>[],
+  List<FileIconContribution> fileIcons = const <FileIconContribution>[],
+  List<LanguageContribution> languages = const <LanguageContribution>[],
 }) {
   return ExtensionManifest(
     id: id,
@@ -40,11 +46,84 @@ ExtensionManifest _manifest(
     publisher: 'tests',
     engines: '>=0.1',
     main: null,
-    contributes: ExtensionContributions(themes: themes),
+    contributes: ExtensionContributions(
+      themes: themes,
+      snippets: snippets,
+      keymaps: keymaps,
+      fileIcons: fileIcons,
+      languages: languages,
+    ),
     permissions: const <String>[],
     activationEvents: const <String>[],
   );
 }
+
+/// A snippet file for one language.
+String _snippetFile({String prefix = 'def'}) => jsonEncode(<String, Object?>{
+  'schema': 1,
+  'snippets': <Object?>[
+    <String, Object?>{
+      'prefix': prefix,
+      'label': 'function',
+      'description': 'A function with a body.',
+      'body': <Object?>['def \${name}():', '\t\${body}'],
+    },
+  ],
+});
+
+String _keymapFile(List<List<String>> bindings) => jsonEncode(<String, Object?>{
+  'schema': 1,
+  'bindings': <Object?>[
+    for (final binding in bindings)
+      <String, Object?>{'key': binding[0], 'command': binding[1]},
+  ],
+});
+
+String _iconFile() => jsonEncode(<String, Object?>{
+  'schema': 1,
+  'icons': <String, Object?>{
+    'vue': <String, Object?>{'asset': 'icons/vue.png'},
+    'settings': <String, Object?>{'glyph': 'config'},
+    'unknown': <String, Object?>{'glyph': 'nothing-like-this'},
+  },
+  'names': <String, Object?>{'dockerfile': 'settings', 'odd.txt': 'unknown'},
+  'extensions': <String, Object?>{'vue': 'vue'},
+});
+
+String _languageFile() => jsonEncode(<String, Object?>{
+  'schema': 1,
+  'name': 'toml',
+  'lineComment': '#',
+  'keywords': <Object?>['true', 'false'],
+  'strings': <Object?>[
+    <String, Object?>{'start': '"', 'end': '"', 'escape': '\\'},
+  ],
+  'brackets': <Object?>['[]', '{}'],
+});
+
+const SnippetContribution _pythonSnippets = SnippetContribution(
+  language: 'python',
+  path: 'snippets/python.json',
+);
+
+const KeymapContribution _keys = KeymapContribution(
+  id: 'vim',
+  label: 'Vim-ish keys',
+  path: 'keymaps/vim.json',
+);
+
+const FileIconContribution _icons = FileIconContribution(
+  id: 'round',
+  label: 'Round icons',
+  path: 'icons/icons.json',
+);
+
+const LanguageContribution _toml = LanguageContribution(
+  id: 'toml',
+  label: 'TOML',
+  path: 'languages/toml.json',
+  extensions: <String>['toml'],
+);
 
 InstalledExtension _installed(
   ExtensionManifest manifest, {
@@ -311,5 +390,212 @@ void main() {
         expect(store.load().themeExtension, 'tests.gone/midnight');
       },
     );
+  });
+
+  group('the loader reads the other four kinds', () {
+    final everything = _manifest(
+      'tests.kit',
+      snippets: [_pythonSnippets],
+      keymaps: [_keys],
+      fileIcons: [_icons],
+      languages: [_toml],
+    );
+
+    Map<String, String> files() => {
+      '/ext/snippets/python.json': _snippetFile(),
+      '/ext/keymaps/vim.json': _keymapFile([
+        ['Mod-Alt-s', 'save'],
+      ]),
+      '/ext/icons/icons.json': _iconFile(),
+      '/ext/languages/toml.json': _languageFile(),
+    };
+
+    test('snippets, a keymap, icons and a language all arrive', () {
+      final loader = _loaderOver(files());
+      final loaded = loader.load([_installed(everything)]);
+
+      expect(loaded.problems, isEmpty);
+      expect(loaded.isEmpty, isFalse);
+      expect(loaded.snippets.single.language, 'python');
+      expect(loaded.snippetsFor('python').single.prefix, 'def');
+      expect(loaded.snippetsFor('dart'), isEmpty);
+      expect(loaded.keymaps.single.key, 'tests.kit/vim');
+      expect(loaded.bindings().single.key, 'Mod-Alt-s');
+      expect(loaded.iconSets.single.label, 'Round icons');
+      expect(loaded.iconSetFor('tests.kit/round'), isNotNull);
+      expect(loaded.iconSetFor('tests.kit/none'), isNull);
+      expect(loaded.languages.single.id, 'toml');
+      expect(loaded.languages.single.extensions, ['toml']);
+      expect(loaded.languages.single.spec.lineComment, '#');
+    });
+
+    test('an asset is found inside the extension that carries it', () {
+      final loader = _loaderOver(files());
+      final set = loader.load([_installed(everything)]).iconSets.single;
+      expect(set.root, '/ext');
+      expect(set.pathOf('icons/vue.png'), '/ext/icons/vue.png');
+      expect(set.file.forName('App.vue')?.asset, 'icons/vue.png');
+      expect(set.file.forName('Dockerfile')?.glyph, 'config');
+      expect(set.file.forName('notes.md'), isNull);
+    });
+
+    test('one unreadable file does not take the others with it', () {
+      final broken = files();
+      broken['/ext/keymaps/vim.json'] = '{"schema": 1, "bindings": []}';
+      broken.remove('/ext/languages/toml.json');
+      final loader = _loaderOver(broken);
+      final loaded = loader.load([_installed(everything)]);
+
+      expect(loaded.snippets, hasLength(1));
+      expect(loaded.iconSets, hasLength(1));
+      expect(loaded.keymaps, isEmpty);
+      expect(loaded.languages, isEmpty);
+      expect(loaded.problems, hasLength(2));
+      expect(
+        loaded.problems.map((problem) => problem.message),
+        containsAll(<Matcher>[
+          contains('binds nothing'),
+          contains('does not carry languages/toml.json'),
+        ]),
+      );
+    });
+
+    test('two extensions both add to one language', () {
+      final other = _manifest('tests.more', snippets: [_pythonSnippets]);
+      final loader = _loaderOver({
+        ...files(),
+        '/other/snippets/python.json': _snippetFile(prefix: 'cls'),
+      });
+      final loaded = loader.load([
+        _installed(everything),
+        _installed(other, root: '/other'),
+      ]);
+      expect(loaded.snippetsFor('python').map((snippet) => snippet.prefix), [
+        'def',
+        'cls',
+      ]);
+    });
+  });
+
+  group('what the explorer and the editor are given', () {
+    late ProviderContainer container;
+    late InMemorySettingsStore store;
+
+    ProviderContainer build({
+      List<InstalledExtension> installed = const <InstalledExtension>[],
+      Map<String, String> files = const <String, String>{},
+    }) {
+      store = InMemorySettingsStore();
+      final made = ProviderContainer.test(
+        overrides: [
+          settingsStoreProvider.overrideWithValue(store),
+          contributionLoaderProvider.overrideWithValue(_loaderOver(files)),
+        ],
+      );
+      made.read(installedExtensionsProvider.notifier).replace(installed);
+      return made;
+    }
+
+    test('no icon set chosen leaves the app\'s own glyphs alone', () {
+      container = build(
+        installed: [_installed(_manifest('tests.kit', fileIcons: [_icons]))],
+        files: {'/ext/icons/icons.json': _iconFile()},
+      );
+      expect(container.read(fileIconResolverProvider), isNull);
+    });
+
+    test('the chosen set answers only for the names it knows', () async {
+      container = build(
+        installed: [_installed(_manifest('tests.kit', fileIcons: [_icons]))],
+        files: {'/ext/icons/icons.json': _iconFile()},
+      );
+      await container
+          .read(settingsControllerProvider.notifier)
+          .setIconExtension('tests.kit/round');
+
+      final resolve = container.read(fileIconResolverProvider);
+      expect(resolve, isNotNull);
+      expect(resolve!('App.vue')?.asset, '/ext/icons/vue.png');
+      expect(resolve('Dockerfile')?.icon, CfFileGlyphs.config);
+      expect(resolve('notes.md'), isNull);
+      // A glyph this build does not have falls through to the app's own
+      // rather than drawing a hole.
+      expect(resolve('odd.txt'), isNull);
+      expect(store.load().iconExtension, 'tests.kit/round');
+    });
+
+    test('a set that is no longer installed simply does not answer', () async {
+      container = build();
+      await container
+          .read(settingsControllerProvider.notifier)
+          .setIconExtension('tests.gone/round');
+      expect(container.read(fileIconResolverProvider), isNull);
+      expect(store.load().iconExtension, 'tests.gone/round');
+    });
+
+    test('the editor is told the snippets, the keys and the languages', () {
+      container = build(
+        installed: [
+          _installed(
+            _manifest(
+              'tests.kit',
+              snippets: [_pythonSnippets],
+              keymaps: [_keys],
+              languages: [_toml],
+            ),
+          ),
+        ],
+        files: {
+          '/ext/snippets/python.json': _snippetFile(),
+          '/ext/keymaps/vim.json': _keymapFile([
+            ['Mod-Alt-s', 'save'],
+            ['Mod-f', 'problems'],
+          ]),
+          '/ext/languages/toml.json': _languageFile(),
+        },
+      );
+
+      final editor = container.read(editorContributionsProvider);
+      expect(editor.isEmpty, isFalse);
+      expect(editor.snippets['python']!.single.prefix, 'def');
+      expect(editor.keymap, {'Mod-Alt-s': 'save', 'Mod-f': 'problems'});
+      expect(editor.languages.single.id, 'toml');
+
+      // Taking one of CodeForge's keys is allowed, and reported.
+      final resolved = container.read(resolvedKeymapProvider);
+      expect(resolved.notes.single.kind, KeymapNoteKind.replaced);
+      expect(resolved.notes.single.replaced, 'find');
+    });
+
+    test('two keymaps that disagree leave the key to nobody', () {
+      container = build(
+        installed: [
+          _installed(_manifest('tests.one', keymaps: [_keys])),
+          _installed(_manifest('tests.two', keymaps: [_keys]), root: '/two'),
+        ],
+        files: {
+          '/ext/keymaps/vim.json': _keymapFile([
+            ['Mod-Alt-s', 'save'],
+          ]),
+          '/two/keymaps/vim.json': _keymapFile([
+            ['Mod-Alt-s', 'palette'],
+          ]),
+        },
+      );
+
+      expect(container.read(editorContributionsProvider).keymap, isEmpty);
+      final contested = container.read(resolvedKeymapProvider).contested;
+      expect(contested.single.key, 'Mod-Alt-s');
+      expect(contested.single.claims, hasLength(2));
+    });
+
+    test('nothing contributed is nothing sent', () {
+      container = build();
+      expect(
+        container.read(editorContributionsProvider),
+        same(EditorContributions.none),
+      );
+      expect(container.read(resolvedKeymapProvider), same(ResolvedKeymap.none));
+    });
   });
 }

@@ -11,8 +11,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../application/file_index.dart';
 import '../../application/settings_controller.dart';
 import '../../core/files/fuzzy_match.dart';
+import '../../design_system/components/file_icon.dart';
 import '../../design_system/tokens/colors.dart';
-import '../../design_system/tokens/file_glyphs.dart';
 import '../../design_system/tokens/geometry.dart';
 import '../../design_system/tokens/icons.dart';
 import '../../design_system/tokens/typography.dart';
@@ -330,8 +330,8 @@ class _ResultRow extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(
-                  CfFileGlyphs.forName(name),
+                CfFileIconView(
+                  name: name,
                   size: 16,
                   color: colors.textSecondary,
                 ),

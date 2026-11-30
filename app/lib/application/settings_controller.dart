@@ -44,6 +44,12 @@ final class SettingsController extends Notifier<AppSettings> {
     state.copyWith(themeExtension: key.length <= maxThemeKeyLength ? key : ''),
   );
 
+  /// Dresses the explorer with a contributed icon set (Phase 8 W3), keyed
+  /// `<extension id>/<set id>`; empty goes back to CodeForge's own glyphs.
+  Future<void> setIconExtension(String key) => _persist(
+    state.copyWith(iconExtension: key.length <= maxThemeKeyLength ? key : ''),
+  );
+
   Future<void> setEditorFontSize(double size) => _persist(
     state.copyWith(editorFontSize: size.clamp(10.0, 24.0).toDouble()),
   );

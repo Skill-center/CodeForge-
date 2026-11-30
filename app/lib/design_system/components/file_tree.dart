@@ -5,9 +5,9 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/colors.dart';
-import '../tokens/file_glyphs.dart';
 import '../tokens/geometry.dart';
 import '../tokens/icons.dart';
+import 'file_icon.dart';
 
 /// One file or folder shown by a [CfTreeRow].
 final class CfFileNode {
@@ -65,14 +65,6 @@ class CfTreeRow extends StatelessWidget {
   /// What TalkBack says in the letter's place ('modified', 'new').
   final String? stateWord;
 
-  /// Folders draw Material Symbols; files draw their type's glyph.
-  IconData get _icon {
-    if (!node.isFile) {
-      return expanded ? CfIcons.folderOpen : CfIcons.folder;
-    }
-    return CfFileGlyphs.forName(node.name);
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = CfColors.of(context);
@@ -98,7 +90,20 @@ class CfTreeRow extends StatelessWidget {
                         color: colors.textSecondary,
                       ),
               ),
-              Icon(_icon, size: 16, color: colors.textSecondary),
+              // Folders draw Material Symbols; a file's icon can come
+              // from an extension ([CfFileIconScope]).
+              if (node.isFile)
+                CfFileIconView(
+                  name: node.name,
+                  size: 16,
+                  color: colors.textSecondary,
+                )
+              else
+                Icon(
+                  expanded ? CfIcons.folderOpen : CfIcons.folder,
+                  size: 16,
+                  color: colors.textSecondary,
+                ),
               const SizedBox(width: CfSpacing.sm),
               Expanded(
                 child: Text(
