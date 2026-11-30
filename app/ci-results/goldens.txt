@@ -24,24 +24,40 @@ Got dependencies!
 20 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 00:00 +0: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
-test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                    ^^^^^^^^^^^^^^^^^^^^
+test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+  PickedFile? pickAnswer;
+              ^^^^^^^^^^
+test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+  String? pickAnswer;
+          ^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 00:00 +0 -1: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart [E]
   Failed to load "/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart":
-  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart: lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    return const FakeExtensionService();
-                 ^^^^^^^^^^^^^^^^^^^^
-  test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                      ^^^^^^^^^^^^^^^^^^^^
+  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart: test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+    PickedFile? pickAnswer;
+                ^^^^^^^^^^
+  test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+    String? pickAnswer;
+            ^^^^^^^^^^
+  lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
+  lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+            fields: {'id': package.id, 'problem': failure.problem.code},
+                                                          ^^^^^^^
   .
   Error: The Dart compiler exited unexpectedly.
   package:flutter_tools/src/base/common.dart 36:3  throwToolExit
@@ -58,24 +74,40 @@ Try using a constructor or factory that is 'const'.
   dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
   dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
   
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
-test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                    ^^^^^^^^^^^^^^^^^^^^
+test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+  PickedFile? pickAnswer;
+              ^^^^^^^^^^
+test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+  String? pickAnswer;
+          ^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 00:00 +0 -2: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/chrome_golden_test.dart [E]
   Failed to load "/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/chrome_golden_test.dart":
-  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/chrome_golden_test.dart: lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    return const FakeExtensionService();
-                 ^^^^^^^^^^^^^^^^^^^^
-  test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                      ^^^^^^^^^^^^^^^^^^^^
+  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/chrome_golden_test.dart: test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+    PickedFile? pickAnswer;
+                ^^^^^^^^^^
+  test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+    String? pickAnswer;
+            ^^^^^^^^^^
+  lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
+  lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+            fields: {'id': package.id, 'problem': failure.problem.code},
+                                                          ^^^^^^^
   .
 00:00 +0 -2: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart [E]
   Error: The Dart compiler exited unexpectedly.
@@ -93,24 +125,40 @@ Try using a constructor or factory that is 'const'.
   dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
   dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
   
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
-test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                    ^^^^^^^^^^^^^^^^^^^^
+test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+  PickedFile? pickAnswer;
+              ^^^^^^^^^^
+test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+  String? pickAnswer;
+          ^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 00:00 +0 -3: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/screens_golden_test.dart [E]
   Failed to load "/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/screens_golden_test.dart":
-  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/screens_golden_test.dart: lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    return const FakeExtensionService();
-                 ^^^^^^^^^^^^^^^^^^^^
-  test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                      ^^^^^^^^^^^^^^^^^^^^
+  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/screens_golden_test.dart: test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+    PickedFile? pickAnswer;
+                ^^^^^^^^^^
+  test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+    String? pickAnswer;
+            ^^^^^^^^^^
+  lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
+  lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+            fields: {'id': package.id, 'problem': failure.problem.code},
+                                                          ^^^^^^^
   .
 00:00 +0 -3: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart [E]
   Error: The Dart compiler exited unexpectedly.
@@ -128,24 +176,40 @@ Try using a constructor or factory that is 'const'.
   dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
   dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
   
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
-test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                    ^^^^^^^^^^^^^^^^^^^^
+test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+  PickedFile? pickAnswer;
+              ^^^^^^^^^^
+test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+  String? pickAnswer;
+          ^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 00:00 +0 -4: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/gallery_golden_test.dart [E]
   Failed to load "/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/gallery_golden_test.dart":
-  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/gallery_golden_test.dart: lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    return const FakeExtensionService();
-                 ^^^^^^^^^^^^^^^^^^^^
-  test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                      ^^^^^^^^^^^^^^^^^^^^
+  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/gallery_golden_test.dart: test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+    PickedFile? pickAnswer;
+                ^^^^^^^^^^
+  test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+    String? pickAnswer;
+            ^^^^^^^^^^
+  lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
+  lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+            fields: {'id': package.id, 'problem': failure.problem.code},
+                                                          ^^^^^^^
   .
 00:00 +0 -4: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart [E]
   Error: The Dart compiler exited unexpectedly.
@@ -163,24 +227,40 @@ Try using a constructor or factory that is 'const'.
   dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
   dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
   
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
-test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                    ^^^^^^^^^^^^^^^^^^^^
+test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+  PickedFile? pickAnswer;
+              ^^^^^^^^^^
+test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+  String? pickAnswer;
+          ^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 00:00 +0 -5: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/extensions_golden_test.dart [E]
   Failed to load "/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/extensions_golden_test.dart":
-  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/extensions_golden_test.dart: lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    return const FakeExtensionService();
-                 ^^^^^^^^^^^^^^^^^^^^
-  test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                      ^^^^^^^^^^^^^^^^^^^^
+  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/extensions_golden_test.dart: test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+    PickedFile? pickAnswer;
+                ^^^^^^^^^^
+  test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+    String? pickAnswer;
+            ^^^^^^^^^^
+  lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
+  lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+            fields: {'id': package.id, 'problem': failure.problem.code},
+                                                          ^^^^^^^
   .
 00:00 +0 -5: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart [E]
   Error: The Dart compiler exited unexpectedly.
@@ -198,24 +278,40 @@ Try using a constructor or factory that is 'const'.
   dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
   dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
   
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
-test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                    ^^^^^^^^^^^^^^^^^^^^
+test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+  PickedFile? pickAnswer;
+              ^^^^^^^^^^
+test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+  String? pickAnswer;
+          ^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 00:00 +0 -6: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/files_chrome_golden_test.dart [E]
   Failed to load "/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/files_chrome_golden_test.dart":
-  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/files_chrome_golden_test.dart: lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    return const FakeExtensionService();
-                 ^^^^^^^^^^^^^^^^^^^^
-  test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                      ^^^^^^^^^^^^^^^^^^^^
+  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/files_chrome_golden_test.dart: test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+    PickedFile? pickAnswer;
+                ^^^^^^^^^^
+  test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+    String? pickAnswer;
+            ^^^^^^^^^^
+  lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
+  lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+            fields: {'id': package.id, 'problem': failure.problem.code},
+                                                          ^^^^^^^
   .
 00:00 +0 -6: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/git_golden_test.dart [E]
   Error: The Dart compiler exited unexpectedly.
@@ -233,24 +329,40 @@ Try using a constructor or factory that is 'const'.
   dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
   dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
   
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
-test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                    ^^^^^^^^^^^^^^^^^^^^
+test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+  PickedFile? pickAnswer;
+              ^^^^^^^^^^
+test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+  String? pickAnswer;
+          ^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 00:00 +0 -7: loading /home/runner/work/CodeForge-/CodeForge-/app/test/goldens/lsp_golden_test.dart [E]
   Failed to load "/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/lsp_golden_test.dart":
-  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/lsp_golden_test.dart: lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    return const FakeExtensionService();
-                 ^^^^^^^^^^^^^^^^^^^^
-  test/widget/test_harness.dart:73:53: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-  Try using a constructor or factory that is 'const'.
-    }) : extensionService = extensionService ?? const FakeExtensionService(),
-                                                      ^^^^^^^^^^^^^^^^^^^^
+  Compilation failed for testPath=/home/runner/work/CodeForge-/CodeForge-/app/test/goldens/lsp_golden_test.dart: test/support/fake_storage_broker.dart:122:15: Error: 'pickAnswer' is already declared in this scope.
+    PickedFile? pickAnswer;
+                ^^^^^^^^^^
+  test/support/fake_storage_broker.dart:95:11: Context: Previous declaration of 'pickAnswer'.
+    String? pickAnswer;
+            ^^^^^^^^^^
+  lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
+  lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+   - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+  Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+            fields: {'id': package.id, 'problem': failure.problem.code},
+                                                          ^^^^^^^
   .
 00:00 +0 -7: Some tests failed.
 
