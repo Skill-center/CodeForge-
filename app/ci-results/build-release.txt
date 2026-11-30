@@ -29,10 +29,16 @@ server typescript: 2 packages, 145 files, 26803017 bytes, 5154895 in its archive
 bootstrap x86_64   from the cache
 bootstrap 2026.02.12-r1+apt.android-7 for x86_64 verified
 fetched 50 pinned packages for x86_64 (50 from the cache, 74.4 MB)
-lib/application/providers.dart:169:16: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
-Try using a constructor or factory that is 'const'.
-  return const FakeExtensionService();
-               ^^^^^^^^^^^^^^^^^^^^
+lib/services/extensions/host_extension_service.dart:81:55: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+        fields: {'id': package.id, 'problem': failure.problem.code},
+                                                      ^^^^^^^
+lib/services/extensions/host_extension_service.dart:268:57: Error: The getter 'problem' isn't defined for the type 'Failure'.
+ - 'Failure' is from 'package:codeforge/core/errors/failure.dart' ('lib/core/errors/failure.dart').
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'problem'.
+          fields: {'id': package.id, 'problem': failure.problem.code},
+                                                        ^^^^^^^
 Target kernel_snapshot_program failed: Exception
 
 unpacked git_2.56.1_x86_64.deb                            294 files
@@ -102,6 +108,6 @@ Execution failed for task ':app:compileFlutterBuildRelease' (registered by plugi
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 54s
-Running Gradle task 'assembleRelease'...                           54.9s
+BUILD FAILED in 46s
+Running Gradle task 'assembleRelease'...                           46.3s
 Gradle task assembleRelease failed with exit code 1
