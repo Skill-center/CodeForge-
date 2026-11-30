@@ -119,7 +119,7 @@ final class FakeStorageBroker implements StorageBroker {
 
   /// What the open-document picker answers next (Phase 8 W4): the copy in
   /// the app's cache, or null when the user backs out.
-  PickedFile? pickAnswer;
+  PickedFile? pickedFileAnswer;
 
   /// Fails the next pick with this, after the user picked a file.
   FileFailure? failNextPick;
@@ -417,7 +417,7 @@ final class FakeStorageBroker implements StorageBroker {
       failNextPick = null;
       return Err(failure);
     }
-    return Ok(pickAnswer);
+    return Ok(pickedFileAnswer);
   }
 
   @override

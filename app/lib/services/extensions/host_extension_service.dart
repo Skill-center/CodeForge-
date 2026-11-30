@@ -78,7 +78,7 @@ final class HostExtensionService implements ExtensionService {
       appLogger.warn(
         'extensions',
         'installed_manifest_refused',
-        fields: {'id': package.id, 'problem': failure.problem.code},
+        fields: {'id': package.id, 'problem': _problemOf(failure)},
       );
       await _host.remove(package.id);
       return Err<InstalledExtension>(failure);
@@ -265,7 +265,7 @@ final class HostExtensionService implements ExtensionService {
         appLogger.warn(
           'extensions',
           'manifest_unreadable',
-          fields: {'id': package.id, 'problem': failure.problem.code},
+          fields: {'id': package.id, 'problem': _problemOf(failure)},
         );
         continue;
       }
@@ -335,6 +335,11 @@ final class HostExtensionService implements ExtensionService {
     }
     return <String>{...previous.grants};
   }
+
+  /// A refusal's code for the log: the reader's own, or the kind of
+  /// whatever else came back.
+  static String _problemOf(Failure failure) =>
+      failure is ExtensionFailure ? failure.problem.code : failure.kind;
 
   static InstalledExtension _join(
     InstalledPackage package,
