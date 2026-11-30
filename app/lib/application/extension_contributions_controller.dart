@@ -279,7 +279,7 @@ Map<String, Object?> _specPayload(LanguageSpec spec) {
     'name': spec.name,
     if (spec.caseInsensitive) 'caseInsensitive': true,
     'lineComment': ?spec.lineComment,
-    if (blockComment != null) 'blockComment': blockComment,
+    'blockComment': ?blockComment,
     if (spec.keywords.isNotEmpty) 'keywords': spec.keywords,
     if (spec.types.isNotEmpty) 'types': spec.types,
     if (spec.constants.isNotEmpty) 'constants': spec.constants,

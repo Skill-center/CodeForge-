@@ -188,9 +188,9 @@ void main() {
       'acme.toml/toml',
     );
 
-    _container(tester)
-        .read(installedExtensionsProvider.notifier)
-        .replace([_extension(state: ExtensionState.disabled)]);
+    _container(tester).read(installedExtensionsProvider.notifier).replace([
+      _extension(state: ExtensionState.disabled),
+    ]);
     await tester.pumpAndSettle();
 
     expect(_page(tester, harness, 'server.toml')?.contributedLanguage, isNull);
