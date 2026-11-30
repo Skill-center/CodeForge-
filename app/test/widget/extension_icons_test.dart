@@ -155,8 +155,12 @@ void main() {
     await tester.pumpWidget(harness.app());
     await tester.pumpAndSettle();
 
-    // Appearance is a lazy list: on a phone the icon section is below
-    // what it has built, so scroll it into the viewport first.
+    // CfSectionHeader draws its label upper-cased, as the rest of
+    // Settings does.
+    expect(find.text('FILE ICONS'), findsOneWidget);
+
+    // Appearance is a lazy list, so bring the row into the viewport
+    // before tapping it.
     final row = find.byKey(const ValueKey('icon_extension_$_key'));
     await tester.scrollUntilVisible(
       row,
@@ -165,8 +169,6 @@ void main() {
     );
     await tester.ensureVisible(row);
     await tester.pumpAndSettle();
-
-    expect(find.text('File icons'), findsOneWidget);
     await tester.tap(row);
     await tester.pumpAndSettle();
     expect(harness.settingsStore.load().iconExtension, _key);
@@ -190,15 +192,16 @@ void main() {
       ).app(),
     );
     await tester.pumpAndSettle();
-    // Scroll the whole page, so this says the section is absent rather
-    // than merely below the fold.
+    // The section would sit where the top of the page already is, and
+    // scrolling to the last tile says it is not below the fold either.
+    expect(find.text('FILE ICONS'), findsNothing);
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('toolbar_keys_tile')),
       200,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
-    expect(find.text('File icons'), findsNothing);
+    expect(find.text('FILE ICONS'), findsNothing);
     expect(find.byType(AppearanceScreen), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 500));
   });

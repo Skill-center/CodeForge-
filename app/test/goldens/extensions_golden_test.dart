@@ -112,6 +112,9 @@ Widget _tree() {
   );
 }
 
+/// The page colour painted behind the gallery, and what the picture is of.
+const Key _backdrop = ValueKey('gallery_backdrop');
+
 void main() {
   for (final dark in [true, false]) {
     final name = dark ? 'dark' : 'light';
@@ -120,19 +123,30 @@ void main() {
       tester,
     ) async {
       setSurface(tester, 412, 2800);
+      final theme = _contributed(dark ? _midnight : _daylight, dark: dark);
       await tester.pumpWidget(
         MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: _contributed(dark ? _midnight : _daylight, dark: dark),
-          home: const Scaffold(
-            body: SingleChildScrollView(child: GalleryBody()),
+          theme: theme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              // The gallery is taller than the viewport, so the picture is
+              // of the body rather than the scaffold; this paints the
+              // theme's own page colour behind it, which the scaffold
+              // would have.
+              child: ColoredBox(
+                key: _backdrop,
+                color: theme.scaffoldBackgroundColor,
+                child: const GalleryBody(),
+              ),
+            ),
           ),
         ),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await expectLater(
-        find.byType(GalleryBody),
+        find.byKey(_backdrop),
         matchesGoldenFile('extensions/theme_gallery_$name.png'),
       );
     });
