@@ -160,7 +160,7 @@ class _ExtensionsListState extends ConsumerState<ExtensionsList> {
       builder: (context) => CfAlertDialog(
         key: const ValueKey('extension_remove_dialog'),
         title: Text('Remove $name?'),
-        content: Text(
+        content: const Text(
           'This deletes its files, what it was granted and what the app '
           'remembers about it. Your own files are not touched, and you can '
           'install it again from the same package.',
@@ -225,10 +225,7 @@ class _ExtensionsListState extends ConsumerState<ExtensionsList> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Details',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                Text('Details', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: CfSpacing.sm),
                 Flexible(
                   child: SingleChildScrollView(
@@ -247,9 +244,9 @@ class _ExtensionsListState extends ConsumerState<ExtensionsList> {
   }
 
   void _tell(String message) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.maybeOf(
+      context,
+    )?.showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -285,10 +282,10 @@ class _ExtensionsListState extends ConsumerState<ExtensionsList> {
       padding: const EdgeInsets.only(bottom: CfSpacing.xl),
       children: [
         if (!available || picker == null)
-          Padding(
-            padding: const EdgeInsets.all(CfSpacing.lg),
+          const Padding(
+            padding: EdgeInsets.all(CfSpacing.lg),
             child: CfBanner(
-              key: const ValueKey('extensions_no_installer'),
+              key: ValueKey('extensions_no_installer'),
               message: extensionsNoInstallerText,
             ),
           )
@@ -357,9 +354,8 @@ class _ExtensionsListState extends ConsumerState<ExtensionsList> {
               onToggle: (on) => unawaited(_toggle(extension, on)),
               onRemove: () => unawaited(_remove(extension)),
               onDetails: (problems) => _details(extension, problems),
-              onRevoke: (permission) => unawaited(
-                _controller.revoke(extension.id, permission),
-              ),
+              onRevoke: (permission) =>
+                  unawaited(_controller.revoke(extension.id, permission)),
             ),
         ],
         if (replaced.isNotEmpty) ...[

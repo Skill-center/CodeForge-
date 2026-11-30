@@ -189,7 +189,7 @@ void main() {
       service: service,
       picker: () async => const Ok<String?>(pickedPath),
     );
-    service.fails = ExtensionFailure(
+    service.fails = const ExtensionFailure(
       'That file is not a CodeForge extension.',
       problem: ExtensionProblem.malformed,
     );
@@ -353,7 +353,7 @@ void main() {
     _tall(tester);
     final service = ScriptedExtensionService(installed: sampleExtensions);
     await _pumpList(tester, service: service);
-    service.fails = ExtensionFailure(
+    service.fails = const ExtensionFailure(
       'The app could not write to its own folder.',
       problem: ExtensionProblem.storage,
     );

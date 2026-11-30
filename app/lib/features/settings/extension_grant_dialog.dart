@@ -105,9 +105,7 @@ class _GrantDialog extends StatelessWidget {
             const SizedBox(height: CfSpacing.md),
           ],
           Text(
-            permissions.isEmpty
-                ? 'It asks for nothing.'
-                : 'It asks to:',
+            permissions.isEmpty ? 'It asks for nothing.' : 'It asks to:',
             style: text.bodyMedium,
           ),
           for (final permission in permissions) ...[

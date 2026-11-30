@@ -114,10 +114,7 @@ final class ScriptedExtensionService implements ExtensionService {
   }
 
   @override
-  Future<Result<InstalledExtension>> setEnabled(
-    String id,
-    bool enabled,
-  ) async {
+  Future<Result<InstalledExtension>> setEnabled(String id, bool enabled) async {
     calls.add('${enabled ? 'enable' : 'disable'} $id');
     if (fails case final failure?) {
       return Err<InstalledExtension>(failure);
@@ -140,9 +137,7 @@ final class ScriptedExtensionService implements ExtensionService {
       _write(
         extension,
         extension.entry.copyWith(
-          state: enabled
-              ? ExtensionState.enabled
-              : ExtensionState.disabled,
+          state: enabled ? ExtensionState.enabled : ExtensionState.disabled,
           clearError: true,
         ),
       ),

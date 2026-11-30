@@ -169,9 +169,7 @@ final class ExtensionsController extends Notifier<ExtensionsUi> {
       return false;
     }
     final name = extension.manifest.displayName;
-    state = state.copyWith(
-      notice: enabled ? '$name is on.' : '$name is off.',
-    );
+    state = state.copyWith(notice: enabled ? '$name is on.' : '$name is off.');
     return true;
   }
 
@@ -220,7 +218,8 @@ final class ExtensionsController extends Notifier<ExtensionsUi> {
       fields: {'id': id, 'permission': permission},
     );
     state = state.copyWith(
-      notice: '$name is switched off: it needs '
+      notice:
+          '$name is switched off: it needs '
           '"${extensionPermissionTitle(permission)}" to work.',
     );
   }

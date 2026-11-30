@@ -134,10 +134,7 @@ const AppSettings _lightSettings = AppSettings(
 /// Settings → Extensions over the sample device, opened the way a user
 /// opens it: through the settings row, so the page's own chrome is in
 /// the picture.
-Future<void> _openExtensions(
-  WidgetTester tester, {
-  required bool dark,
-}) async {
+Future<void> _openExtensions(WidgetTester tester, {required bool dark}) async {
   await tester.pumpWidget(
     TestHarness(
       settings: dark ? null : _lightSettings,
@@ -233,9 +230,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
     });
 
-    testWidgets('the dialog that asks for a permission, $name', (
-      tester,
-    ) async {
+    testWidgets('the dialog that asks for a permission, $name', (tester) async {
       setSurface(tester, 412, 915);
       await _openExtensions(tester, dark: dark);
       await tester.tap(find.byKey(const ValueKey('extensions_install')));
