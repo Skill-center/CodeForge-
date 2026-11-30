@@ -64,6 +64,10 @@ final class ShadowDocument {
   /// One of `editorLanguageIds`.
   String language;
 
+  /// A language an extension contributes (Phase 8 W3), as
+  /// `<extensionId>/<languageId>`, or null for [language] itself.
+  String? contributedLanguage;
+
   final bool readOnly;
 
   String _text;

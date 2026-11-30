@@ -331,6 +331,84 @@ export const PAGE_REQUEST_TYPES: readonly PageRequestType[] = [
 
 // ---------------------------------------------------------------- host → editor
 
+/** One completion an extension contributes (Phase 8 W3). */
+export interface ContributedSnippet {
+  /** What the user types, at most [MAX_SNIPPET_PREFIX] characters. */
+  prefix: string;
+  label: string;
+  description?: string;
+  /**
+   * The body, with `${name}` fields and `\$` for a dollar, the lines
+   * joined with "\n" — the host read and checked it (Tier0Content.kt).
+   */
+  body: string;
+}
+
+/** Snippets for one language, by its id or a contributed language's key. */
+export interface ContributedSnippets {
+  language: string;
+  items: ContributedSnippet[];
+}
+
+/** One key the host decided an extension gets (`extension_keymap.dart`). */
+export interface ContributedBinding {
+  key: string;
+  command: AppShortcut | EditorCommand;
+}
+
+/** One rule for reading a string literal. */
+export interface ContributedStringRule {
+  start: string;
+  end: string;
+  escape?: string;
+  multiline?: boolean;
+}
+
+/**
+ * A language as literal word lists — never a pattern, never code
+ * (docs/EXTENSION_API.md §4.1). The page compiles it into a
+ * `StreamLanguage`; nothing from the package runs.
+ */
+export interface ContributedLanguageSpec {
+  /** The language's own name, for the parser and for fenced code blocks. */
+  name: string;
+  caseInsensitive?: boolean;
+  lineComment?: string;
+  /** The opening and closing of a block comment. */
+  blockComment?: [string, string];
+  keywords?: string[];
+  types?: string[];
+  constants?: string[];
+  operators?: string[];
+  strings?: ContributedStringRule[];
+  numbers?: boolean;
+  identifiers?: boolean;
+  /** Pairs, as "()" and "[]". */
+  brackets?: string[];
+  indent?: { unit: number; increase?: string[]; decrease?: string[] };
+}
+
+export interface ContributedLanguage {
+  /** `<extension id>/<language id>`, as `doc.open` names it. */
+  key: string;
+  label: string;
+  spec: ContributedLanguageSpec;
+}
+
+/** Everything the enabled extensions add to the editor, whole. */
+export interface ContributionsPayload {
+  snippets: ContributedSnippets[];
+  keymap: ContributedBinding[];
+  languages: ContributedLanguage[];
+}
+
+/** Caps on one `editor.contributions` message (Tier0Content.kt's own). */
+export const MAX_CONTRIBUTED_LANGUAGES = 64;
+export const MAX_CONTRIBUTED_BINDINGS = 128;
+export const MAX_CONTRIBUTED_SNIPPETS = 200;
+export const MAX_CONTRIBUTED_WORDS = 512;
+export const MAX_SNIPPET_PREFIX = 32;
+
 export interface ConfigurePayload {
   palette?: Palette;
   fontSize?: number;
@@ -342,6 +420,14 @@ export interface DocOpenPayload {
   docId: string;
   text: string;
   language: LanguageId;
+  /**
+   * A language an extension contributes (Phase 8 W3), as
+   * `<extension id>/<language id>`: one of the keys `editor.contributions`
+   * named. It colours the document in `language`'s place; a key the page
+   * does not know is ignored, which leaves `language` — the host sends
+   * `plaintext` with it, so the fallback is plain text.
+   */
+  contributedLanguage?: string;
   version: number;
   readOnly?: boolean;
   selection?: Selection;
@@ -417,6 +503,13 @@ export interface DiffResult {
 
 export interface HostToEditor {
   'editor.configure': ConfigurePayload;
+  /**
+   * What the enabled extensions contribute (Phase 8 W3). Sent whenever it
+   * changes — an extension switched on, a keymap that stopped being
+   * contested, nothing left at all — and always whole: three empty lists
+   * mean the page should forget everything it was told.
+   */
+  'editor.contributions': ContributionsPayload;
   'doc.open': DocOpenPayload;
   'doc.activate': { docId: string };
   'doc.close': { docId: string };
@@ -428,7 +521,7 @@ export interface HostToEditor {
    */
   'doc.replace': { docId: string; text: string; version: number; baseVersion?: number };
   /** Re-highlights a document under another language (Save As to a new extension). */
-  'doc.setLanguage': { docId: string; language: LanguageId };
+  'doc.setLanguage': { docId: string; language: LanguageId; contributedLanguage?: string };
   'doc.flush': { docId?: string };
   'doc.snapshot': { docId: string };
   'cmd.insert': { text: string; cursorOffset?: number };

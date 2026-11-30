@@ -132,6 +132,10 @@ final class ContributedLanguage {
   final List<String> extensions;
 
   final LanguageSpec spec;
+
+  /// How the editor page names this language: unique across every
+  /// installed extension, because an extension's id is.
+  String get key => '$extensionId/$id';
 }
 
 /// A file an extension names and this build could not use.

@@ -539,12 +539,72 @@ final _Check _completionItem = _obj(
   },
 );
 
+// What the extensions contribute (Phase 8 W3). The installer read and
+// refused these files before any of this (Tier0Content.kt); the caps are
+// its own numbers, so the page can trust what it is handed.
+final _Check _contributedKey = _str(min: 3, max: 160);
+final _Check _contributedWord = _str(min: 1, max: 40);
+final _Check _contributedDelimiter = _str(min: 1, max: 4, lfOnly: true);
+final _Check _contributedWords = _arrayOf(_contributedWord, max: 512);
+final _Check _contributedSnippet = _obj(
+  {
+    'prefix': _str(min: 1, max: 32),
+    'label': _str(min: 1, max: 60),
+    'body': _str(min: 1, max: 12800, lfOnly: true),
+  },
+  {'description': _str(max: 200)},
+);
+final _Check _contributedSnippets = _obj({
+  'language': _str(min: 1, max: 160),
+  'items': _arrayOf(_contributedSnippet, max: 200),
+});
+final _Check _contributedBinding = _obj({
+  'key': _str(min: 1, max: 40),
+  'command': _oneOf([...appShortcuts, ...editorCommands]),
+});
+final _Check _contributedSpec = _obj(
+  {'name': _str(min: 1, max: 40)},
+  {
+    'caseInsensitive': _bool,
+    'lineComment': _contributedDelimiter,
+    'blockComment': _arrayOf(_contributedDelimiter, max: 2),
+    'keywords': _contributedWords,
+    'types': _contributedWords,
+    'constants': _contributedWords,
+    'operators': _arrayOf(_contributedDelimiter, max: 512),
+    'strings': _arrayOf(
+      _obj(
+        {'start': _contributedDelimiter, 'end': _contributedDelimiter},
+        {'escape': _contributedDelimiter, 'multiline': _bool},
+      ),
+      max: 8,
+    ),
+    'numbers': _bool,
+    'identifiers': _bool,
+    'brackets': _arrayOf(_str(min: 2, max: 2), max: 8),
+    'indent': _obj(
+      {'unit': _int(min: 1, max: 8)},
+      {'increase': _contributedWords, 'decrease': _contributedWords},
+    ),
+  },
+);
+final _Check _contributedLanguage = _obj({
+  'key': _contributedKey,
+  'label': _str(min: 1, max: 60),
+  'spec': _contributedSpec,
+});
+
 final Map<String, _Check> _hostToEditor = {
   'editor.configure': _obj({}, {
     'palette': _palette,
     'fontSize': _num(min: 8, max: 40),
     'lineWrapping': _bool,
     'tabSize': _int(min: 1, max: 8),
+  }),
+  'editor.contributions': _obj({
+    'snippets': _arrayOf(_contributedSnippets, max: 74),
+    'keymap': _arrayOf(_contributedBinding, max: 128),
+    'languages': _arrayOf(_contributedLanguage, max: 64),
   }),
   'doc.open': _obj(
     {
@@ -558,6 +618,7 @@ final Map<String, _Check> _hostToEditor = {
       'selection': _selection,
       'scrollTop': _num(min: 0),
       'activate': _bool,
+      'contributedLanguage': _contributedKey,
     },
   ),
   'doc.activate': _obj({'docId': _docId}),
@@ -568,10 +629,10 @@ final Map<String, _Check> _hostToEditor = {
     {'docId': _docId, 'text': _text, 'version': _version},
     {'baseVersion': _version},
   ),
-  'doc.setLanguage': _obj({
-    'docId': _docId,
-    'language': _oneOf(editorLanguageIds),
-  }),
+  'doc.setLanguage': _obj(
+    {'docId': _docId, 'language': _oneOf(editorLanguageIds)},
+    {'contributedLanguage': _contributedKey},
+  ),
   'doc.flush': _obj({}, {'docId': _docId}),
   'doc.snapshot': _obj({'docId': _docId}),
   'cmd.insert': _obj(

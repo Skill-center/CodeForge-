@@ -601,5 +601,100 @@ void main() {
       );
       expect(container.read(resolvedKeymapProvider), same(ResolvedKeymap.none));
     });
+
+    test('the page is sent word lists, never a pattern and never code', () {
+      container = build(
+        installed: [
+          _installed(
+            _manifest(
+              'tests.kit',
+              snippets: [_pythonSnippets],
+              keymaps: [_keys],
+              languages: [_toml],
+            ),
+          ),
+        ],
+        files: {
+          '/ext/snippets/python.json': _snippetFile(),
+          '/ext/keymaps/vim.json': _keymapFile([
+            ['Mod-Alt-s', 'save'],
+          ]),
+          '/ext/languages/toml.json': _languageFile(),
+        },
+      );
+
+      final payload = container.read(editorContributionsProvider).toPayload();
+      // The shape editor/src/protocol/validate.ts checks.
+      expect(payload['snippets'], [
+        {
+          'language': 'python',
+          'items': [
+            {
+              'prefix': 'def',
+              'label': 'function',
+              'description': 'A function with a body.',
+              // The lines as one body, tabs and fields as written.
+              'body': 'def \${name}():\n\t\${body}',
+            },
+          ],
+        },
+      ]);
+      expect(payload['keymap'], [
+        {'key': 'Mod-Alt-s', 'command': 'save'},
+      ]);
+      final languages = payload['languages']! as List<Object?>;
+      final language = languages.single! as Map<String, Object?>;
+      final spec = language['spec']! as Map<String, Object?>;
+      expect(language['key'], 'tests.kit/toml');
+      expect(language['label'], 'TOML');
+      expect(spec['name'], 'toml');
+      expect(spec['keywords'], ['true', 'false']);
+      expect(spec['lineComment'], '#');
+      expect(spec['strings'], [
+        {'start': '"', 'end': '"', 'escape': '\\'},
+      ]);
+      expect(spec['indent'], {'unit': 2});
+      // Nothing in the payload is a pattern or a path.
+      expect(jsonEncode(payload), isNot(contains('/ext/')));
+    });
+
+    test('a contributed language only takes a file the editor leaves', () {
+      container = build(
+        installed: [
+          _installed(_manifest('tests.kit', languages: [_toml])),
+        ],
+        files: {'/ext/languages/toml.json': _languageFile()},
+      );
+      final editor = container.read(editorContributionsProvider);
+      ContributedLanguage? forFile(String path) =>
+          editor.languageFor(path, language: 'plaintext', largeFile: false);
+
+      expect(forFile('app/Config.TOML')?.key, 'tests.kit/toml');
+      expect(forFile('deep/path/pyproject.toml')?.key, 'tests.kit/toml');
+      expect(forFile('notes.md'), isNull);
+      // No extension at all, a trailing dot, and a dotfile.
+      expect(forFile('toml'), isNull);
+      expect(forFile('archive.toml.'), isNull);
+      expect(forFile('.toml'), isNull);
+      // A language the editor has stays its own, whatever is installed.
+      expect(
+        editor.languageFor('main.py', language: 'python', largeFile: false),
+        isNull,
+      );
+      // Size beats colour: a file held as plain text stays plain.
+      expect(
+        editor.languageFor('big.toml', language: 'plaintext', largeFile: true),
+        isNull,
+      );
+    });
+
+    test('nothing contributed is an empty payload, not a missing one', () {
+      container = build();
+      expect(container.read(editorContributionsProvider).toPayload(), {
+        'snippets': <Object?>[],
+        'keymap': <Object?>[],
+        'languages': <Object?>[],
+      });
+    });
   });
 }

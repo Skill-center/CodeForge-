@@ -40,6 +40,7 @@ import {
   EditorState,
   type Extension,
   Facet,
+  Prec,
   type StateEffect,
   Transaction,
 } from '@codemirror/state';
@@ -60,6 +61,8 @@ import type {
   AppShortcut,
   ChangeSetJson,
   ConfigurePayload,
+  ContributedLanguage,
+  ContributionsPayload,
   DiagnosticItem,
   DiffMode,
   DiffOpenPayload,
@@ -78,8 +81,10 @@ import type {
   Selection,
   SnapshotResult,
 } from '../protocol/types';
+import { APP_SHORTCUTS } from '../protocol/types';
 import { cursorLineHighlight } from './active_line';
 import { browserScheduler, ChangeBatcher, type Scheduler } from './batcher';
+import { languageExtensionOf } from './contributions';
 import { chunkCount, diffTheme, inlineDiff, revertChunk, SplitDiff } from './diff';
 import { insertIndent } from './indent';
 import { languageExtension } from './languages';
@@ -140,6 +145,8 @@ interface DocEntry {
   state: EditorState;
   version: number;
   language: LanguageId;
+  /** A contributed language's key (Phase 8 W3), or null for [language]. */
+  contributed: string | null;
   readOnly: boolean;
   configGen: number;
   /** Scroll position captured when the document was last swapped out. */
@@ -246,6 +253,10 @@ export class EditorController implements LanguageHost {
   private readonly tabSlot = new Compartment();
   private readonly languageSlot = new Compartment();
   private readonly featuresSlot = new Compartment();
+  /** The keys the extensions were given (Phase 8 W3). */
+  private readonly keysSlot = new Compartment();
+  private contributedLanguages = new Map<string, ContributedLanguage>();
+  private contributedKeys: KeyBinding[] = [];
   private readonly editableSlot = new Compartment();
   /** The unified diff of the document in it (Phase 7 W5), empty for none. */
   private readonly diffSlot = new Compartment();
@@ -306,6 +317,8 @@ export class EditorController implements LanguageHost {
     switch (type) {
       case 'editor.configure':
         return this.configure(payload as ConfigurePayload);
+      case 'editor.contributions':
+        return this.setContributions(payload as ContributionsPayload);
       case 'doc.open':
         return this.open(payload as DocOpenPayload);
       case 'doc.activate':
@@ -318,7 +331,7 @@ export class EditorController implements LanguageHost {
       }
       case 'doc.setLanguage': {
         const p = payload as HostToEditor['doc.setLanguage'];
-        return this.setLanguage(p.docId, p.language);
+        return this.setLanguage(p.docId, p.language, p.contributedLanguage ?? null);
       }
       case 'doc.flush':
         return this.flush((payload as HostToEditor['doc.flush']).docId);
@@ -385,6 +398,7 @@ export class EditorController implements LanguageHost {
       state: EditorState.create(),
       version: p.version,
       language: p.language,
+      contributed: p.contributedLanguage ?? null,
       readOnly: p.readOnly ?? false,
       configGen: this.configGen,
       scroll: null,
@@ -480,20 +494,88 @@ export class EditorController implements LanguageHost {
    * Highlights a document as [language] from now on. Text, selection and
    * undo history stay: only the language extension is swapped.
    */
-  setLanguage(docId: string, language: LanguageId): void {
+  setLanguage(docId: string, language: LanguageId, contributed: string | null = null): void {
     const entry = this.require(docId);
-    if (entry.language === language) return;
+    if (entry.language === language && entry.contributed === contributed) return;
     entry.language = language;
-    const effects = [
-      this.languageSlot.reconfigure(languageExtension(language)),
-      this.featuresSlot.reconfigure(this.language.extensions(language)),
+    entry.contributed = contributed;
+    this.reconfigureLanguage(entry);
+    if (this.split?.docId === docId) this.remountSplit();
+  }
+
+  /**
+   * What the enabled extensions contribute (Phase 8 W3): snippets, the
+   * keys they were given, and the languages they colour.
+   *
+   * Everything arrives whole, so the page can simply forget what it had.
+   * Every open document is reconfigured, not only the active one: a
+   * keymap must work in the tab the user switches to next, and a document
+   * opened under a language an extension has just stopped contributing
+   * has to go back to plain text rather than keep a parser nothing
+   * supports any more.
+   */
+  setContributions(p: ContributionsPayload): void {
+    this.contributedLanguages = new Map(p.languages.map((language) => [language.key, language]));
+    this.contributedKeys = p.keymap.map((binding) => ({
+      key: binding.key,
+      run: () => this.runContributed(binding.command),
+      preventDefault: true,
+    }));
+    this.language.setSnippets(p.snippets);
+    const keys = this.keysSlot.reconfigure(Prec.highest(keymap.of(this.contributedKeys)));
+    for (const entry of this.docs.values()) {
+      const effects = [keys, ...this.languageEffects(entry)];
+      if (this.activeId === entry.id) {
+        this.view.dispatch({ effects });
+      } else {
+        entry.state = entry.state.update({ effects }).state;
+      }
+    }
+    if (this.split !== null) this.remountSplit();
+  }
+
+  /** Runs what a contributed key is bound to: an app shortcut, or a command. */
+  private runContributed(command: AppShortcut | EditorCommand): boolean {
+    if ((APP_SHORTCUTS as readonly string[]).includes(command)) {
+      this.shortcut(command as AppShortcut);
+      return true;
+    }
+    // Only with a document under it: a key cannot reach an idle page, but
+    // a host that sent one anyway gets a quiet no rather than a throw.
+    if (this.activeId === null) return false;
+    return this.exec(command as EditorCommand);
+  }
+
+  /** What colours [entry]: a contributed language, or a built-in one. */
+  private languageFor(entry: DocEntry): Extension {
+    const contributed = entry.contributed === null ? undefined : this.contributedLanguages.get(entry.contributed);
+    // A key the page does not know is not an error: the extension may have
+    // been switched off while the document stayed open, and plain text is
+    // the honest fallback.
+    return contributed === undefined ? languageExtension(entry.language) : languageExtensionOf(contributed);
+  }
+
+  private languageEffects(entry: DocEntry): StateEffect<unknown>[] {
+    return [
+      this.languageSlot.reconfigure(this.languageFor(entry)),
+      this.featuresSlot.reconfigure(this.language.extensions(entry.language, this.snippetKey(entry))),
     ];
-    if (this.activeId === docId) {
+  }
+
+  private reconfigureLanguage(entry: DocEntry): void {
+    const effects = this.languageEffects(entry);
+    if (this.activeId === entry.id) {
       this.view.dispatch({ effects });
     } else {
       entry.state = entry.state.update({ effects }).state;
     }
-    if (this.split?.docId === docId) this.remountSplit();
+  }
+
+  /** Which snippets a document gets: its contributed language's, or its own. */
+  private snippetKey(entry: DocEntry): string {
+    if (entry.contributed === null) return entry.language;
+    const contributed = this.contributedLanguages.get(entry.contributed);
+    return contributed === undefined ? entry.language : contributed.spec.name;
   }
 
   /** Sends pending edits now (all documents when [docId] is omitted). */
@@ -892,9 +974,13 @@ export class EditorController implements LanguageHost {
         // CodeMirror's indentWithTab, but Tab at a cursor inserts spaces.
         { key: 'Tab', run: insertIndent, shift: indentLess },
       ]),
-      this.languageSlot.of(languageExtension(entry.language)),
+      this.languageSlot.of(this.languageFor(entry)),
       // Phase 6 W5: completion, diagnostics, the symbol menu.
-      this.featuresSlot.of(this.language.extensions(entry.language)),
+      this.featuresSlot.of(this.language.extensions(entry.language, this.snippetKey(entry))),
+      // Phase 8 W3: the keys the extensions were given, above everything
+      // the page binds itself — the host already refused the keys the
+      // system owns and resolved the rest.
+      this.keysSlot.of(Prec.highest(keymap.of(this.contributedKeys))),
       // Phase 7 W5: the unified diff, when this document shows one.
       this.diffSlot.of(this.diffExtension(entry)),
       this.editableSlot.of(editableExtension(entry.readOnly)),

@@ -49,6 +49,7 @@ final class FakeDocument {
     required this.text,
     required this.version,
     required this.language,
+    this.contributedLanguage,
     this.readOnly = false,
     this.anchor,
     this.head,
@@ -57,6 +58,10 @@ final class FakeDocument {
   String text;
   int version;
   String language;
+
+  /// The contributed language colouring it (Phase 8 W3), or null for
+  /// [language] itself.
+  String? contributedLanguage;
 
   /// Opened read-only: a commit's text (Phase 7 W5).
   final bool readOnly;
@@ -119,6 +124,10 @@ final class FakeEditorSurface implements EditorSurface {
   /// Where `cmd.gotoLine` asked the cursor to go, in order.
   final List<({int line, int? column})> gotoLines = [];
   Map<String, Object?>? configuration;
+
+  /// What the extensions contribute, as `editor.contributions` last sent
+  /// it (Phase 8 W3); null until the host sends any.
+  Map<String, Object?>? contributions;
 
   /// Documents whose text the host replaced whole (`doc.replace`).
   int replaces = 0;
@@ -191,6 +200,7 @@ final class FakeEditorSurface implements EditorSurface {
     undoStack.clear();
     activeDocId = null;
     configuration = null;
+    contributions = null;
     searchSpec = null;
     _changed();
     if (announceReady) {
@@ -246,6 +256,10 @@ final class FakeEditorSurface implements EditorSurface {
     switch (message.type) {
       case 'editor.configure':
         configuration = payload;
+        _changed();
+        _ok(id);
+      case 'editor.contributions':
+        contributions = payload;
         _changed();
         _ok(id);
       case 'doc.open':
@@ -313,7 +327,9 @@ final class FakeEditorSurface implements EditorSurface {
         });
       case 'doc.setLanguage':
         _withDocument(id, payload, (docId, doc) {
-          doc.language = payload.string('language');
+          doc
+            ..language = payload.string('language')
+            ..contributedLanguage = payload['contributedLanguage'] as String?;
           _changed();
           _ok(id);
         });
@@ -601,6 +617,7 @@ final class FakeEditorSurface implements EditorSurface {
       text: payload.string('text'),
       version: payload.integer('version'),
       language: payload.string('language'),
+      contributedLanguage: payload['contributedLanguage'] as String?,
       readOnly: payload['readOnly'] == true,
       anchor: selection is Map<String, Object?>
           ? selection['anchor'] as int?

@@ -861,6 +861,9 @@ class _StatusStripRow extends ConsumerWidget {
             : s.statusOf(server),
       ),
     );
+    // The language an extension colours it with (Phase 8 W3), when the
+    // editor has none of its own for the file.
+    final contributedLanguage = ref.watch(contributedLanguageProvider);
     // What the runtime can do with the document's language (Phase 4 W4):
     // shell scripts, which the editor shows as plain text, included. It is
     // analyzable while its server runs (Phase 6 W4).
@@ -880,6 +883,20 @@ class _StatusStripRow extends ConsumerWidget {
             runtimeReady: runtimeReady,
             analyzable: serverStatus?.running ?? false,
           );
+    // What the language chip says: the extension's language where one
+    // colours the file, the runtime's where the editor shows a script as
+    // plain text (Phase 4 W4), and otherwise the document's own.
+    var languageLabel = activeDoc?.language ?? '';
+    var languageTooltip = languageCapabilityTooltip(capabilities);
+    if (activeDoc != null && activeDoc.largeFile) {
+      languageTooltip = 'Large file: opened as plain text';
+    } else if (contributedLanguage != null) {
+      languageLabel = contributedLanguage.spec.name;
+      languageTooltip =
+          '${contributedLanguage.label}, coloured by an extension';
+    } else if (runtimeOnlyLanguages.contains(capabilities?.language)) {
+      languageLabel = capabilities!.language;
+    }
     return CfStatusStrip(
       children: [
         // The open project's branch, once it is a repository (Phase 7 W2).
@@ -906,17 +923,9 @@ class _StatusStripRow extends ConsumerWidget {
                   if (activeDoc != null) ...[
                     CfStatusChip(
                       key: const ValueKey('status_language'),
-                      label:
-                          !activeDoc.largeFile &&
-                              runtimeOnlyLanguages.contains(
-                                capabilities?.language,
-                              )
-                          ? capabilities!.language
-                          : activeDoc.language,
+                      label: languageLabel,
                       color: activeDoc.largeFile ? colors.warning : null,
-                      tooltip: activeDoc.largeFile
-                          ? 'Large file: opened as plain text'
-                          : languageCapabilityTooltip(capabilities),
+                      tooltip: languageTooltip,
                     ),
                     CfStatusChip(
                       key: const ValueKey('status_eol'),

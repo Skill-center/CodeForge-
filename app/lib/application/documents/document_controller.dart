@@ -41,10 +41,12 @@ import '../../core/files/workspace_location.dart';
 import '../../core/files/workspace_path.dart';
 import '../../core/logging/logger.dart';
 import '../../services/contracts.dart';
+import '../../services/extensions/contribution_loader.dart';
 import '../../services/files/demo_workspace.dart';
 import '../../services/storage/session_store.dart';
 import '../editor/editor_host.dart';
 import '../editor/editor_providers.dart';
+import '../extension_contributions_controller.dart';
 import '../file_index.dart';
 import '../providers.dart';
 import '../shell_controller.dart';
@@ -81,6 +83,9 @@ final class DocumentController extends Notifier<DocumentsState> {
         .watch(editorHostProvider)
         .events
         .listen(_onEditorEvent);
+    // Phase 8 W3: an extension switched on or off can change which
+    // language colours an open file, and the page is told at once.
+    ref.listen(editorContributionsProvider, (_, _) => _relanguage());
     final journal = DocumentJournal(
       store: ref.read(sessionStoreProvider),
       describe: _describe,
@@ -191,6 +196,7 @@ final class DocumentController extends Notifier<DocumentsState> {
           docId: doc.docId,
           text: doc.savedText,
           language: doc.language,
+          contributedLanguage: _contributed(doc),
           activate: !background,
           selection: _selectionOf(view),
           scrollTop: view?.scrollTop ?? 0,
@@ -249,13 +255,12 @@ final class DocumentController extends Notifier<DocumentsState> {
     }
     final text = _host.textOf(doc.docId) ?? doc.savedText;
     final language = languageForPath(path, firstLine: firstLineOf(text));
-    _replace(
-      doc.copyWith(
-        language: language,
-        largeFile: false,
-        largeFileNotice: false,
-      ),
+    final highlighted = doc.copyWith(
+      language: language,
+      largeFile: false,
+      largeFileNotice: false,
     );
+    _replace(highlighted);
     appLogger.info(
       'documents',
       'large_file_highlighted',
@@ -265,7 +270,13 @@ final class DocumentController extends Notifier<DocumentsState> {
       _report(
         'editor_language_failed',
         path,
-        _host.setLanguage(doc.docId, language),
+        _host.setLanguage(
+          doc.docId,
+          language,
+          // Now that it is not held as plain text, an extension's
+          // language may colour it after all.
+          contributedLanguage: _contributed(highlighted),
+        ),
       ),
     );
   }
@@ -357,6 +368,7 @@ final class DocumentController extends Notifier<DocumentsState> {
       docId: doc.docId,
       text: text,
       language: doc.language,
+      contributedLanguage: _contributed(doc),
       readOnly: true,
     );
     if (opened case Err<void>(:final failure)) {
@@ -725,12 +737,18 @@ final class DocumentController extends Notifier<DocumentsState> {
     _saveTabs();
     // The journal follows the new name, or goes when nothing is unsaved.
     _journal.rebase(doc.docId, dirty: moved.dirty);
-    if (language != current.language) {
+    final contributed = _contributed(moved);
+    final wasContributed = _contributed(current);
+    if (language != current.language || contributed != wasContributed) {
       unawaited(
         _report(
           'editor_language_failed',
           newPath,
-          _host.setLanguage(doc.docId, language),
+          _host.setLanguage(
+            doc.docId,
+            language,
+            contributedLanguage: contributed,
+          ),
         ),
       );
     }
@@ -825,7 +843,11 @@ final class DocumentController extends Notifier<DocumentsState> {
         _report(
           'editor_language_failed',
           doc.path,
-          _host.setLanguage(doc.docId, doc.language),
+          _host.setLanguage(
+            doc.docId,
+            doc.language,
+            contributedLanguage: _contributed(doc),
+          ),
         ),
       );
     }
@@ -1442,6 +1464,7 @@ final class DocumentController extends Notifier<DocumentsState> {
       docId: doc.docId,
       text: replay.text,
       language: doc.language,
+      contributedLanguage: _contributed(doc),
       activate: false,
       version: replay.version,
       selection: _selectionOf(view),
@@ -1625,6 +1648,32 @@ final class DocumentController extends Notifier<DocumentsState> {
     return (language: plainTextLanguage, large: true);
   }
 
+  /// The key of the contributed language that colours [doc], or null when
+  /// no extension offers one (Phase 8 W3). A file the editor itself knows
+  /// is never offered around; see [EditorContributions.languageFor].
+  String? _contributed(OpenDocument doc) =>
+      _contributedLanguage(ref.read(editorContributionsProvider), doc)?.key;
+
+  /// Tells the page which language each open document is coloured by,
+  /// after the enabled extensions changed. A document whose language did
+  /// not move is left alone by the host, so this costs nothing when an
+  /// extension that contributes no language is switched on.
+  void _relanguage() {
+    for (final doc in state.documents.values) {
+      unawaited(
+        _report(
+          'editor_language_failed',
+          doc.path,
+          _host.setLanguage(
+            doc.docId,
+            doc.language,
+            contributedLanguage: _contributed(doc),
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> _report(
     String event,
     String path,
@@ -1644,3 +1693,28 @@ final documentControllerProvider =
     NotifierProvider<DocumentController, DocumentsState>(
       DocumentController.new,
     );
+
+/// The language an extension colours [doc] with, or null when the editor
+/// has one of its own for the file (Phase 8 W3).
+ContributedLanguage? _contributedLanguage(
+  EditorContributions contributions,
+  OpenDocument doc,
+) {
+  return contributions.languageFor(
+    // A revision tab is keyed by its hash, so the file's own name decides.
+    doc.revision?.filePath ?? doc.path,
+    language: doc.language,
+    largeFile: doc.largeFile,
+  );
+}
+
+/// What colours the active document, for the status bar to name. The page
+/// is given the same answer, so the chip and the colours cannot disagree.
+final contributedLanguageProvider = Provider<ContributedLanguage?>((ref) {
+  final doc = ref.watch(documentControllerProvider.select((s) => s.active));
+  if (doc == null) {
+    return null;
+  }
+  final contributions = ref.watch(editorContributionsProvider);
+  return _contributedLanguage(contributions, doc);
+});

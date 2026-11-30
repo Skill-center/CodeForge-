@@ -1,0 +1,50 @@
+{
+  "description": "Everything the extensions contribute: snippets, the keys they were given, and a language",
+  "message": {
+    "v": 1,
+    "id": "h91",
+    "type": "editor.contributions",
+    "payload": {
+      "snippets": [
+        {
+          "language": "python",
+          "items": [
+            {
+              "prefix": "def",
+              "label": "function",
+              "description": "A function with a body.",
+              "body": "def ${name}(${arguments}):\n    ${body}"
+            }
+          ]
+        },
+        {
+          "language": "toml",
+          "items": [{ "prefix": "tbl", "label": "table", "body": "[${name}]" }]
+        }
+      ],
+      "keymap": [
+        { "key": "Mod-Alt-s", "command": "save" },
+        { "key": "Mod-Alt-7", "command": "toggleComment" }
+      ],
+      "languages": [
+        {
+          "key": "acme.toml/toml",
+          "label": "TOML",
+          "spec": {
+            "name": "toml",
+            "caseInsensitive": false,
+            "lineComment": "#",
+            "keywords": ["true", "false"],
+            "constants": ["inf", "nan"],
+            "operators": ["=", "."],
+            "strings": [{ "start": "\"", "end": "\"", "escape": "\\", "multiline": false }],
+            "numbers": true,
+            "identifiers": true,
+            "brackets": ["[]", "{}"],
+            "indent": { "unit": 2, "increase": ["["], "decrease": ["]"] }
+          }
+        }
+      ]
+    }
+  }
+}

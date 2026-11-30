@@ -25,6 +25,8 @@
 /// a device or a frame.
 library;
 
+import 'extension_tier0.dart';
+
 /// One key the app itself binds, and the command it runs.
 ///
 /// Mirrors the page's own keymaps (`editor/src/editor/controller.ts`

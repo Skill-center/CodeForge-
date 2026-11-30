@@ -29,6 +29,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/editor/languages.dart';
 import '../core/extensions/extension_keymap.dart';
 import '../core/extensions/extension_state.dart';
 import '../core/extensions/extension_tier0.dart';
@@ -205,6 +206,103 @@ final class EditorContributions {
   final List<ContributedLanguage> languages;
 
   bool get isEmpty => snippets.isEmpty && keymap.isEmpty && languages.isEmpty;
+
+  /// The contributed language a file at [path] is coloured by, or null.
+  ///
+  /// An extension may not take a file the editor already knows: a `.py`
+  /// file stays Python whatever is installed, and a file kept as plain
+  /// text for its size stays plain (core/editor/large_files.dart). Only a
+  /// file that would otherwise show as plain text is offered around.
+  ContributedLanguage? languageFor(
+    String path, {
+    required String language,
+    required bool largeFile,
+  }) {
+    if (language != plainTextLanguage || largeFile) {
+      return null;
+    }
+    final name = path.split('/').last.toLowerCase();
+    final dot = name.lastIndexOf('.');
+    if (dot <= 0 || dot == name.length - 1) {
+      return null;
+    }
+    final extension = name.substring(dot + 1);
+    for (final contributed in languages) {
+      if (contributed.extensions.contains(extension)) {
+        return contributed;
+      }
+    }
+    return null;
+  }
+
+  /// This as the page's `editor.contributions` payload
+  /// (editor/src/protocol/types.ts).
+  ///
+  /// The page is told everything every time, so switching an extension
+  /// off is the same message with less in it.
+  Map<String, Object?> toPayload() => {
+    'snippets': [
+      for (final entry in snippets.entries)
+        {
+          'language': entry.key,
+          'items': [
+            for (final snippet in entry.value)
+              {
+                'prefix': snippet.prefix,
+                'label': snippet.label,
+                'description': ?snippet.description,
+                'body': snippet.template,
+              },
+          ],
+        },
+    ],
+    'keymap': [
+      for (final entry in keymap.entries)
+        {'key': entry.key, 'command': entry.value},
+    ],
+    'languages': [
+      for (final language in languages)
+        {
+          'key': language.key,
+          'label': language.label,
+          'spec': _specPayload(language.spec),
+        },
+    ],
+  };
+}
+
+/// A language specification as the page reads it. Only what it needs: the
+/// page compiles word lists, and nothing else travels.
+Map<String, Object?> _specPayload(LanguageSpec spec) {
+  final blockComment = spec.blockComment;
+  return {
+    'name': spec.name,
+    if (spec.caseInsensitive) 'caseInsensitive': true,
+    'lineComment': ?spec.lineComment,
+    if (blockComment != null) 'blockComment': blockComment,
+    if (spec.keywords.isNotEmpty) 'keywords': spec.keywords,
+    if (spec.types.isNotEmpty) 'types': spec.types,
+    if (spec.constants.isNotEmpty) 'constants': spec.constants,
+    if (spec.operators.isNotEmpty) 'operators': spec.operators,
+    if (spec.strings.isNotEmpty)
+      'strings': [
+        for (final rule in spec.strings)
+          {
+            'start': rule.start,
+            'end': rule.end,
+            'escape': ?rule.escape,
+            if (rule.multiline) 'multiline': true,
+          },
+      ],
+    if (!spec.numbers) 'numbers': false,
+    if (!spec.identifiers) 'identifiers': false,
+    if (spec.brackets.isNotEmpty) 'brackets': spec.brackets,
+    'indent': {
+      'unit': spec.indentUnit,
+      if (spec.indentIncrease.isNotEmpty) 'increase': spec.indentIncrease,
+      if (spec.indentDecrease.isNotEmpty) 'decrease': spec.indentDecrease,
+    },
+  };
 }
 
 final editorContributionsProvider = Provider<EditorContributions>((ref) {

@@ -323,6 +323,77 @@ void main() {
     await host.dispose();
   });
 
+  testWidgets('what the extensions contribute reaches the page, and a '
+      'restart gets it again before the documents', (tester) async {
+    await createHost(tester);
+    const contributions = {
+      'snippets': [
+        {
+          'language': 'toml',
+          'items': [
+            {'prefix': 'tbl', 'label': 'table', 'body': r'[${name}]'},
+          ],
+        },
+      ],
+      'keymap': [
+        {'key': 'Mod-Alt-s', 'command': 'save'},
+      ],
+      'languages': [
+        {
+          'key': 'tests.kit/toml',
+          'label': 'TOML',
+          'spec': {
+            'name': 'toml',
+            'keywords': ['true', 'false'],
+            'indent': {'unit': 2},
+          },
+        },
+      ],
+    };
+    expect((await host.setContributions(contributions)).isOk, isTrue);
+    await host.openDocument(
+      docId: 'd1',
+      text: 'a = 1',
+      language: 'plaintext',
+      contributedLanguage: 'tests.kit/toml',
+    );
+    await settle(tester);
+    expect(page.contributions, contributions);
+    expect(page.documents['d1']!.contributedLanguage, 'tests.kit/toml');
+
+    final before = page.receivedTypes.length;
+    page.restartPage();
+    await settle(tester);
+
+    // Before the documents: one of them is opened under a language only
+    // this message carries.
+    expect(page.receivedTypes.sublist(before), [
+      'editor.contributions',
+      'doc.open',
+      'doc.activate',
+    ]);
+    expect(page.contributions, contributions);
+    expect(page.documents['d1']!.contributedLanguage, 'tests.kit/toml');
+
+    // The extension is switched off: the same message with less in it,
+    // and the document goes back to the language it was opened as.
+    await host.setContributions(const {
+      'snippets': <Object?>[],
+      'keymap': <Object?>[],
+      'languages': <Object?>[],
+    });
+    await host.setLanguage('d1', 'plaintext');
+    await settle(tester);
+    expect(page.contributions, {
+      'snippets': <Object?>[],
+      'keymap': <Object?>[],
+      'languages': <Object?>[],
+    });
+    expect(page.documents['d1']!.contributedLanguage, isNull);
+    expect(page.rejected, isEmpty, reason: 'every host message validates');
+    await host.dispose();
+  });
+
   testWidgets('reloadPage recovers the same way', (tester) async {
     await createHost(tester);
     await host.openDocument(docId: 'd1', text: 'kept', language: 'plaintext');

@@ -90,7 +90,7 @@ Unknown fields are refused, not ignored, at every level: the manifest, `engines`
 
 ### 4.1 Tier 0
 
-**The files are as built in W3** (`android/…/extensions/ExtensionTheme.kt`, `Tier0Content.kt`; `lib/core/extensions/extension_theme.dart`, `extension_tier0.dart`), and **a theme is live**: it paints the app and the editor page the moment it is chosen, with no restart (`design_system/theme/extension_palette.dart`, `application/extension_contributions_controller.dart`). Snippets, keymaps and icons taking effect the same way is the rest of W3.
+**The files are as built in W3** (`android/…/extensions/ExtensionTheme.kt`, `Tier0Content.kt`; `lib/core/extensions/extension_theme.dart`, `extension_tier0.dart`), and **all five are live**: a theme paints the app and the editor page the moment it is chosen, icons dress the explorer, and the snippets, keys and languages reach the editor as the extension is switched on or off — no restart anywhere (`design_system/theme/extension_palette.dart`, `application/extension_contributions_controller.dart`, EDITOR_ARCHITECTURE §12).
 
 | Contribution | What it becomes | Refused at install when |
 |---|---|---|
@@ -178,6 +178,14 @@ The table is indirect on purpose: `icons` says what an icon *is* once, and `name
 Also `types`, `constants`, `operators`, `blockComment`, `numbers`, `identifiers`, `caseInsensitive`. Words are literal and single (at most 512 of them, 40 characters each); delimiters are 1 to 4 characters with no spaces. The id may not be one the editor already has, and the file's `name` must be the id the manifest gave it. A definition that would colour nothing — no keywords, no strings, no comments, no numbers — is refused rather than installed as a no-op.
 
 **Per-kind size caps**, well under the package's own 8 MiB per file: a theme 128 KiB, a keymap 64 KiB, an icon set 128 KiB, snippets and a language 256 KiB each, one icon asset 64 KiB.
+
+#### How they reach the editor
+
+The three the editor holds — snippets, keys and languages — travel together in one protocol message, `editor.contributions`, which carries **all of them every time**: switching an extension off is the same message with less in it, and three empty lists forget everything. The page is told before any document is opened, and again whenever the WebView restarts, so a file can be opened under a language only that message carries. Nothing of the package travels: no path, no file, no pattern — the app sends the parsed result, and the page's validator holds it to the same caps the installer did (EDITOR_ARCHITECTURE §12).
+
+What each becomes there: a snippet is a completion **below** the language server's, never above; a binding is installed above the editor's own keys and runs a command the app already has; a language is compiled in the page into a CodeMirror `StreamLanguage` from the literal lists, and coloured by whatever theme is on.
+
+A contributed language is offered only for a file **the editor has no language of its own for** and that is not held as plain text for its size, matched on the file's last extension. It travels as `<extension id>/<language id>` beside an unchanged `plaintext`, so a page that does not know the key shows the file as plain text rather than nothing. The status strip names it — *toml*, and *TOML, coloured by an extension* under a press — so the user can see which part of the app is colouring their file.
 
 ### 4.2 Tier 1
 

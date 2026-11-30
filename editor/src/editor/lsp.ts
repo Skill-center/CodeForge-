@@ -30,6 +30,7 @@ import {
   type Completion,
   type CompletionContext,
   type CompletionResult,
+  type CompletionSource,
   completeAnyWord,
   pickedCompletion,
 } from '@codemirror/autocomplete';
@@ -39,6 +40,7 @@ import { EditorView, hoverTooltip, keymap, showTooltip, type Tooltip } from '@co
 
 import {
   type CompletionItemJson,
+  type ContributedSnippets,
   type DiagnosticItem,
   type LanguageId,
   MAX_COMPLETION_ITEMS,
@@ -48,6 +50,7 @@ import {
   type TextEditJson,
 } from '../protocol/types';
 import type { Scheduler } from './batcher';
+import { snippetSource } from './contributions';
 import { renderMarkup } from './markdown';
 import { type PageRequester, REQUEST_TIMEOUT_MS, RequestError } from './requests';
 import type { CompletionTimings } from './timings';
@@ -205,6 +208,8 @@ const theme = EditorView.baseTheme({
 export class LanguageLayer {
   /** Each document's trigger characters, once its server named them. */
   private readonly triggers = new Map<string, ReadonlySet<string>>();
+  /** The snippets the extensions contribute, by language (Phase 8 W3). */
+  private snippets = new Map<string, CompletionSource>();
   /** Where the last incomplete list was asked, to say so when asking again. */
   private incompleteAt: { docId: string; from: number } | null = null;
   private readonly hoverWithMouse: boolean;
@@ -268,16 +273,46 @@ export class LanguageLayer {
     });
   }
 
-  /** The features for a document in [language]: none for a language no server analyses. */
-  extensions(language: LanguageId): Extension {
-    if (!ANALYZED_LANGUAGES.has(language)) return [];
+  /**
+   * What the extensions contribute to completion (Phase 8 W3). Held here
+   * rather than in a facet because the sources are rebuilt from it the
+   * next time a document is configured, which the controller does for
+   * every open document as the message arrives.
+   */
+  setSnippets(contributed: readonly ContributedSnippets[]): void {
+    this.snippets = new Map();
+    for (const entry of contributed) {
+      const source = snippetSource(entry.items);
+      if (source !== null) this.snippets.set(entry.language, source);
+    }
+  }
+
+  /**
+   * The features for a document in [language], with the snippets
+   * contributed for [snippetKey] (its own language id, or a contributed
+   * language's name).
+   *
+   * A language no server analyses still gets its snippets — that is most
+   * of what a snippet pack is for — and they are always the last source,
+   * under a heading of their own, so a server's answers keep the top of
+   * the list.
+   */
+  extensions(language: LanguageId, snippetKey: string = language): Extension {
+    const analysed = ANALYZED_LANGUAGES.has(language);
+    const snippets = this.snippets.get(snippetKey);
+    if (!analysed && snippets === undefined) return [];
+    const override: CompletionSource[] = [];
+    if (analysed) override.push(this.complete);
+    if (snippets !== undefined) override.push(snippets);
+    const completion = autocompletion({
+      override,
+      maxRenderedOptions: MAX_COMPLETION_ITEMS,
+      icons: true,
+      optionClass: (completion) => ((completion as Partial<LspCompletion>).item?.deprecated ? 'cm-cf-deprecated' : ''),
+    });
+    if (!analysed) return [completion];
     return [
-      autocompletion({
-        override: [this.complete],
-        maxRenderedOptions: MAX_COMPLETION_ITEMS,
-        icons: true,
-        optionClass: (completion) => ((completion as Partial<LspCompletion>).item?.deprecated ? 'cm-cf-deprecated' : ''),
-      }),
+      completion,
       // Underlines take their messages from a tap (tapField): lint's own
       // tooltip waits for a mouse to hover, which a finger never does.
       linter(null, { tooltipFilter: () => [] }),

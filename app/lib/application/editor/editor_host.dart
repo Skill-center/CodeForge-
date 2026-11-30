@@ -299,6 +299,9 @@ final class EditorHost {
   EditorHostStatus _status = EditorHostStatus.idle;
   String? _activeDocId;
   Map<String, Object?>? _configuration;
+
+  /// What the extensions contribute (Phase 8 W3), kept for page restarts.
+  Map<String, Object?>? _contributions;
   Timer? _readyTimer;
   int _nextRequestId = 0;
   int _pageStarts = 0;
@@ -463,6 +466,23 @@ final class EditorHost {
     return _done(await _request('editor.configure', configuration));
   }
 
+  /// Sends (and keeps, for page restarts) what the enabled extensions add
+  /// to the editor (Phase 8 W3): snippets, the keys they were given, and
+  /// the languages they colour.
+  ///
+  /// Every message carries all of it, so switching an extension off is the
+  /// same send with less in it, and the page needs no record of what it
+  /// was told before.
+  Future<Result<void>> setContributions(
+    Map<String, Object?> contributions,
+  ) async {
+    _contributions = contributions;
+    if (!_ready) {
+      return const Ok(null);
+    }
+    return _done(await _request('editor.contributions', contributions));
+  }
+
   /// Opens a document; [text] must use "\n" line breaks. While the page is
   /// not ready the document waits in its shadow and opens with the sync.
   /// Opens [docId] with [text]. A document restored from the hot-exit
@@ -473,6 +493,7 @@ final class EditorHost {
     required String docId,
     required String text,
     required String language,
+    String? contributedLanguage,
     bool activate = true,
     bool readOnly = false,
     int version = 0,
@@ -495,6 +516,7 @@ final class EditorHost {
             version: version,
             readOnly: readOnly,
           )
+          ..contributedLanguage = contributedLanguage
           ..selection = selection
           ..scrollTop = scrollTop;
     _documents[docId] = doc;
@@ -712,21 +734,31 @@ final class EditorHost {
 
   /// Highlights [docId] as [language] from now on (Save As to another
   /// extension). Text, cursor and undo history stay as they are.
-  Future<Result<void>> setLanguage(String docId, String language) async {
+  Future<Result<void>> setLanguage(
+    String docId,
+    String language, {
+    String? contributedLanguage,
+  }) async {
     final doc = _documents[docId];
     if (doc == null) {
       return Err(BridgeFailure('Document $docId is not open.'));
     }
-    if (doc.language == language) {
+    if (doc.language == language &&
+        doc.contributedLanguage == contributedLanguage) {
       return const Ok(null);
     }
     // The shadow keeps it too, so a page restart reopens it highlighted.
     doc.language = language;
+    doc.contributedLanguage = contributedLanguage;
     if (!_ready || (_syncing != null && !await _afterSync())) {
       return const Ok(null);
     }
     return _done(
-      await _request('doc.setLanguage', {'docId': docId, 'language': language}),
+      await _request('doc.setLanguage', {
+        'docId': docId,
+        'language': language,
+        'contributedLanguage': ?contributedLanguage,
+      }),
     );
   }
 
@@ -1191,6 +1223,7 @@ final class EditorHost {
       'docId': doc.docId,
       'text': doc.text,
       'language': doc.language,
+      'contributedLanguage': ?doc.contributedLanguage,
       'version': doc.version,
       if (doc.readOnly) 'readOnly': true,
       if (selection != null)
@@ -1384,6 +1417,15 @@ final class EditorHost {
     final configuration = _configuration;
     if (configuration != null) {
       await _request('editor.configure', configuration);
+    }
+    // Before the documents: one of them may be opened under a language an
+    // extension contributes, and the page needs it first.
+    final contributions = _contributions;
+    if (contributions != null) {
+      if (stale()) {
+        return;
+      }
+      await _request('editor.contributions', contributions);
     }
     for (final doc in documents) {
       if (stale()) {

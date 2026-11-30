@@ -17,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../application/editor/editor_host.dart';
 import '../../../application/editor/editor_providers.dart';
 import '../../../application/editor/editor_status.dart';
+import '../../../application/extension_contributions_controller.dart';
 import '../../../application/settings_controller.dart';
 import '../../../design_system/components/feedback.dart';
 import '../../../design_system/tokens/colors.dart';
@@ -63,6 +64,11 @@ class EditorSurfaceView extends ConsumerStatefulWidget {
 
 class _EditorSurfaceViewState extends ConsumerState<EditorSurfaceView> {
   String? _sentConfiguration;
+  String? _sentContributions;
+
+  /// The contributions behind [_sentContributions], so an unrelated
+  /// rebuild does not encode the snippets' bodies again.
+  EditorContributions? _contributed;
 
   /// Holds the page's focus nodes, and the focus itself if the view has
   /// none (see [build]).
@@ -117,6 +123,10 @@ class _EditorSurfaceViewState extends ConsumerState<EditorSurfaceView> {
         ).scale(settings.editorFontSize),
       ),
     );
+    // Phase 8 W3: the snippets, keys and languages the enabled extensions
+    // add. Switching one on or off rebuilds this and the page is told,
+    // which is what "without a restart" means for the editor.
+    _contribute(host, ref.watch(editorContributionsProvider));
     return ColoredBox(
       color: colors.surfaceSunken,
       child: Stack(
@@ -170,6 +180,31 @@ class _EditorSurfaceViewState extends ConsumerState<EditorSurfaceView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         unawaited(host.configure(configuration));
+      }
+    });
+  }
+
+  /// Sends what the extensions contribute when it changed, the same way.
+  void _contribute(EditorHost host, EditorContributions contributions) {
+    if (identical(contributions, _contributed)) {
+      return;
+    }
+    _contributed = contributions;
+    final payload = contributions.toPayload();
+    final encoded = jsonEncode(payload);
+    if (encoded == _sentContributions) {
+      return;
+    }
+    // Nothing contributed and nothing sent before: the page starts empty,
+    // so there is nothing to tell it.
+    final first = _sentContributions == null;
+    _sentContributions = encoded;
+    if (first && contributions.isEmpty) {
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(host.setContributions(payload));
       }
     });
   }

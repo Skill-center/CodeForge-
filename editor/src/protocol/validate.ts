@@ -18,6 +18,11 @@ import {
   LANGUAGE_IDS,
   LOG_LEVELS,
   MARKUP_KINDS,
+  MAX_CONTRIBUTED_BINDINGS,
+  MAX_CONTRIBUTED_LANGUAGES,
+  MAX_CONTRIBUTED_SNIPPETS,
+  MAX_CONTRIBUTED_WORDS,
+  MAX_SNIPPET_PREFIX,
   MAX_COMPLETION_ITEMS,
   MAX_DIAGNOSTICS,
   MAX_DIFF_CHARS,
@@ -194,6 +199,49 @@ const completionItem = obj(
   },
 );
 
+// What the extensions contribute (Phase 8 W3). The host has already read
+// and refused what these could have been (Tier0Content.kt); the caps here
+// are the same numbers, so a page can trust what it is handed without
+// trusting the extension that wrote it.
+const contributedLanguage = str({ min: 3, max: 160 });
+const word = str({ min: 1, max: 40 });
+const delimiter = str({ min: 1, max: 4, lfOnly: true });
+const wordList = arrayOf(word, { max: MAX_CONTRIBUTED_WORDS });
+const contributedSnippet = obj(
+  {
+    prefix: str({ min: 1, max: MAX_SNIPPET_PREFIX }),
+    label: str({ min: 1, max: 60 }),
+    body: str({ min: 1, max: 12_800, lfOnly: true }),
+  },
+  { description: str({ max: 200 }) },
+);
+const contributedSnippets = obj({
+  language: str({ min: 1, max: 160 }),
+  items: arrayOf(contributedSnippet, { max: MAX_CONTRIBUTED_SNIPPETS }),
+});
+const contributedBinding = obj({
+  key: str({ min: 1, max: 40 }),
+  command: oneOf([...APP_SHORTCUTS, ...EDITOR_COMMANDS]),
+});
+const languageSpec = obj(
+  { name: str({ min: 1, max: 40 }) },
+  {
+    caseInsensitive: bool,
+    lineComment: delimiter,
+    blockComment: arrayOf(delimiter, { max: 2 }),
+    keywords: wordList,
+    types: wordList,
+    constants: wordList,
+    operators: arrayOf(delimiter, { max: MAX_CONTRIBUTED_WORDS }),
+    strings: arrayOf(obj({ start: delimiter, end: delimiter }, { escape: delimiter, multiline: bool }), { max: 8 }),
+    numbers: bool,
+    identifiers: bool,
+    brackets: arrayOf(str({ min: 2, max: 2 }), { max: 8 }),
+    indent: obj({ unit: int({ min: 1, max: 8 }) }, { increase: wordList, decrease: wordList }),
+  },
+);
+const contributedLanguageEntry = obj({ key: contributedLanguage, label: str({ min: 1, max: 60 }), spec: languageSpec });
+
 /** An answer, either way: the page's to the host's requests, and since W5 the host's to the page's. */
 const responsePayload: Check = (v, path) => {
   if (!isObject(v)) return `${path} must be an object`;
@@ -213,14 +261,19 @@ const HOST_TO_EDITOR: Record<string, Check> = {
     {},
     { palette, fontSize: num({ min: 8, max: 40 }), lineWrapping: bool, tabSize: int({ min: 1, max: 8 }) },
   ),
+  'editor.contributions': obj({
+    snippets: arrayOf(contributedSnippets, { max: MAX_CONTRIBUTED_LANGUAGES + LANGUAGE_IDS.length }),
+    keymap: arrayOf(contributedBinding, { max: MAX_CONTRIBUTED_BINDINGS }),
+    languages: arrayOf(contributedLanguageEntry, { max: MAX_CONTRIBUTED_LANGUAGES }),
+  }),
   'doc.open': obj(
     { docId, text, language: oneOf(LANGUAGE_IDS), version },
-    { readOnly: bool, selection, scrollTop: num({ min: 0 }), activate: bool },
+    { readOnly: bool, selection, scrollTop: num({ min: 0 }), activate: bool, contributedLanguage },
   ),
   'doc.activate': obj({ docId }),
   'doc.close': obj({ docId }),
   'doc.replace': obj({ docId, text, version }, { baseVersion: version }),
-  'doc.setLanguage': obj({ docId, language: oneOf(LANGUAGE_IDS) }),
+  'doc.setLanguage': obj({ docId, language: oneOf(LANGUAGE_IDS) }, { contributedLanguage }),
   'doc.flush': obj({}, { docId }),
   'doc.snapshot': obj({ docId }),
   'cmd.insert': obj({ text: str({ min: 1, max: 4096, lfOnly: true }) }, { cursorOffset: length }),
