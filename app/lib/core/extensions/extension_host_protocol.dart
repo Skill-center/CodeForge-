@@ -4,10 +4,11 @@
 /// other, with a fixture; both run the shared files in
 /// extension-host/test/fixtures/protocol/.
 ///
-/// One JSON object per line. Envelope: `{"v": 1, "id": <int>, "type",
-/// "payload"}`. The app sends `ext.*` requests and answers the host's
-/// `api.call`s with `response`; the host answers `ext.*` with `response` and
-/// sends `api.call`. Unknown fields, types and methods are refused.
+/// One JSON object per line. Envelope: `{"v": 1, "id": N, "type": T,
+/// "payload": P}`, with N an integer from 1. The app sends `ext.*` requests
+/// and answers the host's `api.call`s with `response`; the host answers
+/// `ext.*` with `response` and sends `api.call`. Unknown fields, types and
+/// methods are refused.
 library;
 
 import 'dart:convert';
