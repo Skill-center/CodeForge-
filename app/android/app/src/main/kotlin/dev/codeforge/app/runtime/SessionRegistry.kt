@@ -17,6 +17,9 @@ enum class SessionKind {
 
     /** No deadline and no terminal place: LspHost caps the servers itself. */
     LANGUAGE_SERVER,
+
+    /** The extension host (Phase 8 W5): one node process for every enabled extension, no deadline. */
+    EXTENSION_HOST,
 }
 
 /** Why a session was ended before its command exited by itself. */
