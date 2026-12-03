@@ -30,8 +30,7 @@ List<(String, Map<String, Object?>)> _fixtures(String kind) {
   ];
 }
 
-HostSide _sideOf(Object? name) =>
-    name == 'app' ? HostSide.app : HostSide.host;
+HostSide _sideOf(Object? name) => name == 'app' ? HostSide.app : HostSide.host;
 
 void main() {
   group('shared protocol fixtures', () {
@@ -67,10 +66,7 @@ void main() {
 
   group('lines', () {
     test('a line that is not JSON is bad_json', () {
-      expect(
-        checkHostLine('{"v":1,', HostSide.app)?.code,
-        'bad_json',
-      );
+      expect(checkHostLine('{"v":1,', HostSide.app)?.code, 'bad_json');
     });
 
     test('a line over 2 MiB is too_large, before it is parsed', () {

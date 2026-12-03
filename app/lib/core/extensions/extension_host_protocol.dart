@@ -232,72 +232,78 @@ String? checkApiPayload(Map<String, Object?> payload) {
 /// The params of one API method (EXTENSION_API §5): null when well formed.
 String? checkApiParams(String method, Map<String, Object?> params) {
   switch (method) {
-    case 'ui.notify': {
-      final shape = _exactKeys(params, const ['message']);
-      if (shape != null) {
-        return shape;
+    case 'ui.notify':
+      {
+        final shape = _exactKeys(params, const ['message']);
+        if (shape != null) {
+          return shape;
+        }
+        return _isText(params['message'], maxHostErrorChars)
+            ? null
+            : 'message is text up to 1000 characters';
       }
-      return _isText(params['message'], maxHostErrorChars)
-          ? null
-          : 'message is text up to 1000 characters';
-    }
-    case 'ui.statusBar': {
-      final shape = _exactKeys(params, const ['text']);
-      if (shape != null) {
-        return shape;
+    case 'ui.statusBar':
+      {
+        final shape = _exactKeys(params, const ['text']);
+        if (shape != null) {
+          return shape;
+        }
+        return _isText(params['text'], 200)
+            ? null
+            : 'text is text up to 200 characters';
       }
-      return _isText(params['text'], 200)
-          ? null
-          : 'text is text up to 200 characters';
-    }
     case 'workspace.readFile':
-    case 'workspace.list': {
-      final shape = _exactKeys(params, const ['path']);
-      if (shape != null) {
-        return shape;
+    case 'workspace.list':
+      {
+        final shape = _exactKeys(params, const ['path']);
+        if (shape != null) {
+          return shape;
+        }
+        return _isText(params['path'], 1024)
+            ? null
+            : 'path is text up to 1024 characters';
       }
-      return _isText(params['path'], 1024)
-          ? null
-          : 'path is text up to 1024 characters';
-    }
-    case 'editor.insert': {
-      final shape = _exactKeys(params, const ['text']);
-      if (shape != null) {
-        return shape;
+    case 'editor.insert':
+      {
+        final shape = _exactKeys(params, const ['text']);
+        if (shape != null) {
+          return shape;
+        }
+        return _isText(params['text'], maxInsertChars)
+            ? null
+            : 'text is text up to 1 MiB';
       }
-      return _isText(params['text'], maxInsertChars)
-          ? null
-          : 'text is text up to 1 MiB';
-    }
     case 'editor.selection':
       return _exactKeys(params, const []);
     case 'editor.decorate':
       return _checkDecorate(params);
-    case 'storage.get': {
-      final shape = _exactKeys(params, const ['key']);
-      if (shape != null) {
-        return shape;
+    case 'storage.get':
+      {
+        final shape = _exactKeys(params, const ['key']);
+        if (shape != null) {
+          return shape;
+        }
+        return _isKey(params['key'])
+            ? null
+            : 'key is text from 1 to 128 characters';
       }
-      return _isKey(params['key'])
-          ? null
-          : 'key is text from 1 to 128 characters';
-    }
-    case 'storage.set': {
-      final shape = _exactKeys(params, const ['key', 'value']);
-      if (shape != null) {
-        return shape;
+    case 'storage.set':
+      {
+        final shape = _exactKeys(params, const ['key', 'value']);
+        if (shape != null) {
+          return shape;
+        }
+        if (!_isKey(params['key'])) {
+          return 'key is text from 1 to 128 characters';
+        }
+        if (!isHostJson(params['value'])) {
+          return 'value is not JSON';
+        }
+        if (jsonEncode(params['value']).length > maxStorageValueChars) {
+          return 'value is larger than 64 KiB';
+        }
+        return null;
       }
-      if (!_isKey(params['key'])) {
-        return 'key is text from 1 to 128 characters';
-      }
-      if (!isHostJson(params['value'])) {
-        return 'value is not JSON';
-      }
-      if (jsonEncode(params['value']).length > maxStorageValueChars) {
-        return 'value is larger than 64 KiB';
-      }
-      return null;
-    }
     default:
       return 'no check for $method';
   }
@@ -379,40 +385,43 @@ String? _checkAppRequest(String type, Map<String, Object?> payload) {
   switch (type) {
     case 'ext.ping':
       return _exactKeys(payload, const []);
-    case 'ext.load': {
-      final shape = _exactKeys(payload, const ['extensionId', 'source']);
-      if (shape != null) {
-        return shape;
+    case 'ext.load':
+      {
+        final shape = _exactKeys(payload, const ['extensionId', 'source']);
+        if (shape != null) {
+          return shape;
+        }
+        if (!isExtensionId(payload['extensionId'])) {
+          return 'extensionId is not an extension id';
+        }
+        return _isText(payload['source'], maxExtensionSourceChars)
+            ? null
+            : 'source is text up to 1 MiB';
       }
-      if (!isExtensionId(payload['extensionId'])) {
-        return 'extensionId is not an extension id';
-      }
-      return _isText(payload['source'], maxExtensionSourceChars)
-          ? null
-          : 'source is text up to 1 MiB';
-    }
     case 'ext.activate':
-    case 'ext.unload': {
-      final shape = _exactKeys(payload, const ['extensionId']);
-      if (shape != null) {
-        return shape;
+    case 'ext.unload':
+      {
+        final shape = _exactKeys(payload, const ['extensionId']);
+        if (shape != null) {
+          return shape;
+        }
+        return isExtensionId(payload['extensionId'])
+            ? null
+            : 'extensionId is not an extension id';
       }
-      return isExtensionId(payload['extensionId'])
-          ? null
-          : 'extensionId is not an extension id';
-    }
-    case 'ext.command': {
-      final shape = _exactKeys(payload, const ['extensionId', 'commandId']);
-      if (shape != null) {
-        return shape;
+    case 'ext.command':
+      {
+        final shape = _exactKeys(payload, const ['extensionId', 'commandId']);
+        if (shape != null) {
+          return shape;
+        }
+        if (!isExtensionId(payload['extensionId'])) {
+          return 'extensionId is not an extension id';
+        }
+        return isCommandId(payload['commandId'])
+            ? null
+            : 'commandId is not a command id';
       }
-      if (!isExtensionId(payload['extensionId'])) {
-        return 'extensionId is not an extension id';
-      }
-      return isCommandId(payload['commandId'])
-          ? null
-          : 'commandId is not a command id';
-    }
     default:
       return 'no check for $type';
   }
@@ -433,8 +442,7 @@ String? _exactKeys(Map<String, Object?> map, List<String> keys) {
   return null;
 }
 
-bool _isText(Object? value, int max) =>
-    value is String && value.length <= max;
+bool _isText(Object? value, int max) => value is String && value.length <= max;
 
 bool _isKey(Object? value) =>
     _isText(value, 128) && (value as String).isNotEmpty;
