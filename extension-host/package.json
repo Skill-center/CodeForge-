@@ -1,0 +1,24 @@
+{
+  "name": "codeforge-extension-host",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CodeForge's extension host (Phase 8 W5, ADR-0017): the Node process that runs Tier 1 extensions, speaking the JSON-lines protocol of docs/EXTENSION_API.md §6.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node tool/build.mjs",
+    "ci": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vite": "^8.3.6",
+    "vitest": "5.1.0"
+  }
+}

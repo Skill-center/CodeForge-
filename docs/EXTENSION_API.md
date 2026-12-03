@@ -216,6 +216,17 @@ Measured on API 26 to 36 (phase gate `46265775352`): start 138 to 557 ms; ~50 Mi
 
 **The permission check is in the app, never in the extension's process.** Every call names its extension, and the host refuses what no grant covers.
 
+### 6.1 The wire protocol, v1 (as built in W5)
+
+The host is `extension-host/` (TypeScript, bundled to one CommonJS file). Its protocol is `extension-host/src/protocol.ts`, mirrored in `app/lib/core/extensions/extension_host_protocol.dart`; both sides run the same fixtures in `extension-host/test/fixtures/protocol/` (18 accepted, 28 refused, each with its code).
+
+- **Transport:** one JSON object per line. stdin and stdout carry the protocol only; the host sends an extension's `console` output to stderr, so a stray log cannot corrupt it.
+- **Envelope:** `{"v": 1, "id": <int from 1>, "type", "payload"}`. A request and its `response` share an id; each side numbers its own requests.
+- **App to host:** `ext.ping`, `ext.load` (the extension's id and its main file's text), `ext.activate` (runs the file once; its top level registers commands, and the answer lists them), `ext.command`, `ext.unload`.
+- **Host to app:** `api.call` for each API call of §5, answered by the app with `response`. The app checks the extension's grant before it answers; the host only checks that a call is well formed, and refuses one that is not before it leaves the process.
+- **Refused:** a line over 2 MiB, a version other than 1, a field or type or method this version does not know, an id out of range. Every refusal carries one code from the list in `protocol.ts` (`bad_json`, `bad_envelope`, `unsupported_version`, `unknown_type`, `bad_payload`, `too_large`, and the extension codes).
+- **Not yet built:** `commands.execute`, `workspace.onChange`, `ui.quickPick`, `editor.decorate`'s app side, the activation events, the quotas and the restart cap, and the app's supervisor. The Kotlin side is W5's next step; until it lands, nothing in the app starts this host.
+
 ## 7. Isolation, honestly
 
 - **An extension is not sandboxed from the user's data.** Its process runs as the app's own user id (SECURITY §1). The permission system is a policy layer with quotas, not an OS sandbox, and every dialog says so in the user's words.

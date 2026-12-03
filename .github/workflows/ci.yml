@@ -36,6 +36,40 @@ env:
   FLUTTER_VERSION_FILE: .flutter-version
 
 jobs:
+  # The extension host (Phase 8 W5, ADR-0017): the Node process that runs
+  # Tier 1 extensions. It is built and tested on its own, and it fails the run
+  # on any failure: nothing in it is a recorded result.
+  extension-host:
+    name: Extension host (TypeScript, Node)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NO_COLOR: "1"
+    defaults:
+      run:
+        working-directory: extension-host
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: editor/.nvmrc
+          cache: npm
+          cache-dependency-path: extension-host/package-lock.json
+
+      - name: Install from the lockfile
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test (shared protocol fixtures and the host)
+        run: npm test
+
+      - name: Build the host bundle
+        run: npm run build
+
   editor:
     name: Editor page (TypeScript + CodeMirror 6)
     runs-on: ubuntu-latest
