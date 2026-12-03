@@ -293,10 +293,15 @@ class ExtensionHostSupervisor(
         var timer: ScheduledFuture<*>? = null
     }
 
+    /**
+     * The request [id] ran past its limit: the host is ended, and the request
+     * fails with `timeout`. The host's event comes before any answer, so a
+     * caller that sees the answer also sees why the host ended.
+     */
     private fun timedOut(live: Live, id: Long, type: String) {
         val entry = live.takeAnswer(id) ?: return
-        entry.done(HostOutcome.Failed("timeout", "$type took longer than its limit"))
         retire(live, "timeout", entry.extensionId, "$type took longer than its limit", restartable = true)
+        entry.done(HostOutcome.Failed("timeout", "$type took longer than its limit"))
     }
 
     /**
@@ -308,8 +313,8 @@ class ExtensionHostSupervisor(
         live.markEnded()
         if (host === live) host = null
         if (restartable) restarting = true
-        live.failAll("unavailable", "the extension host ended: $reason")
         events(HostEvent.Ended(reason, extensionId, detail, live.connection.stderrTail()))
+        live.failAll("unavailable", "the extension host ended: $reason")
         live.transport.end()
     }
 
@@ -320,7 +325,6 @@ class ExtensionHostSupervisor(
             live.markEnded()
             if (host === live) host = null
             restarting = true
-            live.failAll("unavailable", "the extension host ended (${exit.reason})")
             events(
                 HostEvent.Ended(
                     exit.reason,
@@ -329,6 +333,7 @@ class ExtensionHostSupervisor(
                     live.connection.stderrTail(),
                 ),
             )
+            live.failAll("unavailable", "the extension host ended (${exit.reason})")
         }
         live.transport.release()
     }
