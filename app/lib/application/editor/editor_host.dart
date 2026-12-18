@@ -961,6 +961,28 @@ final class EditorHost {
   /// (`diag.set`), in place of the ones before; an empty list clears them.
   /// The page maps them through any edits made since. Without a page there
   /// is nothing to show them in: [PageSynced] says when to send them again.
+  /// Replaces [owner]'s decorations in an open document (Phase 8 W5). An empty
+  /// [ranges] clears that owner's only.
+  Future<Result<void>> setExtensionDecorations(
+    String docId,
+    String owner,
+    List<Map<String, Object?>> ranges,
+  ) async {
+    if (!_documents.containsKey(docId)) {
+      return Err(BridgeFailure('Document $docId is not open.'));
+    }
+    if (!_ready || (_syncing != null && !await _afterSync())) {
+      return const Ok(null);
+    }
+    return _done(
+      await _request('doc.decorations', {
+        'docId': docId,
+        'owner': owner,
+        'ranges': ranges,
+      }),
+    );
+  }
+
   Future<Result<void>> setDiagnostics(
     String docId,
     int version,

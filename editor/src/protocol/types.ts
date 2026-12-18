@@ -192,6 +192,21 @@ export type DiagnosticSeverity = (typeof DIAGNOSTIC_SEVERITIES)[number];
 export const DIAGNOSTIC_TAGS = ['unnecessary', 'deprecated'] as const;
 export type DiagnosticTag = (typeof DIAGNOSTIC_TAGS)[number];
 
+/**
+ * How an extension's decoration looks (Phase 8 W5, editor.decorate). The page
+ * draws only these four tones, so an extension can say what a range means,
+ * never how it is coloured.
+ */
+export const DECORATION_TONES = ['highlight', 'note', 'warning', 'error'] as const;
+export type DecorationTone = (typeof DECORATION_TONES)[number];
+/** The most decorations one extension may show in one document. */
+export const MAX_EXTENSION_DECORATIONS = 1000;
+export interface DecorationRange {
+  from: number;
+  to: number;
+  tone: DecorationTone;
+}
+
 /** CodeMirror's completion icons, which the host maps LSP's kinds onto. */
 export const COMPLETION_KINDS = [
   'class',
@@ -540,6 +555,13 @@ export interface HostToEditor {
    * past its base version or has edits not sent yet.
    */
   'doc.applyEdits': { documents: DocumentEdits[] };
+  /**
+   * An extension's decorations in a document (Phase 8 W5). Each owner (an
+   * extension id) has its own set, replaced whole by each message; an empty
+   * list clears that owner's set and touches no other owner's. Positions are
+   * clamped to the document, as diagnostics are.
+   */
+  'doc.decorations': { docId: string; owner: string; ranges: DecorationRange[] };
   /**
    * The page's measurements (Phase 6 W6, editor/timings.ts): each completion
    * list's time from the request to the frame that drew it. Answered with a

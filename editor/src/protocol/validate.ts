@@ -9,6 +9,7 @@ import {
   COMPLETION_TRIGGERS,
   DIAGNOSTIC_SEVERITIES,
   DIAGNOSTIC_TAGS,
+  DECORATION_TONES,
   DIFF_MODES,
   type Direction,
   EDITOR_COMMANDS,
@@ -26,6 +27,7 @@ import {
   MAX_COMPLETION_ITEMS,
   MAX_DIAGNOSTICS,
   MAX_DIFF_CHARS,
+  MAX_EXTENSION_DECORATIONS,
   MAX_DOCUMENT_EDITS,
   MAX_EDITED_DOCUMENTS,
   MAX_MESSAGE_CHARS,
@@ -284,6 +286,13 @@ const HOST_TO_EDITOR: Record<string, Check> = {
     { caseSensitive: bool, regexp: bool, wholeWord: bool, replace: str({ max: 10000 }) },
   ),
   'diag.set': obj({ docId, version, items: arrayOf(diagnostic, { max: MAX_DIAGNOSTICS }) }),
+  'doc.decorations': obj({
+    docId,
+    owner: str({ min: 1, max: 64 }),
+    ranges: arrayOf(obj({ from: length, to: length, tone: oneOf(DECORATION_TONES) }), {
+      max: MAX_EXTENSION_DECORATIONS,
+    }),
+  }),
   'doc.applyEdits': obj({ documents: arrayOf(documentEdits, { max: MAX_EDITED_DOCUMENTS }) }),
   'probe.read': obj({}, { clear: bool }),
   // Phase 7 W5. The older text is capped at the line above which a document

@@ -55,25 +55,48 @@ const List<String> appRequestTypes = [
   'ext.load',
   'ext.activate',
   'ext.command',
+  'ext.view',
+  'ext.event',
   'ext.unload',
 ];
 
 /// The requests the host sends the app.
 const List<String> hostRequestTypes = ['api.call'];
 
-/// The API an extension may call (EXTENSION_API §5, v1). Anything not listed
-/// does not exist.
+/// The API an extension may call across the wire (EXTENSION_API §5, v1; ADR-0017).
+/// Anything not listed does not exist. `workspace.writeFile` is not in v1.
 const List<String> extensionApiMethods = [
   'ui.notify',
   'ui.statusBar',
+  'ui.quickPick',
   'workspace.readFile',
   'workspace.list',
+  'workspace.onChange',
   'editor.insert',
   'editor.selection',
   'editor.decorate',
   'storage.get',
   'storage.set',
 ];
+
+/// The tones an editor.decorate range may name; the page draws only these.
+const List<String> decorationTones = ['highlight', 'note', 'warning', 'error'];
+
+/// The kinds of file change an ext.event carries.
+const List<String> fileEventKinds = ['created', 'changed', 'deleted'];
+
+/// Quotas per extension and per message (mirrors protocol.ts).
+const int maxQuickPickItems = 50;
+const int maxPickTextChars = 200;
+const int maxWatchGlobChars = 200;
+const int maxPathChars = 1024;
+const int maxViewLines = 200;
+const int maxViewLineChars = 300;
+const int maxViewIdChars = 64;
+const int maxCommands = 100;
+const int maxViews = 20;
+const int maxWatches = 20;
+final RegExp _viewIdPattern = RegExp(r'^[a-z][a-z0-9+#.-]*$');
 
 /// Error codes a `response` may carry.
 const List<String> extensionHostErrorCodes = [
@@ -92,6 +115,8 @@ const List<String> extensionHostErrorCodes = [
   'refused',
   'unavailable',
   'unloaded',
+  'unknown_view',
+  'quota',
   'internal',
 ];
 
@@ -210,6 +235,34 @@ bool isCommandId(Object? value) =>
     value.length <= maxCommandIdChars &&
     _commandIdPattern.hasMatch(value);
 
+/// Whether [value] is a view name (the manifest's name rule, at most 64).
+bool isViewId(Object? value) =>
+    value is String &&
+    value.length <= maxViewIdChars &&
+    _viewIdPattern.hasMatch(value);
+
+/// The value an ext.view answers with: `{lines}`. Null when well formed; the
+/// host checks it before it sends it, and the app checks it again.
+String? viewValueProblem(Object? value) {
+  if (value is! Map<String, Object?>) {
+    return 'a view is an object';
+  }
+  final shape = _exactKeys(value, const ['lines']);
+  if (shape != null) {
+    return shape;
+  }
+  final lines = value['lines'];
+  if (lines is! List<Object?> || lines.length > maxViewLines) {
+    return 'lines is a list of up to $maxViewLines';
+  }
+  for (final line in lines) {
+    if (!_isText(line, maxViewLineChars)) {
+      return 'a line is text up to $maxViewLineChars characters';
+    }
+  }
+  return null;
+}
+
 /// The payload of an `api.call`, checked per method: null when well formed.
 String? checkApiPayload(Map<String, Object?> payload) {
   final shape = _exactKeys(payload, const ['extensionId', 'method', 'params']);
@@ -260,9 +313,51 @@ String? checkApiParams(String method, Map<String, Object?> params) {
         if (shape != null) {
           return shape;
         }
-        return _isText(params['path'], 1024)
+        return _isText(params['path'], maxPathChars)
             ? null
             : 'path is text up to 1024 characters';
+      }
+    case 'workspace.onChange':
+      {
+        final shape = _exactKeys(params, const ['glob']);
+        if (shape != null) {
+          return shape;
+        }
+        return _isNonEmpty(params['glob'], maxWatchGlobChars)
+            ? null
+            : 'glob is text from 1 to 200 characters';
+      }
+    case 'ui.quickPick':
+      {
+        final shape = _exactKeys(params, const ['title', 'items']);
+        if (shape != null) {
+          return shape;
+        }
+        if (!_isText(params['title'], maxPickTextChars)) {
+          return 'title is text up to 200 characters';
+        }
+        final items = params['items'];
+        if (items is! List<Object?> ||
+            items.isEmpty ||
+            items.length > maxQuickPickItems) {
+          return 'items is a list of 1 to $maxQuickPickItems';
+        }
+        for (final item in items) {
+          if (item is! Map<String, Object?>) {
+            return 'an item is an object';
+          }
+          final itemShape = _exactKeys(item, const ['label', 'value']);
+          if (itemShape != null) {
+            return itemShape;
+          }
+          if (!_isNonEmpty(item['label'], maxPickTextChars)) {
+            return 'label is text from 1 to 200 characters';
+          }
+          if (!_isNonEmpty(item['value'], maxPickTextChars)) {
+            return 'value is text from 1 to 200 characters';
+          }
+        }
+        return null;
       }
     case 'editor.insert':
       {
@@ -323,7 +418,7 @@ String? _checkDecorate(Map<String, Object?> params) {
     if (range is! Map<String, Object?>) {
       return 'a range is an object';
     }
-    final rangeShape = _exactKeys(range, const ['from', 'to', 'className']);
+    final rangeShape = _exactKeys(range, const ['from', 'to', 'tone']);
     if (rangeShape != null) {
       return rangeShape;
     }
@@ -335,8 +430,9 @@ String? _checkDecorate(Map<String, Object?> params) {
         (range['to'] as num) < from) {
       return 'to is a position from from on';
     }
-    if (!_isText(range['className'], 64)) {
-      return 'className is text up to 64 characters';
+    final tone = range['tone'];
+    if (tone is! String || !decorationTones.contains(tone)) {
+      return 'tone is highlight, note, warning or error';
     }
   }
   return null;
@@ -423,6 +519,42 @@ String? _checkAppRequest(String type, Map<String, Object?> payload) {
             ? null
             : 'commandId is not a command id';
       }
+    case 'ext.view':
+      {
+        final shape = _exactKeys(payload, const ['extensionId', 'viewId']);
+        if (shape != null) {
+          return shape;
+        }
+        if (!isExtensionId(payload['extensionId'])) {
+          return 'extensionId is not an extension id';
+        }
+        return isViewId(payload['viewId'])
+            ? null
+            : 'viewId is not a view name';
+      }
+    case 'ext.event':
+      {
+        final shape = _exactKeys(
+          payload,
+          const ['extensionId', 'glob', 'path', 'kind'],
+        );
+        if (shape != null) {
+          return shape;
+        }
+        if (!isExtensionId(payload['extensionId'])) {
+          return 'extensionId is not an extension id';
+        }
+        if (!_isNonEmpty(payload['glob'], maxWatchGlobChars)) {
+          return 'glob is text from 1 to 200 characters';
+        }
+        if (!_isText(payload['path'], maxPathChars)) {
+          return 'path is text up to 1024 characters';
+        }
+        final kind = payload['kind'];
+        return kind is String && fileEventKinds.contains(kind)
+            ? null
+            : 'kind is created, changed or deleted';
+      }
     default:
       return 'no check for $type';
   }
@@ -447,6 +579,9 @@ bool _isText(Object? value, int max) => value is String && value.length <= max;
 
 bool _isKey(Object? value) =>
     _isText(value, 128) && (value as String).isNotEmpty;
+
+bool _isNonEmpty(Object? value, int max) =>
+    _isText(value, max) && (value as String).isNotEmpty;
 
 bool _isInteger(Object? value, int min, int max) =>
     value is num &&

@@ -14,7 +14,7 @@ object ExtensionPermissions {
 
     /** The permission [method] needs, or null when it needs none. */
     fun required(method: String): String? = when (method) {
-        "workspace.readFile", "workspace.list" -> WORKSPACE_READ
+        "workspace.readFile", "workspace.list", "workspace.onChange" -> WORKSPACE_READ
         "editor.insert" -> EDITOR_WRITE
         else -> null
     }

@@ -43,7 +43,7 @@ describe('ExtensionHost', () => {
     });
     const activate = r.request('ext.activate', { extensionId: ID });
     await r.settle();
-    expect(r.responseTo(activate)?.payload).toEqual({ ok: true, value: { commands: ['py.runFile'] } });
+    expect(r.responseTo(activate)?.payload).toEqual({ ok: true, value: { commands: ['py.runFile'], views: [] } });
   });
 
   it('runs a command and returns its JSON value', async () => {
@@ -53,6 +53,7 @@ describe('ExtensionHost', () => {
       source: "codeforge.commands.register('py.count', async () => ({ lines: 3, tags: ['a'] }));",
     });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const run = r.request('ext.command', { extensionId: ID, commandId: 'py.count' });
     await r.settle();
     expect(r.responseTo(run)?.payload).toEqual({ ok: true, value: { lines: 3, tags: ['a'] } });
@@ -62,6 +63,7 @@ describe('ExtensionHost', () => {
     const r = rig();
     r.request('ext.load', { extensionId: ID, source: "codeforge.commands.register('py.quiet', () => {});" });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const run = r.request('ext.command', { extensionId: ID, commandId: 'py.quiet' });
     await r.settle();
     expect(r.responseTo(run)?.payload).toEqual({ ok: true });
@@ -74,6 +76,7 @@ describe('ExtensionHost', () => {
       source: "codeforge.commands.register('py.boom', () => { throw new Error('bad input'); });",
     });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const boom = r.request('ext.command', { extensionId: ID, commandId: 'py.boom' });
     const ping = r.request('ext.ping', {});
     await r.settle();
@@ -86,6 +89,7 @@ describe('ExtensionHost', () => {
     r.request('ext.load', { extensionId: ID, source: "codeforge.commands.register('py.a', () => 1);" });
     const early = r.request('ext.command', { extensionId: ID, commandId: 'py.a' });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const missing = r.request('ext.command', { extensionId: ID, commandId: 'py.b' });
     await r.settle();
     expect(r.responseTo(early)?.payload).toMatchObject({ ok: false, error: { code: 'not_active' } });
@@ -119,6 +123,7 @@ describe('ExtensionHost', () => {
     });
     r.request('ext.activate', { extensionId: ID });
     await r.settle();
+    await r.settle();
     const notify = r.calls().find((m) => (m.payload as { method: string }).method === 'ui.notify');
     expect((notify?.payload as { params: { message: string } }).params.message).toBe('py.a is already registered');
   });
@@ -135,6 +140,7 @@ describe('ExtensionHost', () => {
       ].join('\n'),
     });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const run = r.request('ext.command', { extensionId: ID, commandId: 'py.read' });
     await r.settle();
     const call = r.calls().at(-1);
@@ -160,6 +166,7 @@ describe('ExtensionHost', () => {
       ].join('\n'),
     });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const run = r.request('ext.command', { extensionId: ID, commandId: 'py.write' });
     await r.settle();
     r.answer(r.calls().at(-1)!.id, { ok: false, error: { code: 'refused', message: 'editor.write is not granted' } });
@@ -173,12 +180,13 @@ describe('ExtensionHost', () => {
       extensionId: ID,
       source: [
         "codeforge.commands.register('py.decorate', async () => {",
-        "  try { await codeforge.editor.decorate([{ from: 5, to: 2, className: 'x' }]); return 'sent'; }",
+        "  try { await codeforge.editor.decorate([{ from: 5, to: 2, tone: 'note' }]); return 'sent'; }",
         '  catch (e) { return e.code; }',
         '});',
       ].join('\n'),
     });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const run = r.request('ext.command', { extensionId: ID, commandId: 'py.decorate' });
     await r.settle();
     expect(r.calls()).toHaveLength(0);
@@ -197,6 +205,7 @@ describe('ExtensionHost', () => {
       ].join('\n'),
     });
     r.request('ext.activate', { extensionId: ID });
+    await r.settle();
     const run = r.request('ext.command', { extensionId: ID, commandId: 'py.wait' });
     await r.settle();
     r.request('ext.unload', { extensionId: ID });
@@ -230,5 +239,162 @@ describe('ExtensionHost', () => {
     r.host.receive(encode({ v: 1, id: 99, type: 'response', payload: { ok: true } }).trim());
     await r.settle();
     expect(r.out).toHaveLength(0);
+  });
+
+  it('lets an extension await the app while it activates', async () => {
+    const r = rig();
+    r.request('ext.load', {
+      extensionId: ID,
+      source: "await codeforge.ui.notify('starting'); codeforge.commands.register('py.a', () => 1);",
+    });
+    const activate = r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    expect(r.responseTo(activate)).toBeUndefined();
+    r.answer(r.calls().at(-1)!.id, { ok: true });
+    await r.settle();
+    expect(r.responseTo(activate)?.payload).toEqual({ ok: true, value: { commands: ['py.a'], views: [] } });
+  });
+
+  it('runs one of its own commands with execute, and refuses another', async () => {
+    const r = rig();
+    r.request('ext.load', {
+      extensionId: ID,
+      source: [
+        "codeforge.commands.register('py.one', () => 'one');",
+        "codeforge.commands.register('py.two', async () => codeforge.commands.execute('py.one'));",
+      ].join('\n'),
+    });
+    r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    const run = r.request('ext.command', { extensionId: ID, commandId: 'py.two' });
+    await r.settle();
+    expect(r.responseTo(run)?.payload).toEqual({ ok: true, value: 'one' });
+  });
+
+  it('draws a view from its provider, and refuses an unknown view or a bad answer', async () => {
+    const r = rig();
+    r.request('ext.load', {
+      extensionId: ID,
+      source: [
+        "codeforge.views.register('demo-panel', () => ({ lines: ['3 files', 'ok'] }));",
+        "codeforge.views.register('bad-panel', () => ({ lines: [42] }));",
+      ].join('\n'),
+    });
+    const activate = r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    expect(r.responseTo(activate)?.payload).toEqual({ ok: true, value: { commands: [], views: ['demo-panel', 'bad-panel'] } });
+
+    const good = r.request('ext.view', { extensionId: ID, viewId: 'demo-panel' });
+    const bad = r.request('ext.view', { extensionId: ID, viewId: 'bad-panel' });
+    const unknown = r.request('ext.view', { extensionId: ID, viewId: 'nope' });
+    await r.settle();
+    expect(r.responseTo(good)?.payload).toEqual({ ok: true, value: { lines: ['3 files', 'ok'] } });
+    expect(r.responseTo(bad)?.payload).toMatchObject({ ok: false, error: { code: 'handler_failed' } });
+    expect(r.responseTo(unknown)?.payload).toMatchObject({ ok: false, error: { code: 'unknown_view' } });
+  });
+
+  it('shows a quick pick through the app and gives the extension the chosen value', async () => {
+    const r = rig();
+    r.request('ext.load', {
+      extensionId: ID,
+      source: [
+        "codeforge.commands.register('py.pick', async () => {",
+        "  return codeforge.ui.quickPick('Language', [{ label: 'Python', value: 'py' }]);",
+        '});',
+      ].join('\n'),
+    });
+    r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    const run = r.request('ext.command', { extensionId: ID, commandId: 'py.pick' });
+    await r.settle();
+    const call = r.calls().at(-1)!;
+    expect(call.payload).toEqual({
+      extensionId: ID,
+      method: 'ui.quickPick',
+      params: { title: 'Language', items: [{ label: 'Python', value: 'py' }] },
+    });
+    r.answer(call.id, { ok: true, value: 'py' });
+    await r.settle();
+    expect(r.responseTo(run)?.payload).toEqual({ ok: true, value: 'py' });
+  });
+
+  it('watches files: the app confirms the watch, then events reach its handler', async () => {
+    const r = rig();
+    r.request('ext.load', {
+      extensionId: ID,
+      source: [
+        "const seen = [];",
+        "await codeforge.workspace.onChange('**/*.md', (event) => { seen.push(event.kind + ' ' + event.path); });",
+        "codeforge.commands.register('py.seen', () => seen);",
+      ].join('\n'),
+    });
+    const activate = r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    expect(r.calls().at(-1)?.payload).toEqual({ extensionId: ID, method: 'workspace.onChange', params: { glob: '**/*.md' } });
+    r.answer(r.calls().at(-1)!.id, { ok: true });
+    await r.settle();
+    expect(r.responseTo(activate)?.payload).toMatchObject({ ok: true });
+
+    const event = r.request('ext.event', { extensionId: ID, glob: '**/*.md', path: 'README.md', kind: 'changed' });
+    const other = r.request('ext.event', { extensionId: ID, glob: '**/*.dart', path: 'a.dart', kind: 'created' });
+    await r.settle();
+    expect(r.responseTo(event)?.payload).toEqual({ ok: true });
+    expect(r.responseTo(other)?.payload).toEqual({ ok: true });
+
+    const run = r.request('ext.command', { extensionId: ID, commandId: 'py.seen' });
+    await r.settle();
+    expect(r.responseTo(run)?.payload).toEqual({ ok: true, value: ['changed README.md'] });
+  });
+
+  it('drops a watch the app refuses, so no event reaches it', async () => {
+    const r = rig();
+    r.request('ext.load', {
+      extensionId: ID,
+      source: [
+        "let outcome = 'watching';",
+        "try { await codeforge.workspace.onChange('**/*', () => { throw new Error('should not run'); }); }",
+        'catch (e) { outcome = e.code; }',
+        "codeforge.commands.register('py.watch', () => outcome);",
+      ].join('\n'),
+    });
+    const activate = r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    r.answer(r.calls().at(-1)!.id, { ok: false, error: { code: 'refused', message: 'workspace.read is not granted' } });
+    await r.settle();
+    expect(r.responseTo(activate)?.payload).toMatchObject({ ok: true });
+    const run = r.request('ext.command', { extensionId: ID, commandId: 'py.watch' });
+    await r.settle();
+    expect(r.responseTo(run)?.payload).toEqual({ ok: true, value: 'refused' });
+    const event = r.request('ext.event', { extensionId: ID, glob: '**/*', path: 'a', kind: 'created' });
+    await r.settle();
+    expect(r.responseTo(event)?.payload).toEqual({ ok: true });
+  });
+
+  it('refuses a watch set outside activation', async () => {
+    const r = rig();
+    r.request('ext.load', {
+      extensionId: ID,
+      source: [
+        "codeforge.commands.register('py.late', async () => {",
+        "  try { await codeforge.workspace.onChange('**/*', () => {}); return 'set'; }",
+        '  catch (e) { return e.message; }',
+        '});',
+      ].join('\n'),
+    });
+    r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    const run = r.request('ext.command', { extensionId: ID, commandId: 'py.late' });
+    await r.settle();
+    expect(r.responseTo(run)?.payload).toEqual({ ok: true, value: 'watches are registered while the extension activates' });
+    expect(r.calls()).toHaveLength(0);
+  });
+
+  it('refuses more views than the quota allows, and fails the activation', async () => {
+    const r = rig();
+    const source = Array.from({ length: 21 }, (_, i) => `codeforge.views.register('v-${i}', () => ({ lines: [] }));`).join('\n');
+    r.request('ext.load', { extensionId: ID, source });
+    const activate = r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    expect(r.responseTo(activate)?.payload).toMatchObject({ ok: false, error: { code: 'activation_failed' } });
   });
 });

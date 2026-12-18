@@ -67,3 +67,17 @@ WebView versions: Chrome 69 (API 26, 28), WebView 61 (27), 113 (34), 133 (36), a
 - **W5 owes two things this ADR cannot settle:** a memory quota that also covers what V8's heap does not (a sampler over the host's PSS, or a limit the launcher sets), and an API whose calls do not carry whole files.
 - **The runtime is now load-bearing for extensions too.** An extension cannot run before the runtime is installed; the panel must say so instead of failing, as Run and the language servers do.
 - **No new dependency, no new native code, no new ABI work** — the launcher, the session registry, the environment and the tree kill are all Phase 4 to 6 code, already measured on five API levels and on an arm64 phone.
+
+## W5 decisions (2026-11-05)
+
+Phase 8 W5 settled what W1 left open. The surface is in [EXTENSION_API.md](../EXTENSION_API.md) §5; the wire in §6.1.
+
+- **The API is closed for v1 as §5 lists it.** It differs from the first draft of PHASE_8_PLAN W5 in two places: `views.register` is in (views were scoped into W5), and `workspace.writeFile` is out (the only write into the project, and not in W5's list). Any other call needs its own ADR (PLAN line 233).
+- **The grant is checked in the app, never in the host.** The Dart register owns what an extension was granted. Each extension's set is pushed to the Kotlin gate (`ExtensionGrantGate`), which checks every call before it reaches the backend, and a call the gate has no grant for is refused. The host only checks that a call is well formed. The push and the backend are not built yet, so until they are no extension call reaches any backend.
+- **Activation is asynchronous.** An extension's top level may await, and it registers its commands, views and watches only while it activates. A watch is confirmed by the app before any event reaches it, and a refused watch is dropped.
+- **Editor decorations use four tones, never colours.** The page keeps each extension's marks apart, maps them through edits, and draws them with its own styles. The selection an extension reads is the page's last report of it.
+- **`readFile` answers at most 64 KiB in v1.** Ranges are the cost lever in §5 but are not on the wire yet; they wait for the phone's numbers at G6.
+- **Quotas are first values, to be measured at G6.** The whole-tree PSS cap is 256 MiB, sampled every 2 s; the time limits are 5 s to load and 10 s to activate or to answer a command, a view or an event; 3 unplanned restarts per 10 minutes. The V8 heap cap stays as a backstop only: PHASE_8_PLAN line 72 measured that the flag binds at about 160 MiB for 64, so the tree cap is the real quota.
+
+**W5 still owes** (the Pigeon bridge, the Dart backend, the grant push, activation events, the command and view wiring, and the APK's copy of the host bundle), and the G5 gate run on a device. No claim of W5 completion rests on the protocol and host alone.
+

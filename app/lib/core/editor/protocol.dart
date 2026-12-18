@@ -162,6 +162,12 @@ const List<String> markupKinds = ['markdown', 'plaintext'];
 /// The most diagnostics one document shows.
 const int maxDiagnostics = 1000;
 
+/// Phase 8 W5: the most decorations one extension shows in one document.
+const int maxExtensionDecorations = 1000;
+
+/// The four tones an extension's decoration may use (types.ts DECORATION_TONES).
+const List<String> extensionDecorationTones = ['highlight', 'note', 'warning', 'error'];
+
 /// The most completion items one answer carries, which is also the most the
 /// list draws (PHASE_6_PLAN W5: at most 200 shown, trimmed in Dart).
 const int maxCompletionItems = 200;
@@ -656,6 +662,20 @@ final Map<String, _Check> _hostToEditor = {
     'docId': _docId,
     'version': _version,
     'items': _arrayOf(_diagnostic, max: maxDiagnostics),
+  }),
+  // Phase 8 W5. doc.decorations: one extension's decorations in a document,
+  // replaced whole; an empty list clears that owner's and no other's.
+  'doc.decorations': _obj({
+    'docId': _docId,
+    'owner': _str(min: 1, max: 64),
+    'ranges': _arrayOf(
+      _obj({
+        'from': _length,
+        'to': _length,
+        'tone': _oneOf(extensionDecorationTones),
+      }),
+      max: maxExtensionDecorations,
+    ),
   }),
   // A rename's edits to open documents, all or nothing, each document's as
   // one undoable change.

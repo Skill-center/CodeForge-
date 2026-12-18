@@ -35,8 +35,8 @@ describe('shared protocol fixtures (the Dart side runs the same files)', () => {
   });
 
   it('has the same number of cases as the Dart test expects', () => {
-    expect(load('valid').length).toBe(18);
-    expect(load('invalid').length).toBe(28);
+    expect(load("valid").length).toBe(22);
+    expect(load("invalid").length).toBe(39);
   });
 });
 

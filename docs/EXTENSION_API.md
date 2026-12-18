@@ -193,20 +193,24 @@ A contributed language is offered only for a file **the editor has no language o
 
 ## 5. The API an extension may call
 
-The surface is closed: what is not listed does not exist.
+The surface is closed: what is not listed does not exist. The v1 set is decided in [ADR-0017](adr/0017-extension-host.md) (W5, 2026-11-05); anything else needs a new ADR (PHASE_8_PLAN line 233).
 
 | Call | What it does | Permission |
 |---|---|---|
-| `commands.register(id, handler)` / `commands.execute(id)` | the command appears in the palette; executing one is the user's act or the extension's own | — (declared in `contributes.commands`) |
-| `ui.notify(message)` / `ui.quickPick(items)` / `ui.statusBar(text)` | the app's own feedback, drawn by the app | — |
-| `workspace.readFile(path, range?)` / `workspace.list(path)` / `workspace.onChange(glob)` | inside the open project only, never a path outside it | `workspace.read` |
-| `workspace.writeFile(path, edits)` | an edit the user can undo, inside the open project | `workspace.write` |
-| `editor.insert(edit)` / `editor.selection()` / `editor.decorate(ranges)` | the open document, through the editor's existing protocol | `editor.write` for `insert` |
-| `storage.get(key)` / `storage.set(key, value)` | a small key-value store of the extension's own | — |
+| `commands.register(id, handler)` / `commands.execute(id)` | Registering happens while the extension activates, and the command appears in the palette. `execute` runs one of the extension's own commands. | — (declared in `contributes.commands`) |
+| `views.register(id, provider)` | A view declared in `contributes.views` (it needs `main`). Its provider answers `{lines}`: up to 200 lines of up to 300 characters, which the app draws read-only in the view's panel. | — (declared in `contributes.views`) |
+| `ui.notify(message)` / `ui.statusBar(text)` / `ui.quickPick(title, items)` | The app's own feedback, drawn by the app. `quickPick` takes 1 to 50 items and resolves with the chosen value, or null when dismissed. | — |
+| `workspace.readFile(path)` / `workspace.list(path)` / `workspace.onChange(glob, handler)` | Inside the open project only, never outside it. `readFile` answers at most 64 KiB of text and refuses a larger file; ranges are deferred until the phone measures them (W5 → G6). `onChange` is registered while the extension activates, and the app confirms the watch before any event reaches the handler. | `workspace.read` |
+| `editor.insert(text)` | Into the open document, as one undoable edit. | `editor.write` |
+| `editor.selection()` | The active document's selection as the page last reported it: `{anchor, head}`. | — |
+| `editor.decorate(ranges)` | Marks ranges of the active document with one of four tones: `highlight`, `note`, `warning`, `error`. An extension never names a colour or a class. Each call replaces that extension's set in the document; an empty list clears it. | — |
+| `storage.get(key)` / `storage.set(key, value)` | The extension's own small key-value store; one value is at most 64 KiB. | — |
 
-**Not in v1, and why:** `terminal.spawn` and `network` are **owner (§10 item 5)** — the agent recommends leaving them out until there is a reason the user can see. Nothing gives an extension a language server, a debugger, a runtime package or native code, in any tier.
+**Not in v1, and why.** `workspace.writeFile` is the only write into the project, and nothing in PHASE_8_PLAN's W5 list asks for it; it is left out, and `workspace.write` stays reserved in §9 until its own ADR. `terminal.spawn` and `network` are **owner (§10 item 5)**: the agent recommends leaving them out until there is a reason the user can see. Nothing gives an extension a language server, a debugger, a runtime package or native code, in any tier.
 
-**Payloads are the cost, not calls.** W1 measured an empty call at 115 to 681 µs (p50) and one carrying 64 KiB at 1.7 to 5.4 ms (p50, up to 29 ms at p95). Calls take ranges and handles; nothing in this API hands an extension a whole file by default.
+**Quotas (ADR-0017), the v1 values.** Per extension: 100 commands, 20 views and 20 file watches. Each request to the host has a time limit, and past it the host is ended with its whole tree: a load 5 s, an activation 10 s, a command, a view or a file event 10 s. The host's whole-tree memory (its PSS) is capped at 256 MiB. Unplanned restarts (a crash, a timeout, the cap) are allowed 3 in 10 minutes; past that the extensions stay off, and the panel says why. These are the first values; the arm64 phone measures them at G6.
+
+**Payloads are the cost, not calls.** W1 measured an empty call at 115 to 681 µs (p50) and one carrying 64 KiB at 1.7 to 5.4 ms (p50, up to 29 ms at p95). Calls take ranges and handles where they can; nothing in this API hands an extension a whole file by default.
 
 ## 6. Where the code runs (ADR-0017)
 
@@ -225,10 +229,9 @@ The host is `extension-host/` (TypeScript, bundled to one CommonJS file). Its pr
 - **App to host:** `ext.ping`, `ext.load` (the extension's id and its main file's text), `ext.activate` (runs the file once; its top level registers commands, and the answer lists them), `ext.command`, `ext.unload`.
 - **Host to app:** `api.call` for each API call of §5, answered by the app with `response`. The app checks the extension's grant before it answers; the host only checks that a call is well formed, and refuses one that is not before it leaves the process.
 - **Refused:** a line over 2 MiB, a version other than 1, a field or type or method this version does not know, an id out of range. Every refusal carries one code from the list in `protocol.ts` (`bad_json`, `bad_envelope`, `unsupported_version`, `unknown_type`, `bad_payload`, `too_large`, and the extension codes).
-- **On the wire now (nine methods):** `ui.notify`, `ui.statusBar`, `workspace.readFile`, `workspace.list`, `editor.insert`, `editor.selection`, `editor.decorate`, `storage.get`, `storage.set`.
-- **Named in §5 but not on the wire yet:** `commands.execute`, `ui.quickPick`, `workspace.onChange`, and `workspace.writeFile` (under `workspace.write`, §9). PHASE_8_PLAN's W5 list leaves out `workspace.writeFile` while §5 includes it; the owner decides whether it is in v1 before any of these is added to the protocol, the fixtures and both validators.
-- **Kotlin, in the app (`app/android/.../extensions/`):** `ExtensionHostSupervisor` (one thread; answers by id; a timeout ends the host with its tree; whole-tree PSS cap; a restart budget; an API call for an extension the host did not load is refused), `ExtensionHostLaunch` (under `libcodeforge-spawn.so`, as the language servers start), and `ExtensionGrantGate` (every call is checked against the app's grants before it is answered, and a call with no backend is refused as not available).
-- **Still to build:** the app's backend for each API method (the Dart side), the bridge from Kotlin to it, activation events, registering an extension's commands into the command registry and its views into the panel, and putting `extension_host.cjs` into the APK. Until those land nothing in the app runs an extension.
+- **On the wire (v1, ADR-0017):** `ui.notify`, `ui.statusBar`, `ui.quickPick`, `workspace.readFile`, `workspace.list`, `workspace.onChange`, `editor.insert`, `editor.selection`, `editor.decorate`, `storage.get`, `storage.set`. `commands.*` and `views.register` never cross the wire: the host runs them itself. The app-to-host requests are `ext.ping`, `ext.load`, `ext.activate`, `ext.command`, `ext.view` (an extension's view lines), `ext.event` (a file change a watch matched) and `ext.unload`.
+- **Kotlin, in the app (`app/android/.../extensions/`):** `ExtensionHostSupervisor` (one thread; answers by id; a request past its limit ends the host with its tree; a whole-tree PSS cap; the restart budget; a call for an extension the host did not load is refused), `ExtensionHostLaunch` (under `libcodeforge-spawn.so`, as the language servers start), and `ExtensionGrantGate` (each call is checked against the app's grants before it is answered; a granted call with no backend is refused as not available).
+- **Still to build (the next W5 step):** the Pigeon bridge that carries these requests between Dart and the supervisor, the Dart backend for each method, the grant set pushed from the register to the gate, activation events, the command-registry and view-panel wiring, and putting `extension_host.cjs` into the APK. Until those land nothing in the app runs an extension.
 
 ## 7. Isolation, honestly
 
@@ -270,7 +273,7 @@ The file the user picks is copied into the app's cache first (`StorageBroker.pic
 
 ## 9. Permissions and the grant
 
-`workspace.read`, `workspace.write`, `editor.write` — and nothing else in v1 (§5). The manifest declares them, the install dialog names each in plain words together with what the app cannot promise, and Settings → Extensions lists and revokes them. Revoking disables what needed it, and says so.
+`workspace.read`, `workspace.write`, `editor.write` — and nothing else in v1 (§5). `workspace.write` is reserved: no v1 call needs it, since `workspace.writeFile` is not in v1 (§5). The manifest declares them, the install dialog names each in plain words together with what the app cannot promise, and Settings → Extensions lists and revokes them. Revoking disables what needed it, and says so.
 
 ## 10. Distribution and trust
 

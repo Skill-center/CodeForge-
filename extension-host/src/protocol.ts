@@ -31,6 +31,27 @@ export const MAX_DECORATIONS = 1000;
 export const MAX_INSERT_CHARS = 1024 * 1024;
 /** The longest message a `response` error carries. */
 export const MAX_ERROR_CHARS = 1000;
+/** The items one ui.quickPick offers. */
+export const MAX_QUICK_PICK_ITEMS = 50;
+/** Text a quick pick, a watch glob and a view name stay under. */
+export const MAX_PICK_TEXT_CHARS = 200;
+export const MAX_WATCH_GLOB_CHARS = 200;
+/** The tones an editor.decorate range may name: the page draws only these. */
+export const DECORATION_TONES = ['highlight', 'note', 'warning', 'error'] as const;
+/** A workspace path, relative to the project. */
+export const MAX_PATH_CHARS = 1024;
+/** The lines one view draws, and the length of each. */
+export const MAX_VIEW_LINES = 200;
+export const MAX_VIEW_LINE_CHARS = 300;
+export const MAX_VIEW_ID_CHARS = 64;
+export const VIEW_ID_PATTERN = /^[a-z][a-z0-9+#.-]*$/;
+/** Per extension: the commands, views and file watches it may register. */
+export const MAX_COMMANDS = 100;
+export const MAX_VIEWS = 20;
+export const MAX_WATCHES = 20;
+/** The kinds of file change an ext.event carries. */
+export const FILE_EVENT_KINDS = ['created', 'changed', 'deleted'] as const;
+export type FileEventKind = (typeof FILE_EVENT_KINDS)[number];
 
 /** Extension ids: the manifest's rule (lower-case reverse DNS, at most 64). */
 export const EXTENSION_ID_PATTERN = /^[a-z][a-z0-9]*(\.[a-z0-9][a-z0-9-]*)+$/;
@@ -40,22 +61,34 @@ export const COMMAND_ID_PATTERN = /^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9]+)+$/;
 export const MAX_COMMAND_ID_CHARS = 100;
 
 /** The app-to-host requests. */
-export const APP_REQUEST_TYPES = ['ext.ping', 'ext.load', 'ext.activate', 'ext.command', 'ext.unload'] as const;
+export const APP_REQUEST_TYPES = [
+  'ext.ping',
+  'ext.load',
+  'ext.activate',
+  'ext.command',
+  'ext.view',
+  'ext.event',
+  'ext.unload',
+] as const;
 /** The host-to-app requests. */
 export const HOST_REQUEST_TYPES = ['api.call'] as const;
 /** Answers, in either direction. */
 export const RESPONSE_TYPE = 'response';
 
 /**
- * The API an extension may call (EXTENSION_API §5, the v1 set). Anything not
- * listed does not exist. The app checks each call's grant; the host only
- * forwards what is well formed.
+ * The API an extension may call across the wire (EXTENSION_API §5, the v1
+ * set; decided in ADR-0017). Anything not listed does not exist. The app
+ * checks each call's grant; the host only forwards what is well formed.
+ * `commands.execute` and `commands.register` / `views.register` never cross:
+ * the host runs them itself. `workspace.writeFile` is not in v1.
  */
 export const API_METHODS = [
   'ui.notify',
   'ui.statusBar',
+  'ui.quickPick',
   'workspace.readFile',
   'workspace.list',
+  'workspace.onChange',
   'editor.insert',
   'editor.selection',
   'editor.decorate',
@@ -81,6 +114,8 @@ export const ERROR_CODES = [
   'refused',
   'unavailable',
   'unloaded',
+  'unknown_view',
+  'quota',
   'internal',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
@@ -208,6 +243,25 @@ function checkAppRequest(type: string, payload: Record<string, unknown>): string
       if (!commandId(payload.commandId)) return 'commandId is not a command id';
       return null;
     }
+    case 'ext.view': {
+      const shape = exactKeys(payload, ['extensionId', 'viewId']);
+      if (shape !== null) return shape;
+      if (!extensionId(payload.extensionId)) return 'extensionId is not an extension id';
+      return viewId(payload.viewId) ? null : 'viewId is not a view name';
+    }
+    case 'ext.event': {
+      const shape = exactKeys(payload, ['extensionId', 'glob', 'path', 'kind']);
+      if (shape !== null) return shape;
+      if (!extensionId(payload.extensionId)) return 'extensionId is not an extension id';
+      if (!text(payload.glob, MAX_WATCH_GLOB_CHARS) || payload.glob.length === 0) {
+        return 'glob is text from 1 to 200 characters';
+      }
+      if (!text(payload.path, MAX_PATH_CHARS)) return 'path is text up to 1024 characters';
+      const kind = payload.kind;
+      return typeof kind === 'string' && (FILE_EVENT_KINDS as readonly string[]).includes(kind)
+        ? null
+        : 'kind is created, changed or deleted';
+    }
     default:
       return `no check for ${type}`;
   }
@@ -238,11 +292,38 @@ export function checkParams(method: ApiMethod, params: Record<string, unknown>):
       if (shape !== null) return shape;
       return text(params.text, 200) ? null : 'text is text up to 200 characters';
     }
+    case 'ui.quickPick': {
+      const shape = exactKeys(params, ['title', 'items']);
+      if (shape !== null) return shape;
+      if (!text(params.title, MAX_PICK_TEXT_CHARS)) return 'title is text up to 200 characters';
+      if (!Array.isArray(params.items) || params.items.length === 0 || params.items.length > MAX_QUICK_PICK_ITEMS) {
+        return `items is a list of 1 to ${MAX_QUICK_PICK_ITEMS}`;
+      }
+      for (const item of params.items) {
+        if (!isObject(item)) return 'an item is an object';
+        const itemShape = exactKeys(item, ['label', 'value']);
+        if (itemShape !== null) return itemShape;
+        if (!text(item.label, MAX_PICK_TEXT_CHARS) || item.label.length === 0) {
+          return 'label is text from 1 to 200 characters';
+        }
+        if (!text(item.value, MAX_PICK_TEXT_CHARS) || item.value.length === 0) {
+          return 'value is text from 1 to 200 characters';
+        }
+      }
+      return null;
+    }
     case 'workspace.readFile':
     case 'workspace.list': {
       const shape = exactKeys(params, ['path']);
       if (shape !== null) return shape;
-      return text(params.path, 1024) ? null : 'path is text up to 1024 characters';
+      return text(params.path, MAX_PATH_CHARS) ? null : 'path is text up to 1024 characters';
+    }
+    case 'workspace.onChange': {
+      const shape = exactKeys(params, ['glob']);
+      if (shape !== null) return shape;
+      return text(params.glob, MAX_WATCH_GLOB_CHARS) && params.glob.length > 0
+        ? null
+        : 'glob is text from 1 to 200 characters';
     }
     case 'editor.insert': {
       const shape = exactKeys(params, ['text']);
@@ -259,11 +340,13 @@ export function checkParams(method: ApiMethod, params: Record<string, unknown>):
       }
       for (const range of params.ranges) {
         if (!isObject(range)) return 'a range is an object';
-        const rangeShape = exactKeys(range, ['from', 'to', 'className']);
+        const rangeShape = exactKeys(range, ['from', 'to', 'tone']);
         if (rangeShape !== null) return rangeShape;
         if (!integer(range.from, 0, Number.MAX_SAFE_INTEGER)) return 'from is a position';
         if (!integer(range.to, 0, Number.MAX_SAFE_INTEGER) || range.to < range.from) return 'to is a position from from on';
-        if (!text(range.className, 64)) return 'className is text up to 64 characters';
+        if (typeof range.tone !== 'string' || !(DECORATION_TONES as readonly string[]).includes(range.tone)) {
+          return 'tone is highlight, note, warning or error';
+        }
       }
       return null;
     }
@@ -289,6 +372,28 @@ export function extensionId(value: unknown): value is string {
 
 export function commandId(value: unknown): value is string {
   return typeof value === 'string' && value.length <= MAX_COMMAND_ID_CHARS && COMMAND_ID_PATTERN.test(value);
+}
+
+export function viewId(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= MAX_VIEW_ID_CHARS && VIEW_ID_PATTERN.test(value);
+}
+
+/**
+ * The value an ext.view answers with: `{lines}`, the text the app draws in
+ * the view. Null when it is well formed; the host checks it before it sends
+ * it, and the app checks it again.
+ */
+export function viewValueProblem(value: unknown): string | null {
+  if (!isObject(value)) return 'a view is an object';
+  const shape = exactKeys(value, ['lines']);
+  if (shape !== null) return shape;
+  if (!Array.isArray(value.lines) || value.lines.length > MAX_VIEW_LINES) {
+    return `lines is a list of up to ${MAX_VIEW_LINES}`;
+  }
+  for (const line of value.lines) {
+    if (!text(line, MAX_VIEW_LINE_CHARS)) return `a line is text up to ${MAX_VIEW_LINE_CHARS} characters`;
+  }
+  return null;
 }
 
 /** Parses one line, then checks it. A line that is not JSON is `bad_json`. */

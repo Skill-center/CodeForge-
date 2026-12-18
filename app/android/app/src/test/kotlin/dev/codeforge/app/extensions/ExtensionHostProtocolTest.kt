@@ -29,7 +29,7 @@ class ExtensionHostProtocolTest {
     @Test
     fun theValidFixturesAreAcceptedAsTheyAre() {
         val valid = load("valid")
-        assertEquals(18, valid.size)
+        assertEquals(22, valid.size)
         for ((name, fixture) in valid) {
             val checked = HostProtocol.checkMessage(fixture["message"], sideOf(fixture["from"]))
             assertTrue("$name: $checked", checked is HostChecked.Accepted)
@@ -39,7 +39,7 @@ class ExtensionHostProtocolTest {
     @Test
     fun theInvalidFixturesAreRefusedWithTheirCodes() {
         val invalid = load("invalid")
-        assertEquals(28, invalid.size)
+        assertEquals(39, invalid.size)
         for ((name, fixture) in invalid) {
             val checked = HostProtocol.checkMessage(fixture["message"], sideOf(fixture["from"]))
             assertTrue("$name was accepted", checked is HostChecked.Refused)

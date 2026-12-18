@@ -82,7 +82,9 @@ import type {
   SnapshotResult,
 } from '../protocol/types';
 import { APP_SHORTCUTS } from '../protocol/types';
+import type { DecorationRange } from '../protocol/types';
 import { cursorLineHighlight } from './active_line';
+import { extensionDecorations, setOwnerDecorations } from './extension_decorations';
 import { browserScheduler, ChangeBatcher, type Scheduler } from './batcher';
 import { languageExtensionOf } from './contributions';
 import { chunkCount, diffTheme, inlineDiff, revertChunk, SplitDiff } from './diff';
@@ -352,6 +354,10 @@ export class EditorController implements LanguageHost {
       case 'diag.set': {
         const p = payload as HostToEditor['diag.set'];
         return this.setDiagnostics(p.docId, p.version, p.items);
+      }
+      case 'doc.decorations': {
+        const p = payload as HostToEditor['doc.decorations'];
+        return this.setExtensionDecorations(p.docId, p.owner, p.ranges);
       }
       case 'doc.applyEdits':
         return this.applyEdits((payload as HostToEditor['doc.applyEdits']).documents);
@@ -666,6 +672,23 @@ export class EditorController implements LanguageHost {
   }
 
   /**
+   * Replaces one extension's decorations in a document (Phase 8 W5). A range
+   * that is backwards is refused; one past the end is clamped to it.
+   */
+  setExtensionDecorations(docId: string, owner: string, ranges: DecorationRange[]): void {
+    const entry = this.require(docId);
+    for (const range of ranges) {
+      if (range.to < range.from) throw new EditorError('bad_payload', `a decoration from ${range.from} ends before it`);
+    }
+    const spec = setOwnerDecorations.of({ owner, ranges });
+    if (this.activeId === docId) {
+      this.view.dispatch({ effects: spec });
+    } else {
+      entry.state = entry.state.update({ effects: spec }).state;
+    }
+  }
+
+  /**
    * Applies edits to open documents (Phase 6 W5: a rename), each document's
    * as one undoable change. All or nothing: every document must still be at
    * its base version with no edits waiting, and every edit inside it, or
@@ -962,6 +985,7 @@ export class EditorController implements LanguageHost {
       closeBrackets(),
       rectangularSelection(),
       cursorLineHighlight(),
+      extensionDecorations(),
       highlightSelectionMatches(),
       searchSession(),
       keymap.of([

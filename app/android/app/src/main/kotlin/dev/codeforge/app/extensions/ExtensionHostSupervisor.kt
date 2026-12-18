@@ -132,6 +132,48 @@ class ExtensionHostSupervisor(
         }
     }
 
+    /**
+     * Activates [extensionId] in the running host (starting one when none
+     * runs) and answers with what it registered: `{commands, views}`.
+     */
+    fun activate(extensionId: String, done: (HostOutcome) -> Unit) = onExecutor {
+        val source = sources[extensionId]
+        if (source == null) {
+            done(HostOutcome.Failed("unknown_extension", "$extensionId is not loaded"))
+        } else {
+            when (val state = running()) {
+                is Running.Down -> done(state.failed)
+                is Running.Up -> state.live.activate(extensionId, source, done)
+            }
+        }
+    }
+
+    /** Asks an active extension for the lines of one of its views. */
+    fun view(extensionId: String, viewId: String, done: (HostOutcome) -> Unit) = onExecutor {
+        val live = host
+        if (live == null || extensionId !in live.active) {
+            done(HostOutcome.Failed("not_active", "$extensionId is not active"))
+        } else {
+            live.request("ext.view", mapOf("extensionId" to extensionId, "viewId" to viewId), limits.commandMs, extensionId, done)
+        }
+    }
+
+    /** Tells an active extension about a file change its watch matched. */
+    fun fileEvent(extensionId: String, glob: String, path: String, kind: String, done: (HostOutcome) -> Unit) = onExecutor {
+        val live = host
+        if (live == null || extensionId !in live.active) {
+            done(HostOutcome.Failed("not_active", "$extensionId is not active"))
+        } else {
+            live.request(
+                "ext.event",
+                mapOf("extensionId" to extensionId, "glob" to glob, "path" to path, "kind" to kind),
+                limits.commandMs,
+                extensionId,
+                done,
+            )
+        }
+    }
+
     /** Ends the host now, with its tree. Not a fault: the budget does not count it. */
     fun stop() = onExecutor {
         host?.let { retire(it, "stopped", null, "the app stopped the host", restartable = false) }

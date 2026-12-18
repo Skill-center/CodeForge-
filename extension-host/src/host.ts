@@ -1,8 +1,9 @@
 /**
  * The extension host (Phase 8 W5, ADR-0017): one process for every enabled
- * extension. It holds each extension's code and the commands it registered,
- * and it runs them when the app asks. Everything an extension asks of the
- * app goes out as an `api.call`; the app decides whether a grant covers it.
+ * extension. It holds each extension's code, the commands and views it
+ * registered and the file watches it set, and it runs them when the app
+ * asks. Everything an extension asks of the app goes out as an `api.call`;
+ * the app decides whether a grant covers it.
  *
  * It is not a sandbox. An extension runs in this process, as the app's own
  * user (EXTENSION_API §7); the app stops a wedged or runaway host with its
@@ -16,12 +17,19 @@ import {
   type Envelope,
   encode,
   type ErrorCode,
+  DECORATION_TONES,
+  type FileEventKind,
   isJson,
   type Json,
+  MAX_COMMANDS,
   MAX_ERROR_CHARS,
   MAX_LINE_CHARS,
+  MAX_VIEWS,
+  MAX_WATCHES,
   PROTOCOL_VERSION,
   RESPONSE_TYPE,
+  viewId,
+  viewValueProblem,
 } from './protocol';
 
 /** A failure the host reports to the app with a protocol code. */
@@ -37,23 +45,41 @@ export class HostError extends Error {
 /** The app refused or failed an API call an extension made. */
 export class ApiError extends HostError {}
 
+/** One file change an extension is told about. */
+export interface FileEvent {
+  readonly path: string;
+  readonly kind: FileEventKind;
+}
+
 /** The object an extension's code is given: the v1 API and nothing else. */
 export interface Context {
   readonly commands: {
+    /** Registers a command; only while the extension activates. */
     register(id: string, handler: () => unknown): void;
+    /** Runs one of this extension's own commands. */
+    execute(id: string): Promise<Json | undefined>;
+  };
+  readonly views: {
+    /** Registers a view; its provider answers `{lines}`. Only while the extension activates. */
+    register(id: string, provider: () => unknown): void;
   };
   readonly ui: {
     notify(message: string): Promise<Json | undefined>;
     statusBar(text: string): Promise<Json | undefined>;
+    /** Shows a picker; resolves with the chosen item's value, or null when dismissed. */
+    quickPick(title: string, items: Array<{ label: string; value: string }>): Promise<Json | undefined>;
   };
   readonly workspace: {
     readFile(path: string): Promise<Json | undefined>;
     list(path: string): Promise<Json | undefined>;
+    /** Watches the project for files matching [glob]; resolves once the app is watching. */
+    onChange(glob: string, handler: (event: FileEvent) => unknown): Promise<Json | undefined>;
   };
   readonly editor: {
     insert(text: string): Promise<Json | undefined>;
     selection(): Promise<Json | undefined>;
-    decorate(ranges: Array<{ from: number; to: number; className: string }>): Promise<Json | undefined>;
+    /** Shows ranges under a tone; a later call replaces these. An empty list clears them. */
+    decorate(ranges: Array<{ from: number; to: number; tone: (typeof DECORATION_TONES)[number] }>): Promise<Json | undefined>;
   };
   readonly storage: {
     get(key: string): Promise<Json | undefined>;
@@ -62,6 +88,7 @@ export interface Context {
 }
 
 type Handler = () => unknown;
+type WatchHandler = (event: FileEvent) => unknown;
 
 type ExtensionState = 'loaded' | 'activating' | 'active';
 
@@ -70,6 +97,8 @@ interface ExtensionRecord {
   readonly source: string;
   state: ExtensionState;
   readonly commands: Map<string, Handler>;
+  readonly views: Map<string, Handler>;
+  readonly watchers: Map<string, WatchHandler>;
 }
 
 interface PendingCall {
@@ -163,6 +192,15 @@ export class ExtensionHost {
         return this.activate(payload.extensionId as string);
       case 'ext.command':
         return this.command(payload.extensionId as string, payload.commandId as string);
+      case 'ext.view':
+        return this.view(payload.extensionId as string, payload.viewId as string);
+      case 'ext.event':
+        return this.fileEvent(
+          payload.extensionId as string,
+          payload.glob as string,
+          payload.path as string,
+          payload.kind as FileEventKind,
+        );
       case 'ext.unload':
         this.unload(payload.extensionId as string);
         return undefined;
@@ -173,35 +211,58 @@ export class ExtensionHost {
 
   private load(id: string, source: string): undefined {
     if (this.extensions.has(id)) throw new HostError('already_loaded', `${id} is already loaded`);
-    this.extensions.set(id, { id, source, state: 'loaded', commands: new Map() });
+    this.extensions.set(id, {
+      id,
+      source,
+      state: 'loaded',
+      commands: new Map(),
+      views: new Map(),
+      watchers: new Map(),
+    });
     return undefined;
   }
 
-  /** Runs the extension's code once; its top level registers its commands. */
-  private activate(id: string): Json {
+  /**
+   * Runs the extension's code once; its top level registers its commands,
+   * views and watches. The code may await (a watch is confirmed by the app
+   * before it is used), so activation is asynchronous.
+   */
+  private async activate(id: string): Promise<Json> {
     const record = this.require(id);
-    if (record.state === 'active') return { commands: [...record.commands.keys()] };
+    if (record.state === 'active') return this.activationOf(record);
     if (record.state === 'activating') throw new HostError('internal', `${id} is already activating`);
     record.state = 'activating';
     try {
-      // The source is the extension's own script, evaluated with the v1 API
-      // as its one parameter. Strict mode, as the package's code is written.
-      const body = new Function('codeforge', `"use strict";\n${record.source}`) as (api: Context) => void;
-      body(this.contextFor(record));
+      // The source is the extension's own script, run as the body of an async
+      // function with the v1 API as its one parameter. Strict mode, as the
+      // package's code is written.
+      const body = new Function('codeforge', `"use strict";\nreturn (async () => {\n${record.source}\n})();`) as (
+        api: Context,
+      ) => Promise<void>;
+      await body(this.contextFor(record));
     } catch (error) {
-      record.commands.clear();
+      this.forgetRegistrations(record);
       record.state = 'loaded';
       throw new HostError('activation_failed', truncate(describe(error)));
     }
     record.state = 'active';
-    return { commands: [...record.commands.keys()] };
+    return this.activationOf(record);
+  }
+
+  private activationOf(record: ExtensionRecord): Json {
+    return { commands: [...record.commands.keys()], views: [...record.views.keys()] };
   }
 
   private async command(id: string, commandIdValue: string): Promise<Json | undefined> {
-    const record = this.require(id);
-    if (record.state !== 'active') throw new HostError('not_active', `${id} is not active`);
+    return this.runCommand(this.require(id), commandIdValue);
+  }
+
+  private async runCommand(record: ExtensionRecord, commandIdValue: string): Promise<Json | undefined> {
+    if (record.state !== 'active') throw new HostError('not_active', `${record.id} is not active`);
     const handler = record.commands.get(commandIdValue);
-    if (handler === undefined) throw new HostError('unknown_command', `${id} has no command ${commandIdValue}`);
+    if (handler === undefined) {
+      throw new HostError('unknown_command', `${record.id} has no command ${commandIdValue}`);
+    }
     let result: unknown;
     try {
       result = await handler();
@@ -215,6 +276,38 @@ export class ExtensionHost {
     return result;
   }
 
+  /** The lines of one view, as its provider draws them now. */
+  private async view(id: string, viewIdValue: string): Promise<Json> {
+    const record = this.require(id);
+    if (record.state !== 'active') throw new HostError('not_active', `${id} is not active`);
+    const provider = record.views.get(viewIdValue);
+    if (provider === undefined) throw new HostError('unknown_view', `${id} has no view ${viewIdValue}`);
+    let result: unknown;
+    try {
+      result = await provider();
+    } catch (error) {
+      throw new HostError('handler_failed', truncate(describe(error)));
+    }
+    const problem = viewValueProblem(result);
+    if (problem !== null) throw new HostError('handler_failed', `the view ${viewIdValue}: ${problem}`);
+    return result as Json;
+  }
+
+  /** A file change the app saw for one of this extension's watches. */
+  private async fileEvent(id: string, glob: string, path: string, kind: FileEventKind): Promise<undefined> {
+    const record = this.require(id);
+    if (record.state !== 'active') throw new HostError('not_active', `${id} is not active`);
+    const watcher = record.watchers.get(glob);
+    // A watch removed while the event was on its way is not an error.
+    if (watcher === undefined) return undefined;
+    try {
+      await watcher({ path, kind });
+    } catch (error) {
+      throw new HostError('handler_failed', truncate(describe(error)));
+    }
+    return undefined;
+  }
+
   private unload(id: string): void {
     this.extensions.delete(id);
     for (const [callId, call] of this.pending) {
@@ -223,6 +316,12 @@ export class ExtensionHost {
         call.reject(new ApiError('unloaded', `${id} was unloaded`));
       }
     }
+  }
+
+  private forgetRegistrations(record: ExtensionRecord): void {
+    record.commands.clear();
+    record.views.clear();
+    record.watchers.clear();
   }
 
   private require(id: string): ExtensionRecord {
@@ -250,25 +349,53 @@ export class ExtensionHost {
 
   private contextFor(record: ExtensionRecord): Context {
     const call = (method: ApiMethod, params: Record<string, unknown>) => this.callApi(record.id, method, params);
+    const registering = (what: string) => {
+      if (record.state !== 'activating') throw new Error(`${what} are registered while the extension activates`);
+    };
     return {
       commands: {
         register: (id: string, handler: () => unknown) => {
-          if (record.state !== 'activating') {
-            throw new Error('commands are registered while the extension activates');
-          }
+          registering('commands');
           if (typeof id !== 'string' || !commandId(id)) throw new Error(`"${String(id)}" is not a command id`);
           if (typeof handler !== 'function') throw new Error('a command needs a handler function');
           if (record.commands.has(id)) throw new Error(`${id} is already registered`);
+          if (record.commands.size >= MAX_COMMANDS) throw new Error(`at most ${MAX_COMMANDS} commands`);
           record.commands.set(id, handler);
+        },
+        execute: (id: string) => this.runCommand(record, id),
+      },
+      views: {
+        register: (id: string, provider: () => unknown) => {
+          registering('views');
+          if (!viewId(id)) throw new Error(`"${String(id)}" is not a view name`);
+          if (typeof provider !== 'function') throw new Error('a view needs a provider function');
+          if (record.views.has(id)) throw new Error(`${id} is already registered`);
+          if (record.views.size >= MAX_VIEWS) throw new Error(`at most ${MAX_VIEWS} views`);
+          record.views.set(id, provider);
         },
       },
       ui: {
         notify: (message: string) => call('ui.notify', { message }),
         statusBar: (text: string) => call('ui.statusBar', { text }),
+        quickPick: (title: string, items: Array<{ label: string; value: string }>) =>
+          call('ui.quickPick', { title, items }),
       },
       workspace: {
         readFile: (path: string) => call('workspace.readFile', { path }),
         list: (path: string) => call('workspace.list', { path }),
+        onChange: (glob: string, handler: WatchHandler) => {
+          registering('watches');
+          if (typeof handler !== 'function') throw new Error('a watch needs a handler function');
+          if (!record.watchers.has(glob) && record.watchers.size >= MAX_WATCHES) {
+            throw new Error(`at most ${MAX_WATCHES} watches`);
+          }
+          record.watchers.set(glob, handler);
+          // If the app refuses the watch, it is not kept.
+          return call('workspace.onChange', { glob }).catch((error: unknown) => {
+            record.watchers.delete(glob);
+            throw error;
+          });
+        },
       },
       editor: {
         insert: (text: string) => call('editor.insert', { text }),

@@ -28,14 +28,32 @@ object HostProtocol {
     private val EXTENSION_ID = Regex("[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9-]*)+")
     private val COMMAND_ID = Regex("[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9]+)+")
 
-    val APP_REQUESTS = setOf("ext.ping", "ext.load", "ext.activate", "ext.command", "ext.unload")
+    val APP_REQUESTS = setOf(
+        "ext.ping", "ext.load", "ext.activate", "ext.command", "ext.view", "ext.event", "ext.unload",
+    )
+
+    /** The tones an editor.decorate range may name (protocol.ts DECORATION_TONES). */
+    val DECORATION_TONES = listOf("highlight", "note", "warning", "error")
+
+    /** The kinds of file change an ext.event carries. */
+    val FILE_EVENT_KINDS = listOf("created", "changed", "deleted")
+
+    const val MAX_QUICK_PICK_ITEMS = 50
+    const val MAX_PICK_TEXT_CHARS = 200
+    const val MAX_WATCH_GLOB_CHARS = 200
+    const val MAX_VIEW_LINES = 200
+    const val MAX_VIEW_LINE_CHARS = 300
+    const val MAX_VIEW_ID_CHARS = 64
+    private val VIEW_ID = Regex("[a-z][a-z0-9+#.-]*")
     val HOST_REQUESTS = setOf("api.call")
 
     val API_METHODS = setOf(
         "ui.notify",
         "ui.statusBar",
+        "ui.quickPick",
         "workspace.readFile",
         "workspace.list",
+        "workspace.onChange",
         "editor.insert",
         "editor.selection",
         "editor.decorate",
@@ -59,6 +77,8 @@ object HostProtocol {
         "refused",
         "unavailable",
         "unloaded",
+        "unknown_view",
+        "quota",
         "internal",
     )
 
@@ -124,6 +144,9 @@ object HostProtocol {
             ?: if (text(params["text"], 200)) null else "text is text up to 200 characters"
         "workspace.readFile", "workspace.list" -> exactKeys(params, listOf("path"))
             ?: if (text(params["path"], 1024)) null else "path is text up to 1024 characters"
+        "workspace.onChange" -> exactKeys(params, listOf("glob"))
+            ?: if (nonEmpty(params["glob"], MAX_WATCH_GLOB_CHARS)) null else "glob is text from 1 to 200 characters"
+        "ui.quickPick" -> quickPickProblem(params)
         "editor.insert" -> exactKeys(params, listOf("text"))
             ?: if (text(params["text"], MAX_INSERT_CHARS)) null else "text is text up to 1 MiB"
         "editor.selection" -> exactKeys(params, emptyList())
@@ -146,14 +169,48 @@ object HostProtocol {
         if (ranges.size > MAX_DECORATIONS) return tooMany
         for (item in ranges) {
             val range = objectOf(item) ?: return "a range is an object"
-            exactKeys(range, listOf("from", "to", "className"))?.let { return it }
+            exactKeys(range, listOf("from", "to", "tone"))?.let { return it }
             val from = position(range["from"]) ?: return "from is a position"
             val to = position(range["to"])
             if (to == null || to < from) return "to is a position from from on"
-            if (!text(range["className"], 64)) return "className is text up to 64 characters"
+            val tone = range["tone"] as? String
+            if (tone == null || tone !in DECORATION_TONES) return "tone is highlight, note, warning or error"
         }
         return null
     }
+
+    private fun quickPickProblem(params: Map<String, Any?>): String? {
+        exactKeys(params, listOf("title", "items"))?.let { return it }
+        if (!text(params["title"], MAX_PICK_TEXT_CHARS)) return "title is text up to 200 characters"
+        val items = params["items"] as? List<*>
+        if (items == null || items.isEmpty() || items.size > MAX_QUICK_PICK_ITEMS) {
+            return "items is a list of 1 to $MAX_QUICK_PICK_ITEMS"
+        }
+        for (item in items) {
+            val entry = objectOf(item) ?: return "an item is an object"
+            exactKeys(entry, listOf("label", "value"))?.let { return it }
+            if (!nonEmpty(entry["label"], MAX_PICK_TEXT_CHARS)) return "label is text from 1 to 200 characters"
+            if (!nonEmpty(entry["value"], MAX_PICK_TEXT_CHARS)) return "value is text from 1 to 200 characters"
+        }
+        return null
+    }
+
+    /** Whether [value] is a view name: the manifest's name rule, at most 64 characters. */
+    fun isViewId(value: Any?): Boolean = value is String && value.length <= MAX_VIEW_ID_CHARS && VIEW_ID.matches(value)
+
+    /** The value an ext.view answers with: `{lines}`; null when well formed. */
+    fun viewValueProblem(value: Any?): String? {
+        val view = objectOf(value) ?: return "a view is an object"
+        exactKeys(view, listOf("lines"))?.let { return it }
+        val lines = view["lines"] as? List<*>
+        if (lines == null || lines.size > MAX_VIEW_LINES) return "lines is a list of up to $MAX_VIEW_LINES"
+        for (line in lines) {
+            if (!text(line, MAX_VIEW_LINE_CHARS)) return "a line is text up to $MAX_VIEW_LINE_CHARS characters"
+        }
+        return null
+    }
+
+    private fun nonEmpty(value: Any?, max: Int): Boolean = text(value, max) && (value as String).isNotEmpty()
 
     private fun checkResponse(id: Long, payload: Map<String, Any?>): HostChecked {
         if (payload["ok"] == true) {
@@ -191,6 +248,19 @@ object HostProtocol {
         "ext.command" -> exactKeys(payload, listOf("extensionId", "commandId")) ?: when {
             !isExtensionId(payload["extensionId"]) -> "extensionId is not an extension id"
             !isCommandId(payload["commandId"]) -> "commandId is not a command id"
+            else -> null
+        }
+        "ext.view" -> exactKeys(payload, listOf("extensionId", "viewId")) ?: when {
+            !isExtensionId(payload["extensionId"]) -> "extensionId is not an extension id"
+            !isViewId(payload["viewId"]) -> "viewId is not a view name"
+            else -> null
+        }
+        "ext.event" -> exactKeys(payload, listOf("extensionId", "glob", "path", "kind")) ?: when {
+            !isExtensionId(payload["extensionId"]) -> "extensionId is not an extension id"
+            !nonEmpty(payload["glob"], MAX_WATCH_GLOB_CHARS) -> "glob is text from 1 to 200 characters"
+            !text(payload["path"], 1024) -> "path is text up to 1024 characters"
+            (payload["kind"] as? String).let { it == null || it !in FILE_EVENT_KINDS } ->
+                "kind is created, changed or deleted"
             else -> null
         }
         else -> "no check for $type"
