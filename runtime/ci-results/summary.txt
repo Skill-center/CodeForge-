@@ -1,6 +1,6 @@
 --- tools
 Python 3.14.4
-*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+*** Zstandard CLI (64-bit) v1.6.0, by Yann Collet ***
 --- script-tests
 server beta: 1 packages, 3 files, 116 bytes, 529 in its archive
 server alpha: 2 packages, 7 files, 488 bytes, 1631 in its archive
@@ -8,23 +8,23 @@ server beta: 1 packages, 3 files, 116 bytes, 529 in its archive
 server alpha: 2 packages, 7 files, 488 bytes, 1631 in its archive
 server beta: 1 packages, 3 files, 116 bytes, 529 in its archive
 === PASS runtime/tests/test-notices.py
-Ran 27 tests in 3.569s
+Ran 27 tests in 5.243s
 OK
 === PASS runtime/tests/test-pins.py
-Ran 21 tests in 2.610s
+Ran 21 tests in 3.063s
 OK
 === PASS runtime/tests/test-provenance.py
-Ran 15 tests in 0.134s
+Ran 15 tests in 0.159s
 OK
 === PASS runtime/tests/test-pty.py
-Ran 20 tests in 7.128s
+Ran 20 tests in 7.692s
 OK
 === PASS runtime/tests/test-sealed-payload.py
 === PASS runtime/tests/test-sources.py
-Ran 27 tests in 1.952s
+Ran 27 tests in 2.349s
 OK
 === PASS runtime/tests/test-spawn.py
-Ran 22 tests in 3.760s
+Ran 22 tests in 3.869s
 OK
 script_test_files=9 cases=164 failed_files=0
 --- provenance
@@ -32,24 +32,13 @@ provenance: OK - 23 vendored files (14 with the package renamed, 9 byte for byte
 --- pins
 pins: OK - 50 for aarch64 (2 for consistency), 50 for x86_64 (2 for consistency) on bootstrap 2026.02.12-r1+apt.android-7; resolved 2026-11-13T09:43:19Z
 --- fetch
-bootstrap aarch64  from the cache
+bootstrap aarch64  https://github.com/termux/termux-packages/releases/download/bootstrap-2026.02.12-r1%2Bapt.android-7/bootstrap-aarch64.zip
 bootstrap 2026.02.12-r1+apt.android-7 for aarch64 verified
-fetched 50 pinned packages for aarch64 (50 from the cache, 72.7 MB)
-bootstrap x86_64   from the cache
+pins: pinned package git 2.56.1 (aarch64) is no longer in the repository: pool/main/g/git/git_2.56.1_aarch64.deb; the index now lists 2.56.1-2
+bootstrap x86_64   https://github.com/termux/termux-packages/releases/download/bootstrap-2026.02.12-r1%2Bapt.android-7/bootstrap-x86_64.zip
 bootstrap 2026.02.12-r1+apt.android-7 for x86_64 verified
-fetched 50 pinned packages for x86_64 (50 from the cache, 74.4 MB)
-cache_hit=true cache_size=208052287
---- fail-closed
-pins: pinned package git 0.0.0-codeforge-missing (x86_64) is no longer in the repository: pool/main/g/git/git_0.0.0-codeforge-missing_x86_64.deb; the index now lists 2.56.1-1
-live-fail-closed: OK - fetching a pinned git that the repository does not have exited 1, named it, and handed nothing over
---- payload-summary
-payload abi=arm64-v8a executables=534 unique_binaries=252 data_files=13892 symlinks=1169 scripts=24 userland_zip_bytes=97867524 library_bytes=99469960
-payload abi=x86_64 executables=535 unique_binaries=251 data_files=13894 symlinks=1169 scripts=24 userland_zip_bytes=97953717 library_bytes=99230560
---- notices
-notices: THIRD_PARTY_NOTICES.md is current
-notices: SOURCE_OFFER.md is current
-notices: app/assets/licenses/userland.txt is current
-notices: 112 package versions, 55 under a copyleft licence; 67 distinct licence texts
+pins: pinned package git 2.56.1 (x86_64) is no longer in the repository: pool/main/g/git/git_2.56.1_x86_64.deb; the index now lists 2.56.1-2
+cache_hit= cache_size=120582751
 --- language-servers
 language servers: the pins hold
 fetched 61 tarballs, each verified, into runtime/generated/lsp-cache
