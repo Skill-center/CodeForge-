@@ -532,10 +532,12 @@ String? _checkAppRequest(String type, Map<String, Object?> payload) {
       }
     case 'ext.event':
       {
-        final shape = _exactKeys(
-          payload,
-          const ['extensionId', 'glob', 'path', 'kind'],
-        );
+        final shape = _exactKeys(payload, const [
+          'extensionId',
+          'glob',
+          'path',
+          'kind',
+        ]);
         if (shape != null) {
           return shape;
         }
