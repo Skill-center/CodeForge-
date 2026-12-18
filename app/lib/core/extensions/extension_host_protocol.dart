@@ -528,9 +528,7 @@ String? _checkAppRequest(String type, Map<String, Object?> payload) {
         if (!isExtensionId(payload['extensionId'])) {
           return 'extensionId is not an extension id';
         }
-        return isViewId(payload['viewId'])
-            ? null
-            : 'viewId is not a view name';
+        return isViewId(payload['viewId']) ? null : 'viewId is not a view name';
       }
     case 'ext.event':
       {

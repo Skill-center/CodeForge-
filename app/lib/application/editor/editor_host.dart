@@ -957,10 +957,6 @@ final class EditorHost {
 
   // ------------------------------------------------- language features (W5)
 
-  /// Shows [items] as [docId]'s diagnostics at the shadow's [version]
-  /// (`diag.set`), in place of the ones before; an empty list clears them.
-  /// The page maps them through any edits made since. Without a page there
-  /// is nothing to show them in: [PageSynced] says when to send them again.
   /// Replaces [owner]'s decorations in an open document (Phase 8 W5). An empty
   /// [ranges] clears that owner's only.
   Future<Result<void>> setExtensionDecorations(
@@ -983,6 +979,10 @@ final class EditorHost {
     );
   }
 
+  /// Shows [items] as [docId]'s diagnostics at the shadow's [version]
+  /// (`diag.set`), in place of the ones before; an empty list clears them.
+  /// The page maps them through any edits made since. Without a page there
+  /// is nothing to show them in: [PageSynced] says when to send them again.
   Future<Result<void>> setDiagnostics(
     String docId,
     int version,
