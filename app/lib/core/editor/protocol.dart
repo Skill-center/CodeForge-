@@ -166,7 +166,12 @@ const int maxDiagnostics = 1000;
 const int maxExtensionDecorations = 1000;
 
 /// The four tones an extension's decoration may use (types.ts DECORATION_TONES).
-const List<String> extensionDecorationTones = ['highlight', 'note', 'warning', 'error'];
+const List<String> extensionDecorationTones = [
+  'highlight',
+  'note',
+  'warning',
+  'error',
+];
 
 /// The most completion items one answer carries, which is also the most the
 /// list draws (PHASE_6_PLAN W5: at most 200 shown, trimmed in Dart).
