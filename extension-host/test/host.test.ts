@@ -397,4 +397,21 @@ describe('ExtensionHost', () => {
     await r.settle();
     expect(r.responseTo(activate)?.payload).toMatchObject({ ok: false, error: { code: 'activation_failed' } });
   });
+  it('refuses more commands than the quota allows, and fails the activation', async () => {
+    const r = rig();
+    const source = Array.from({ length: 101 }, (_, i) => `codeforge.commands.register('c.${i}', () => undefined);`).join('\n');
+    r.request('ext.load', { extensionId: ID, source });
+    const activate = r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    expect(r.responseTo(activate)?.payload).toMatchObject({ ok: false, error: { code: 'activation_failed' } });
+  });
+
+  it('refuses more watches than the quota allows, and fails the activation', async () => {
+    const r = rig();
+    const source = Array.from({ length: 21 }, (_, i) => `codeforge.workspace.onChange('g${i}.txt', () => undefined).catch(() => undefined);`).join('\n');
+    r.request('ext.load', { extensionId: ID, source });
+    const activate = r.request('ext.activate', { extensionId: ID });
+    await r.settle();
+    expect(r.responseTo(activate)?.payload).toMatchObject({ ok: false, error: { code: 'activation_failed' } });
+  });
 });

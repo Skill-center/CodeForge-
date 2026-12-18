@@ -24,7 +24,7 @@ class ExtensionHostLaunch(
     private val environment: RuntimeEnvironment,
     private val launcher: File,
     private val sessions: SessionRegistry,
-    /** The host's bundle (extension-host/build/extension_host.cjs), in the app's files. */
+    /** The host's bundle, extracted from the APK by [ExtensionHostBundle]. */
     private val bundle: File,
     /** Where the launcher's status files go: the runtime's state folder. */
     private val stateDirectory: File,

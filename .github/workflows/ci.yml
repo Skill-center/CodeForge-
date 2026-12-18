@@ -70,6 +70,20 @@ jobs:
       - name: Build the host bundle
         run: npm run build
 
+      # The bundle goes to the APK's Android assets (ExtensionHostBundle):
+      # the app job fetches it below. Never committed (.gitignore).
+      - name: Stage the host bundle for the app
+        run: |
+          mkdir -p ../app/android/app/src/main/assets/extension-host
+          cp build/extension_host.cjs ../app/android/app/src/main/assets/extension-host/extension_host.cjs
+
+      - name: Upload the host bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: extension-host-bundle
+          path: app/android/app/src/main/assets/extension-host/
+          if-no-files-found: error
+
   editor:
     name: Editor page (TypeScript + CodeMirror 6)
     runs-on: ubuntu-latest
@@ -275,6 +289,15 @@ jobs:
         with:
           name: terminal-page
           path: app/assets/terminal
+
+      # The extension host's bundle (Phase 8 W5), into the APK's Android
+      # assets. A build without it still runs; the host reports it missing.
+      - name: Fetch the extension host bundle
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: extension-host-bundle
+          path: app/android/app/src/main/assets/extension-host
 
       # Captured so a failed resolution still reaches the diagnostics
       # commit (bootstrap) and the job summary.

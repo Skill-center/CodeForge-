@@ -38,8 +38,8 @@ void main() {
     final invalid = _fixtures('invalid');
 
     test('the same number of cases as the vitest suite', () {
-      expect(valid, hasLength(18));
-      expect(invalid, hasLength(28));
+      expect(valid, hasLength(22));
+      expect(invalid, hasLength(39));
     });
 
     for (final (name, fixture) in valid) {

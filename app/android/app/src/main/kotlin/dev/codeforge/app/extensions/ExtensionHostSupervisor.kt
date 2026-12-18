@@ -154,7 +154,7 @@ class ExtensionHostSupervisor(
         if (live == null || extensionId !in live.active) {
             done(HostOutcome.Failed("not_active", "$extensionId is not active"))
         } else {
-            live.request("ext.view", mapOf("extensionId" to extensionId, "viewId" to viewId), limits.commandMs, extensionId, done)
+            live.request("ext.view", mapOf("extensionId" to extensionId, "viewId" to viewId), limits.viewMs, extensionId, done)
         }
     }
 
@@ -167,7 +167,7 @@ class ExtensionHostSupervisor(
             live.request(
                 "ext.event",
                 mapOf("extensionId" to extensionId, "glob" to glob, "path" to path, "kind" to kind),
-                limits.commandMs,
+                limits.eventMs,
                 extensionId,
                 done,
             )
